@@ -34,12 +34,7 @@ kdev 是一个命令行工具，加上一组 Agent 插件。它让一个团队�
 
 同一个需求在四个平台上生成出来的样子：分层和类名完全一致，测试目录和源码目录一一对应。
 
-<p align="center">
-  <img src="assets/diagrams/tree.android.svg" width="420" alt="Android 上订单功能的目录结构">
-  <img src="assets/diagrams/tree.ios.svg" width="420" alt="iOS 上订单功能的目录结构">
-  <img src="assets/diagrams/tree.flutter.svg" width="420" alt="Flutter 上订单功能的目录结构">
-  <img src="assets/diagrams/tree.rn.svg" width="420" alt="React Native 上订单功能的目录结构">
-</p>
+<p align="center"><img src="assets/diagrams/tree.all.svg" width="100%" alt="Android、iOS、Flutter、React Native 上订单功能的目录结构"></p>
 
 ## 五分钟学会这套架构
 

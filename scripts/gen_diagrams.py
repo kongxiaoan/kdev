@@ -198,6 +198,7 @@ def platforms():
         ('flutter', 'Flutter', 'Dart', 'lib/', 'test/', snake),
         ('rn', 'React Native', 'TypeScript', 'src/', '__tests__/', None),
     ]
+    columns = []
     for key, title, stack, src_root, test_root, fn in specs:
         if key == 'rn':
             def fn(c, test=False):
@@ -205,6 +206,15 @@ def platforms():
                 return f'{c}.tsx' if c.endswith('Screen') else f'{c}.ts'
         body, h = platform_tree(title, stack, src_root, test_root, None, fn)
         open(f'{out}/tree.{key}.svg', 'w').write(svg(440, h, '\n'.join(body), f'{title} feature folder structure'))
+        columns.append((body, h))
+    # All four platforms side by side in one image, for the README.
+    col_w = 352
+    parts, height = [], max(h for _, h in columns)
+    for i, (body, _) in enumerate(columns):
+        parts.append(f'<g transform="translate({i * col_w},0)">' + '\n'.join(body) + '</g>')
+        if i:
+            parts.append(f'<line class="rule" x1="{i * col_w}" y1="24" x2="{i * col_w}" y2="{height - 24}" stroke-width="1"/>')
+    open(f'{out}/tree.all.svg', 'w').write(svg(col_w * 4, height, '\n'.join(parts), 'The same feature folder structure on Android, iOS, Flutter and React Native'))
 
 platforms()
 
