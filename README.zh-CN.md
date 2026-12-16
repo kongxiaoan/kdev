@@ -89,6 +89,63 @@ kdev --version
 
 拉取新代码后，重新执行 `pnpm install && pnpm build`，链接的 `kdev` 会直接用上新代码。取消链接：`npm unlink -g @kongpingan/kdev`。
 
+### 把 MCP server 加到你的 Agent 里
+
+kdev 自带一个 MCP server（`kdev mcp`），AI Agent 接上以后可以分析需求、在所有平台上定位代码、创建项目。用上面任一方式装好 kdev 后，把它加到你的 Agent 里。没有全局安装的话，把 `kdev mcp` 换成 `npx -y @kongpingan/kdev mcp`（JSON / YAML / TOML 配置里写 `command` 为 `npx`，`args` 为 `["-y", "@kongpingan/kdev", "mcp"]`）。
+
+**Claude Code**
+
+```bash
+claude mcp add --scope user kdev -- kdev mcp
+claude mcp list        # 确认：显示 kdev ✓ Connected
+```
+
+由 kdev 创建的项目自带 `.mcp.json`，在这些项目里打开 Claude Code 会提示启用 kdev。
+
+**Codex**
+
+```bash
+codex mcp add kdev -- kdev mcp
+codex mcp list         # 确认：列表里有 kdev
+```
+
+或者写进 `~/.codex/config.toml`：
+
+```toml
+[mcp_servers.kdev]
+command = "kdev"
+args = ["mcp"]
+```
+
+**DeepSeek Harness（dsh）**：存成 `kdev.cordis.yml`，然后运行 `dsh web --patch "$PWD/kdev.cordis.yml"`。想一直生效，就把这段 `insert` 合并进 `$DSH_HOME/cordis.patch.yml`（不要直接覆盖那个文件）。
+
+```yaml
+- insert:
+    - id: kdev
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: kdev
+        transport: stdio
+        command: kdev
+        args: ["mcp"]
+        env: {}
+        cwd: !!js process.cwd()
+```
+
+**WorkBuddy**：在 `~/.workbuddy/.mcp.json` 的 `mcpServers` 里加上 `kdev`（保留原有的条目），然后重启 WorkBuddy。
+
+```json
+{
+  "mcpServers": {
+    "kdev": { "command": "kdev", "args": ["mcp"] }
+  }
+}
+```
+
+**其他 MCP 客户端**：`kdev mcp config generic` 打印通用配置；`kdev mcp config <claude|codex|deepseek|workbuddy> [--npx]` 打印某个客户端的配置。kdev 只打印配置，不会去改你客户端的配置文件。
+
+接好后问 Agent「你有哪些 kdev 工具？」确认一下。更多说明见 [docs/MCP.md](docs/MCP.md)。
+
 ## 创建第一个项目
 
 ```bash
@@ -114,23 +171,7 @@ kdev 会问几个问题，然后生成一个项目，每个平台一个 App：
 
 ## 让 AI Agent 直接用
 
-`kdev mcp` 是一个 MCP server。Codex、Claude Code、DeepSeek Harness、WorkBuddy 等 Agent 接上以后，可以结合现有项目分析需求、给出经过检查的方案，还能自己创建项目、查约定、在所有平台上定位一个类、检查命名：
-
-**1. 安装**（也可以跳过，把下面的 `kdev mcp` 都换成 `npx -y @kongpingan/kdev mcp`）：
-
-```bash
-npm install -g @kongpingan/kdev
-```
-
-**2. 加到你的 Agent 里：**
-
-```bash
-claude mcp add --scope user kdev -- kdev mcp   # Claude Code   → 确认：claude mcp list
-codex mcp add kdev -- kdev mcp                 # Codex         → 确认：codex mcp list
-kdev mcp config deepseek                       # 打印 DeepSeek Harness 的配置（还支持 workbuddy、generic）
-```
-
-**3. 试一试：** 问你的 Agent「你有哪些 kdev 工具？」
+`kdev mcp` 是一个 MCP server。Codex、Claude Code、DeepSeek Harness、WorkBuddy 等 Agent 接上以后，可以结合现有项目分析需求、给出经过检查的方案，还能自己创建项目、查约定、在所有平台上定位一个类、检查命名。各个 Agent 的接入方式见 [安装 → 把 MCP server 加到你的 Agent 里](#把-mcp-server-加到你的-agent-里)。
 
 每个生成的项目也自带 `AGENTS.md`（根目录和每个平台各一份）、`CLAUDE.md` 和 `.mcp.json`，Agent 一打开项目就知道规则和命令。详见 [docs/MCP.md](docs/MCP.md)。
 

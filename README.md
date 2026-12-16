@@ -89,6 +89,63 @@ kdev --version
 
 After pulling new changes, run `pnpm install && pnpm build` again; the linked `kdev` picks them up. Remove the link with `npm unlink -g @kongpingan/kdev`.
 
+### Add the MCP server to your agent
+
+kdev includes an MCP server (`kdev mcp`) that lets AI agents analyze requirements, find code on every platform and create projects. After installing kdev with either option above, add it to your agent. Without a global install, replace `kdev mcp` with `npx -y @kongpingan/kdev mcp` (for JSON / YAML / TOML: `command` `npx`, `args` `["-y", "@kongpingan/kdev", "mcp"]`).
+
+**Claude Code**
+
+```bash
+claude mcp add --scope user kdev -- kdev mcp
+claude mcp list        # check: kdev ✓ Connected
+```
+
+Projects created by kdev already contain `.mcp.json`, so Claude Code offers to enable kdev when you open them.
+
+**Codex**
+
+```bash
+codex mcp add kdev -- kdev mcp
+codex mcp list         # check: kdev is listed
+```
+
+or add to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.kdev]
+command = "kdev"
+args = ["mcp"]
+```
+
+**DeepSeek Harness (dsh)**: save as `kdev.cordis.yml`, then run `dsh web --patch "$PWD/kdev.cordis.yml"`. To keep it, merge the `insert` into `$DSH_HOME/cordis.patch.yml` (don't overwrite that file).
+
+```yaml
+- insert:
+    - id: kdev
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: kdev
+        transport: stdio
+        command: kdev
+        args: ["mcp"]
+        env: {}
+        cwd: !!js process.cwd()
+```
+
+**WorkBuddy**: add the `kdev` entry under `mcpServers` in `~/.workbuddy/.mcp.json` (keep the existing entries), then restart WorkBuddy.
+
+```json
+{
+  "mcpServers": {
+    "kdev": { "command": "kdev", "args": ["mcp"] }
+  }
+}
+```
+
+**Other MCP clients**: `kdev mcp config generic` prints the entry; `kdev mcp config <claude|codex|deepseek|workbuddy> [--npx]` prints the setup for a specific client. kdev only prints configuration; it never edits your clients' files.
+
+Then ask your agent "Which kdev tools do you have?" to check it works. More in [docs/MCP.en.md](docs/MCP.en.md).
+
 ## Create your first app
 
 ```bash
@@ -114,23 +171,7 @@ Skip the questions by passing flags: `kdev create app --name "My Shop" --app-id 
 
 ## Use it from AI agents
 
-`kdev mcp` is an MCP server, so Codex, Claude Code, DeepSeek Harness, WorkBuddy and other agents can analyze a requirement against your project and propose a checked plan, create projects, read the conventions, find a class on every platform and check names themselves:
-
-**1. Install** (or skip this and use `npx -y @kongpingan/kdev mcp` wherever `kdev mcp` appears below):
-
-```bash
-npm install -g @kongpingan/kdev
-```
-
-**2. Add it to your agent:**
-
-```bash
-claude mcp add --scope user kdev -- kdev mcp   # Claude Code   → check: claude mcp list
-codex mcp add kdev -- kdev mcp                 # Codex         → check: codex mcp list
-kdev mcp config deepseek                       # prints setup for DeepSeek Harness (also: workbuddy, generic)
-```
-
-**3. Try it:** ask your agent "Which kdev tools do you have?"
+`kdev mcp` is an MCP server, so Codex, Claude Code, DeepSeek Harness, WorkBuddy and other agents can analyze a requirement against your project and propose a checked plan, create projects, read the conventions, find a class on every platform and check names themselves. Setup for each agent is under [Install → Add the MCP server to your agent](#add-the-mcp-server-to-your-agent).
 
 Every generated project also ships `AGENTS.md` (root and per platform), `CLAUDE.md` and `.mcp.json`, so an agent opened in it knows the rules and the commands. See [docs/MCP.en.md](docs/MCP.en.md).
 
