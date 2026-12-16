@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/logo.svg" width="96" alt="kdev logo">
+
 # kdev
 
 **One architecture for every server and mobile project — and the tools that keep it that way.**

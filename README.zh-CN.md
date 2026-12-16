@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/logo.svg" width="96" alt="kdev logo">
+
 # kdev
 
 **让所有服务端和移动端项目用同一套架构，并有工具把它一直维持下去。**
