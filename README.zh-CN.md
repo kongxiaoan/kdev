@@ -30,6 +30,22 @@ kdev 是一个命令行工具，加上一组 Agent 插件。它让一个团队�
 3. **节奏应该由开发者掌控，而不是被 AI 牵着走。**
    开发者先定结构、先设计好测试用例，再让 AI 一层一层实现。哪一步不满意，就直接去看那一步的代码；看到一个文件，立刻知道上下游和测试在哪里（`kdev related`），读代码的阻力降到最低。
 
+<p align="center"><img src="assets/diagrams/compare.zh-CN.svg" width="860" alt="没有 kdev 时，同一个需求在 iOS 和 Android 上类名各不相同；用了 kdev，每个类一一对应"></p>
+
+## 五分钟学会这套架构
+
+kdev 建立在「三层架构 + MVVM」之上。没接触过也没关系，先记住下面这些就能上手：
+
+<p align="center"><img src="assets/diagrams/layers.svg" width="480" alt="同心圆：Presentation 和 Data 都依赖中间的 Domain"></p>
+
+1. **Domain 是核心**：业务实体、业务规则（UseCase）和数据接口（Repository）。它不依赖任何其他层。
+2. **Presentation 和 Data 在外圈**：都依赖 Domain，彼此不引用。Data 负责*实现* Domain 定义的接口。
+3. **需要几层就用几层**：没有业务规则的列表页不需要 UseCase，ViewModel 直接调 Repository。
+
+一次用户操作沿着 `Screen → ViewModel →（UseCase）→ Repository → DataSource` 往里走，数据再原路返回。看类名的后缀就知道它在哪一层，所有平台都一样。
+
+**[阅读完整指南 →](docs/guide/architecture.zh-CN.md)** 用一个需求从头走到尾，带 Kotlin、Swift、Dart、TypeScript 代码，还讲了测试、依赖注入、背后的设计原则和常见疑问。
+
 ## 设想中的用法
 
 ```bash
@@ -65,7 +81,7 @@ kdev check
 - **移动端**：三层（presentation / domain / data）加 MVVM，按功能分目录，所有平台的类名完全一致。
 - **按需分级**：需求越简单，用的层越少（T0 到 T3）。层可以省，但顺序不能乱，也不能跳过。
 
-详见 [移动端约定](docs/conventions/mobile.md)。
+详见 [架构指南](docs/guide/architecture.zh-CN.md) 和 [移动端约定](docs/conventions/mobile.md)。
 
 ## Agent 插件
 

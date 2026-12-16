@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" role="img" aria-label="没有 kdev / 使用 kdev">
+<style>
+.bg{fill:#ffffff;stroke:#d0d7de}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",Helvetica,Arial,sans-serif;fill:#1f2328}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.mut{fill:#59636e}
+.chip{fill:#f6f8fa;stroke:#d0d7de}
+.ghost{fill:none;stroke:#d0d7de;stroke-dasharray:4 3}
+.ghostt{fill:#afb8c1}
+.lp{fill:#0969da}.ld{fill:#1a7f37}.la{fill:#bc4c00}
+.tp{fill:#0969da}.td{fill:#1a7f37}.ta{fill:#bc4c00}
+.bad{fill:#cf222e}.good{fill:#1a7f37}
+.rule{stroke:#d0d7de}
+.ring{fill:#f6f8fa;stroke:#d0d7de}
+.core{fill:#dafbe1;stroke:#1a7f37}
+.arrow{stroke:#59636e;fill:none;stroke-width:2}
+.ah{fill:#59636e}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0d1117;stroke:#30363d}
+text{fill:#e6edf3}
+.mut{fill:#9198a1}
+.chip{fill:#161b22;stroke:#30363d}
+.ghost{stroke:#30363d}
+.ghostt{fill:#484f58}
+.lp{fill:#4493f8}.ld{fill:#3fb950}.la{fill:#db6d28}
+.tp{fill:#4493f8}.td{fill:#3fb950}.ta{fill:#db6d28}
+.bad{fill:#f85149}.good{fill:#3fb950}
+.rule{stroke:#30363d}
+.ring{fill:#161b22;stroke:#30363d}
+.core{fill:#0f2e1a;stroke:#3fb950}
+.arrow{stroke:#9198a1}
+.ah{fill:#9198a1}
+}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="959" height="489" rx="14"/>
+<text x="480" y="36" text-anchor="middle" font-size="13" class="mut">同一个需求：订单列表</text>
+<text x="40" y="70" font-size="20" font-weight="600" class="bad">✗ 没有 kdev</text>
+<text x="500" y="70" font-size="20" font-weight="600" class="good">✓ 使用 kdev</text>
+<line class="rule" x1="480" y1="56" x2="480" y2="470" stroke-width="1"/>
+<text x="40" y="100" font-size="13" font-weight="600" class="mut">iOS</text>
+<text x="270" y="100" font-size="13" font-weight="600" class="mut">Android</text>
+<text x="500" y="100" font-size="13" font-weight="600" class="mut">iOS</text>
+<text x="730" y="100" font-size="13" font-weight="600" class="mut">Android</text>
+<rect class="chip" x="40" y="112" width="190" height="30" rx="6"/><text class="mono" x="54" y="131.5" font-size="12.5">OrdersController</text>
+<rect class="chip" x="40" y="150" width="190" height="30" rx="6"/><text class="mono" x="54" y="169.5" font-size="12.5">OrderService</text>
+<rect class="chip" x="40" y="188" width="190" height="30" rx="6"/><text class="mono" x="54" y="207.5" font-size="12.5">APIClient+Order</text>
+<rect class="chip" x="40" y="226" width="190" height="30" rx="6"/><text class="mono" x="54" y="245.5" font-size="12.5">OrderCell</text>
+<rect class="chip" x="270" y="112" width="190" height="30" rx="6"/><text class="mono" x="284" y="131.5" font-size="12.5">OrderListFragment</text>
+<rect class="chip" x="270" y="150" width="190" height="30" rx="6"/><text class="mono" x="284" y="169.5" font-size="12.5">OrderManager</text>
+<rect class="chip" x="270" y="188" width="190" height="30" rx="6"/><text class="mono" x="284" y="207.5" font-size="12.5">OrderHelper</text>
+<rect class="chip" x="270" y="226" width="190" height="30" rx="6"/><text class="mono" x="284" y="245.5" font-size="12.5">NetUtils</text>
+<rect class="chip" x="270" y="264" width="190" height="30" rx="6"/><text class="mono" x="284" y="283.5" font-size="12.5">OrderAdapter</text>
+<text x="250" y="132" text-anchor="middle" font-size="15" font-weight="700" class="bad">?</text>
+<text x="250" y="170" text-anchor="middle" font-size="15" font-weight="700" class="bad">?</text>
+<text x="250" y="208" text-anchor="middle" font-size="15" font-weight="700" class="bad">?</text>
+<text x="250" y="246" text-anchor="middle" font-size="15" font-weight="700" class="bad">?</text>
+<rect class="chip" x="500" y="112" width="190" height="30" rx="6"/><rect class="lp" x="500" y="112" width="5" height="30" rx="2"/><text class="mono" x="514" y="131.5" font-size="12.5">OrderListScreen</text>
+<rect class="chip" x="730" y="112" width="190" height="30" rx="6"/><rect class="lp" x="730" y="112" width="5" height="30" rx="2"/><text class="mono" x="744" y="131.5" font-size="12.5">OrderListScreen</text>
+<text x="710" y="132" text-anchor="middle" font-size="15" font-weight="700" class="good">=</text>
+<rect class="chip" x="500" y="150" width="190" height="30" rx="6"/><rect class="lp" x="500" y="150" width="5" height="30" rx="2"/><text class="mono" x="514" y="169.5" font-size="12.5">OrderListViewModel</text>
+<rect class="chip" x="730" y="150" width="190" height="30" rx="6"/><rect class="lp" x="730" y="150" width="5" height="30" rx="2"/><text class="mono" x="744" y="169.5" font-size="12.5">OrderListViewModel</text>
+<text x="710" y="170" text-anchor="middle" font-size="15" font-weight="700" class="good">=</text>
+<rect class="chip" x="500" y="188" width="190" height="30" rx="6"/><rect class="ld" x="500" y="188" width="5" height="30" rx="2"/><text class="mono" x="514" y="207.5" font-size="12.5">OrderRepository</text>
+<rect class="chip" x="730" y="188" width="190" height="30" rx="6"/><rect class="ld" x="730" y="188" width="5" height="30" rx="2"/><text class="mono" x="744" y="207.5" font-size="12.5">OrderRepository</text>
+<text x="710" y="208" text-anchor="middle" font-size="15" font-weight="700" class="good">=</text>
+<rect class="chip" x="500" y="226" width="190" height="30" rx="6"/><rect class="la" x="500" y="226" width="5" height="30" rx="2"/><text class="mono" x="514" y="245.5" font-size="12.5">OrderRepositoryImpl</text>
+<rect class="chip" x="730" y="226" width="190" height="30" rx="6"/><rect class="la" x="730" y="226" width="5" height="30" rx="2"/><text class="mono" x="744" y="245.5" font-size="12.5">OrderRepositoryImpl</text>
+<text x="710" y="246" text-anchor="middle" font-size="15" font-weight="700" class="good">=</text>
+<rect class="chip" x="500" y="264" width="190" height="30" rx="6"/><rect class="la" x="500" y="264" width="5" height="30" rx="2"/><text class="mono" x="514" y="283.5" font-size="12.5">OrderRemoteDataSource</text>
+<rect class="chip" x="730" y="264" width="190" height="30" rx="6"/><rect class="la" x="730" y="264" width="5" height="30" rx="2"/><text class="mono" x="744" y="283.5" font-size="12.5">OrderRemoteDataSource</text>
+<text x="710" y="284" text-anchor="middle" font-size="15" font-weight="700" class="good">=</text>
+<text x="40" y="335" font-size="14"><tspan class="bad">✗ </tspan>换到另一端，得重新读懂一套结构</text>
+<text x="40" y="365" font-size="14"><tspan class="bad">✗ </tspan>改一处小地方，要在两边分别找、分别猜</text>
+<text x="40" y="395" font-size="14"><tspan class="bad">✗ </tspan>AI 一次写一大片，出了问题不知道在哪一层</text>
+<text x="500" y="335" font-size="14"><tspan class="good">✓ </tspan>看懂一端，就能看懂所有端</text>
+<text x="500" y="365" font-size="14"><tspan class="good">✓ </tspan>kdev where 一条命令列出两边的位置</text>
+<text x="500" y="395" font-size="14"><tspan class="good">✓ </tspan>逐层实现，失败的测试直接指向那一层</text>
+<rect class="lp" x="500" y="446" width="10" height="10" rx="2"/><text class="mono mut" x="516" y="455" font-size="12">presentation</text>
+<rect class="ld" x="630" y="446" width="10" height="10" rx="2"/><text class="mono mut" x="646" y="455" font-size="12">domain</text>
+<rect class="la" x="730" y="446" width="10" height="10" rx="2"/><text class="mono mut" x="746" y="455" font-size="12">data</text>
+</svg>

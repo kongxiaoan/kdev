@@ -30,6 +30,22 @@ kdev is a CLI and a set of agent plugins. It gives a team's mobile projects (iOS
 3. **Developers should set the pace, not the AI.**
    Decide the structure and design the test cases first, then let the AI implement one layer at a time. If a step isn't right, go straight to that step's code. From any file, you can see right away where its upstream, downstream and tests live (`kdev related`), so reading code takes as little effort as possible.
 
+<p align="center"><img src="assets/diagrams/compare.en.svg" width="860" alt="Without kdev, the same feature has different class names on iOS and Android; with kdev, every class matches one to one"></p>
+
+## Learn the architecture in 5 minutes
+
+kdev is built on a three-layer architecture plus MVVM. If you haven't used it before, this is all you need to start:
+
+<p align="center"><img src="assets/diagrams/layers.svg" width="480" alt="Concentric layers: Presentation and Data both depend on Domain"></p>
+
+1. **Domain is the core:** entities, business rules (UseCase) and data interfaces (Repository). It depends on nothing.
+2. **Presentation and Data are the outer ring:** both depend on Domain and never on each other. Data *implements* Domain's interfaces.
+3. **Use only the layers a feature needs:** a list page with no business rules has no UseCase; the ViewModel calls the Repository directly.
+
+A user action travels `Screen → ViewModel → (UseCase) → Repository → DataSource`, and the data comes back the same way. The class suffix tells you the layer, on every platform.
+
+**[Read the full guide →](docs/guide/architecture.md)** It walks one feature through every layer with code for Kotlin, Swift, Dart and TypeScript, plus testing, dependency injection, the design principles behind it and common questions.
+
 ## What it will look like
 
 ```bash
@@ -65,7 +81,7 @@ Running `kdev` with no arguments starts a guided mode, so you don't need to reme
 - **Mobile:** three layers (presentation / domain / data) plus MVVM, folders split by feature, identical class names on every platform.
 - **Only the layers a feature needs:** tiers T0–T3. Layers can be left out, but never reordered or skipped over.
 
-Details: [mobile conventions](docs/conventions/mobile.md) (Chinese for now).
+Details: [architecture guide](docs/guide/architecture.md) · [mobile conventions](docs/conventions/mobile.md) (Chinese for now).
 
 ## Agent plugins
 

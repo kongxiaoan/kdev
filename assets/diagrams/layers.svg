@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Three layers: Presentation and Data depend on Domain">
+<style>
+.bg{fill:#ffffff;stroke:#d0d7de}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",Helvetica,Arial,sans-serif;fill:#1f2328}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.mut{fill:#59636e}
+.chip{fill:#f6f8fa;stroke:#d0d7de}
+.ghost{fill:none;stroke:#d0d7de;stroke-dasharray:4 3}
+.ghostt{fill:#afb8c1}
+.lp{fill:#0969da}.ld{fill:#1a7f37}.la{fill:#bc4c00}
+.tp{fill:#0969da}.td{fill:#1a7f37}.ta{fill:#bc4c00}
+.bad{fill:#cf222e}.good{fill:#1a7f37}
+.rule{stroke:#d0d7de}
+.ring{fill:#f6f8fa;stroke:#d0d7de}
+.core{fill:#dafbe1;stroke:#1a7f37}
+.arrow{stroke:#59636e;fill:none;stroke-width:2}
+.ah{fill:#59636e}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0d1117;stroke:#30363d}
+text{fill:#e6edf3}
+.mut{fill:#9198a1}
+.chip{fill:#161b22;stroke:#30363d}
+.ghost{stroke:#30363d}
+.ghostt{fill:#484f58}
+.lp{fill:#4493f8}.ld{fill:#3fb950}.la{fill:#db6d28}
+.tp{fill:#4493f8}.td{fill:#3fb950}.ta{fill:#db6d28}
+.bad{fill:#f85149}.good{fill:#3fb950}
+.rule{stroke:#30363d}
+.ring{fill:#161b22;stroke:#30363d}
+.core{fill:#0f2e1a;stroke:#3fb950}
+.arrow{stroke:#9198a1}
+.ah{fill:#9198a1}
+}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="799" height="449" rx="14"/>
+<circle class="ring" cx="400" cy="225" r="200"/>
+<line class="rule" x1="400" y1="25" x2="400" y2="137" stroke-dasharray="5 4"/>
+<line class="rule" x1="400" y1="313" x2="400" y2="425" stroke-dasharray="5 4"/>
+<circle class="core" cx="400" cy="225" r="88" stroke-width="1.5"/>
+<text x="270" y="95" text-anchor="middle" font-size="16" font-weight="700" class="tp">Presentation</text>
+<text class="mono" x="270" y="122" text-anchor="middle" font-size="12.5">Screen</text>
+<text class="mono" x="270" y="142" text-anchor="middle" font-size="12.5">ViewModel</text>
+<text class="mono" x="270" y="162" text-anchor="middle" font-size="12.5">UiState</text>
+<text x="530" y="95" text-anchor="middle" font-size="16" font-weight="700" class="ta">Data</text>
+<text class="mono" x="530" y="122" text-anchor="middle" font-size="12.5">RepositoryImpl</text>
+<text class="mono" x="530" y="142" text-anchor="middle" font-size="12.5">DataSource</text>
+<text class="mono" x="530" y="162" text-anchor="middle" font-size="12.5">Dto · Mapper</text>
+<text x="400" y="195" text-anchor="middle" font-size="16" font-weight="700" class="td">Domain</text>
+<text class="mono" x="400" y="221" text-anchor="middle" font-size="12.5">Entity</text>
+<text class="mono" x="400" y="241" text-anchor="middle" font-size="12.5">UseCase</text>
+<text class="mono" x="400" y="261" text-anchor="middle" font-size="12.5">Repository</text>
+<text class="mono mut" x="400" y="277" text-anchor="middle" font-size="10.5">(interface)</text>
+<line class="arrow" x1="222" y1="297" x2="335" y2="297"/><path class="ah" d="M347 297 l-12 -6 v12 z"/>
+<line class="arrow" x1="578" y1="297" x2="465" y2="297"/><path class="ah" d="M453 297 l12 -6 v12 z"/>
+<text class="mono mut" x="282" y="287" text-anchor="middle" font-size="12">uses</text>
+<text class="mono mut" x="518" y="287" text-anchor="middle" font-size="12">implements</text>
+</svg>
