@@ -1,0 +1,46 @@
+name: Pages
+
+# Builds website/ and deploys it to GitHub Pages.
+# Automatic deploys on push run only after Pages is enabled and the repository
+# variable PAGES_ENABLED is set to "true" (see docs/WEBSITE.md); manual runs always deploy.
+on:
+  push:
+    branches: [main]
+    paths:
+      - website/**
+      - assets/**
+      - templates/*/template.json
+      - templates/*/package.json
+      - scripts/build-site.js
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || vars.PAGES_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build site
+        run: node scripts/build-site.js _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

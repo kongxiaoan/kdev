@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kdev — one architecture for every mobile app</title>
+  <meta name="description" content="kdev creates Android, iOS, Flutter and React Native apps that share one architecture and identical class names, and lets AI agents work in them through MCP.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    try { const t = localStorage.getItem("kdev-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="28" height="28"><span>kdev</span></a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#start" data-i18n="nav.start">Get started</a>
+        <a href="#architecture" data-i18n="nav.architecture">Architecture</a>
+        <a href="#agents" data-i18n="nav.agents">AI agents</a>
+        <a href="#commands" data-i18n="nav.commands">Commands</a>
+        <a href="#versions" data-i18n="nav.versions">Versions</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="chip" id="lang-toggle" type="button" aria-label="Switch language">中文</button>
+        <button class="chip icon" id="theme-toggle" type="button" aria-label="Toggle theme">◐</button>
+        <a class="chip" href="https://github.com/kongxiaoan/kdev">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <img class="hero-logo" src="assets/logo.svg" alt="kdev logo" width="88" height="88">
+        <h1 data-i18n="hero.title">One architecture for every mobile app</h1>
+        <p class="lead" data-i18n="hero.lead">kdev creates Android, iOS, Flutter and React Native apps that share the same layers and identical class names — and gives AI agents the rules, the context and the tools to keep them that way.</p>
+        <div class="install">
+          <code>npm install -g @kongpingan/kdev</code>
+          <button class="copy" type="button" data-copy="npm install -g @kongpingan/kdev" data-i18n="ui.copy">Copy</button>
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="#start" data-i18n="hero.cta">Create your first app</a>
+          <a class="btn" href="#mcp-install" data-i18n="hero.cta2">Install the MCP server</a>
+        </div>
+        <p class="note" data-i18n="hero.status">Early stage: <code>create app</code>, <code>where</code>, <code>analyze</code> and the MCP server work today; other commands are planned.</p>
+      </div>
+    </section>
+
+    <!-- Problems -->
+    <section class="section" id="why">
+      <div class="wrap">
+        <h2 data-i18n="why.title">Why kdev</h2>
+        <div class="cards three">
+          <article class="card">
+            <span class="num">1</span>
+            <h3 data-i18n="why.1.title">Language isn't the barrier anymore. Stepping into another platform still is.</h3>
+            <p data-i18n="why.1.body">With AI, an Android developer can ship an iOS feature. When the AI gets it wrong, a person has to step in — and faces an unfamiliar structure. kdev gives every platform the same layers and names: read one, read them all.</p>
+          </article>
+          <article class="card">
+            <span class="num">2</span>
+            <h3 data-i18n="why.2.title">The same feature, written twice, in two styles</h3>
+            <p data-i18n="why.2.body">A small manual fix means hunting on each platform. kdev puts a feature into identically named classes in the same layer everywhere, and <code>kdev where</code> finds them in one command.</p>
+          </article>
+          <article class="card">
+            <span class="num">3</span>
+            <h3 data-i18n="why.3.title">You set the pace, not the AI</h3>
+            <p data-i18n="why.3.body">Analyze the requirement, design the structure and the test cases first, then implement one layer at a time. If a step isn't right, you know exactly which file to open.</p>
+          </article>
+        </div>
+        <figure class="figure">
+          <img class="i18n-img" src="assets/diagrams/compare.en.svg" data-src-en="assets/diagrams/compare.en.svg" data-src-zh="assets/diagrams/compare.zh-CN.svg" alt="Without kdev, the same feature has different class names on each platform; with kdev, every class matches one to one" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Get started -->
+    <section class="section alt" id="start">
+      <div class="wrap">
+        <h2 data-i18n="start.title">Get started</h2>
+        <p class="sub" data-i18n="start.sub">Requires Node.js 22+. Android needs a JDK and the Android SDK; iOS needs Xcode and XcodeGen; Flutter and React Native need their own CLIs.</p>
+
+        <ol class="steps">
+          <li>
+            <h3 data-i18n="start.1.title">Install</h3>
+            <div class="tabs" data-tabs>
+              <div class="tablist" role="tablist">
+                <button role="tab" aria-selected="true" data-tab="npm">npm</button>
+                <button role="tab" aria-selected="false" data-tab="source" data-i18n="start.1.source">From source</button>
+              </div>
+              <div class="tabpanel" data-panel="npm">
+<pre><code>npm install -g @kongpingan/kdev
+kdev --version
+
+# or run once without installing
+npx @kongpingan/kdev --help</code></pre>
+              </div>
+              <div class="tabpanel" data-panel="source" hidden>
+<pre><code>git clone https://github.com/kongxiaoan/kdev.git
+cd kdev
+pnpm install
+pnpm build
+cd packages/cli &amp;&amp; npm link   # puts `kdev` on your PATH</code></pre>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 data-i18n="start.2.title">Create an app</h3>
+            <p data-i18n="start.2.body">Run <code>kdev create app</code> and answer a few questions. Every question can also be passed as a flag.</p>
+            <div class="terminal" aria-label="Example session">
+              <div class="terminal-bar"><span></span><span></span><span></span></div>
+<pre><code><span class="p">$</span> kdev create app
+<span class="q">?</span> App name                                      <span class="a">My Shop</span>
+<span class="q">?</span> App ID (Android package name / iOS bundle id) <span class="a">com.example.myshop</span>
+<span class="q">?</span> Project directory                             <span class="a">my-shop</span>
+<span class="q">?</span> Platforms                                     <span class="a">◉ Android ◉ iOS ◉ Flutter ◉ React Native</span>
+<span class="q">?</span> Initialize a git repository?                  <span class="a">Yes</span>
+
+<span class="ok">✓</span> Created my-shop</code></pre>
+            </div>
+<pre><code><span class="c"># without questions</span>
+kdev create app --name "My Shop" --app-id com.example.myshop --platforms android,ios --yes</code></pre>
+          </li>
+          <li>
+            <h3 data-i18n="start.3.title">Open what you got</h3>
+<pre><code>my-shop/
+├── AGENTS.md  CLAUDE.md  .mcp.json   <span class="c"># rules and tools for AI agents</span>
+├── kdev.json                         <span class="c"># app id, platforms, recorded SDK versions</span>
+├── spec/features/home.yaml           <span class="c"># one spec per feature, shared by all platforms</span>
+└── apps/
+    ├── android/   <span class="c"># Kotlin · Jetpack Compose</span>
+    ├── ios/       <span class="c"># Swift · SwiftUI · XcodeGen</span>
+    ├── flutter/   <span class="c"># Dart</span>
+    └── rn/        <span class="c"># TypeScript</span></code></pre>
+            <p data-i18n="start.3.body">Each app starts with a small <code>home</code> feature that shows the architecture end to end, with tests. Each <code>apps/&lt;platform&gt;/</code> has its own <code>AGENTS.md</code> with build and test commands.</p>
+            <div class="platform-grid">
+              <div><strong>Android</strong><code>./gradlew :app:assembleDebug</code><code>./gradlew test</code></div>
+              <div><strong>iOS</strong><code>xcodegen generate</code><code>open MyShop.xcodeproj</code></div>
+              <div><strong>Flutter</strong><code>flutter run</code><code>flutter test</code></div>
+              <div><strong>React Native</strong><code>npm install</code><code>npm test</code></div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="section" id="architecture">
+      <div class="wrap">
+        <h2 data-i18n="arch.title">The architecture in one minute</h2>
+        <div class="split">
+          <figure class="figure tight"><img src="assets/diagrams/layers.svg" alt="Presentation and Data both depend on Domain" loading="lazy"></figure>
+          <div>
+            <ol class="rules">
+              <li data-i18n="arch.r1"><strong>Domain is the core</strong>: entities, business rules (UseCase) and data interfaces (Repository). It depends on nothing.</li>
+              <li data-i18n="arch.r2"><strong>Presentation and Data are peers</strong>: both depend on Domain, never on each other. Data <em>implements</em> Domain's interfaces.</li>
+              <li data-i18n="arch.r3"><strong>The suffix tells you the layer</strong>: <code>Screen</code>, <code>ViewModel</code>, <code>UiState</code> → presentation; <code>UseCase</code>, <code>Repository</code>, entities → domain; <code>Impl</code>, <code>DataSource</code>, <code>Dto</code>, <code>Mapper</code> → data.</li>
+              <li data-i18n="arch.r4"><strong>Only the layers you need</strong>: a list page with no business rules has no UseCase; the ViewModel calls the Repository directly.</li>
+            </ol>
+            <p class="flow"><code>Screen → ViewModel → (UseCase) → Repository → DataSource</code></p>
+          </div>
+        </div>
+
+        <h3 class="h3gap" data-i18n="arch.tiers">Tiers: use only the layers a feature needs</h3>
+        <figure class="figure"><img src="assets/diagrams/tiers.svg" alt="Roles included in tiers T0 to T3" loading="lazy"></figure>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th data-i18n="arch.t.tier">Tier</th><th data-i18n="arch.t.when">When</th><th data-i18n="arch.t.example">Example</th></tr></thead>
+            <tbody>
+              <tr><td>T0</td><td data-i18n="arch.t0">Display only, no state</td><td data-i18n="arch.t0e">About page</td></tr>
+              <tr><td>T1</td><td data-i18n="arch.t1">UI state, no data access</td><td data-i18n="arch.t1e">Local onboarding steps</td></tr>
+              <tr><td>T2</td><td data-i18n="arch.t2">Reads or writes data, no business rules</td><td data-i18n="arch.t2e">Order list</td></tr>
+              <tr><td>T3</td><td data-i18n="arch.t3">Has business rules</td><td data-i18n="arch.t3e">Placing an order</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="callout" data-i18n="arch.usecase">Add a UseCase only if it combines two or more Repositories, holds a business rule, or is shared by two or more ViewModels. A UseCase that forwards one call is over-engineering.</p>
+
+        <h3 class="h3gap" data-i18n="arch.four">One feature, four platforms</h3>
+        <p data-i18n="arch.four.body">Class names are identical everywhere; file names follow each language (Dart uses snake_case). Tests mirror the source folders.</p>
+        <figure class="figure wide"><img src="assets/diagrams/tree.all.svg" alt="The order feature folder structure on Android, iOS, Flutter and React Native" loading="lazy"></figure>
+        <p><a class="more" href="https://github.com/kongxiaoan/kdev/blob/main/docs/guide/architecture.md" data-i18n="arch.guide" data-href-zh="https://github.com/kongxiaoan/kdev/blob/main/docs/guide/architecture.zh-CN.md">Read the full architecture guide →</a></p>
+      </div>
+    </section>
+
+    <!-- Agents -->
+    <section class="section alt" id="agents">
+      <div class="wrap">
+        <h2 data-i18n="agents.title">Use kdev from AI agents</h2>
+        <p class="sub" data-i18n="agents.sub"><code>kdev mcp</code> is an MCP server. Connect it once and your agent can analyze requirements against your project, propose a checked plan, find code on every platform and create projects.</p>
+
+        <h3 id="mcp-install" data-i18n="agents.install">1. Install the MCP server</h3>
+        <p data-i18n="agents.install.body">The MCP server ships inside the kdev CLI. Pick how your agent should start it, add it to your agent, then check that it's connected.</p>
+
+        <div class="mcp-steps">
+          <div class="mcp-step">
+            <span class="mcp-step-n">a</span>
+            <div>
+              <h4 data-i18n="agents.a.title">Choose how to run it</h4>
+              <div class="segmented" role="group" aria-label="How to run kdev">
+                <button type="button" aria-pressed="true" data-variant-pick="global" data-i18n="agents.a.global">Global install</button>
+                <button type="button" aria-pressed="false" data-variant-pick="npx" data-i18n="agents.a.npx">npx (no install)</button>
+              </div>
+<pre data-variant="global"><code>npm install -g @kongpingan/kdev
+kdev mcp config generic   <span class="c"># prints the server entry; proves kdev is on PATH</span></code></pre>
+<pre data-variant="npx" hidden><code><span class="c"># nothing to install; the agent runs:</span>
+npx -y @kongpingan/kdev mcp</code></pre>
+              <p class="note" data-i18n="agents.a.note">Global install starts faster and works offline. npx always runs the latest release but needs network on first start. Until kdev is published to npm, install it from source (see Get started) and use the global form.</p>
+            </div>
+          </div>
+
+          <div class="mcp-step">
+            <span class="mcp-step-n">b</span>
+            <div>
+              <h4 data-i18n="agents.b.title">Add it to your agent</h4>
+              <div class="tabs" data-tabs>
+                <div class="tablist" role="tablist">
+                  <button role="tab" aria-selected="true" data-tab="claude">Claude Code</button>
+                  <button role="tab" aria-selected="false" data-tab="codex">Codex</button>
+                  <button role="tab" aria-selected="false" data-tab="dsh">DeepSeek Harness</button>
+                  <button role="tab" aria-selected="false" data-tab="workbuddy">WorkBuddy</button>
+                  <button role="tab" aria-selected="false" data-tab="other" data-i18n="agents.other">Other</button>
+                </div>
+                <div class="tabpanel" data-panel="claude">
+<pre data-variant="global"><code>claude mcp add --scope user kdev -- kdev mcp</code></pre>
+<pre data-variant="npx" hidden><code>claude mcp add --scope user kdev -- npx -y @kongpingan/kdev mcp</code></pre>
+                  <p data-i18n="agents.claude.verify">Check: <code>claude mcp list</code> shows <code>kdev ✓ Connected</code>; inside Claude Code, <code>/mcp</code> lists its tools. Projects created by kdev already contain <code>.mcp.json</code>, so Claude Code offers to enable kdev there without this step.</p>
+                </div>
+                <div class="tabpanel" data-panel="codex" hidden>
+<pre data-variant="global"><code>codex mcp add kdev -- kdev mcp
+
+<span class="c"># or add to ~/.codex/config.toml</span>
+[mcp_servers.kdev]
+command = "kdev"
+args = ["mcp"]</code></pre>
+<pre data-variant="npx" hidden><code>codex mcp add kdev -- npx -y @kongpingan/kdev mcp
+
+<span class="c"># or add to ~/.codex/config.toml</span>
+[mcp_servers.kdev]
+command = "npx"
+args = ["-y", "@kongpingan/kdev", "mcp"]</code></pre>
+                  <p data-i18n="agents.codex.verify">Check: <code>codex mcp list</code> shows <code>kdev</code>; in a Codex session, <code>/mcp</code> lists its tools.</p>
+                </div>
+                <div class="tabpanel" data-panel="dsh" hidden>
+<pre data-variant="global"><code><span class="c"># save as kdev.cordis.yml</span>
+- insert:
+    - id: kdev
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: kdev
+        transport: stdio
+        command: kdev
+        args: ["mcp"]
+        env: {}
+        cwd: !!js process.cwd()</code></pre>
+<pre data-variant="npx" hidden><code><span class="c"># save as kdev.cordis.yml</span>
+- insert:
+    - id: kdev
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: kdev
+        transport: stdio
+        command: npx
+        args: ["-y", "@kongpingan/kdev", "mcp"]
+        env: {}
+        cwd: !!js process.cwd()</code></pre>
+<pre><code>dsh web --patch "$PWD/kdev.cordis.yml"
+<span class="c"># to keep it: merge the insert into $DSH_HOME/cordis.patch.yml (don't overwrite that file)</span></code></pre>
+                  <p data-i18n="agents.dsh.verify">Check: the session's tool list contains <code>mcp__kdev__kdev_where</code> and the other kdev tools.</p>
+                </div>
+                <div class="tabpanel" data-panel="workbuddy" hidden>
+<pre data-variant="global"><code><span class="c">// ~/.workbuddy/.mcp.json — add "kdev" under "mcpServers", keep existing entries</span>
+{
+  "mcpServers": {
+    "kdev": { "command": "kdev", "args": ["mcp"] }
+  }
+}</code></pre>
+<pre data-variant="npx" hidden><code><span class="c">// ~/.workbuddy/.mcp.json — add "kdev" under "mcpServers", keep existing entries</span>
+{
+  "mcpServers": {
+    "kdev": { "command": "npx", "args": ["-y", "@kongpingan/kdev", "mcp"] }
+  }
+}</code></pre>
+                  <p data-i18n="agents.wb.verify">Restart WorkBuddy, then check that kdev appears in its MCP / connectors list with its tools.</p>
+                </div>
+                <div class="tabpanel" data-panel="other" hidden>
+<pre data-variant="global"><code>kdev mcp config generic     <span class="c"># prints { "mcpServers": { "kdev": { "command": "kdev", "args": ["mcp"] } } }</span>
+kdev mcp config claude      <span class="c"># also: codex, deepseek, workbuddy</span></code></pre>
+<pre data-variant="npx" hidden><code>npx -y @kongpingan/kdev mcp config generic --npx
+<span class="c"># { "mcpServers": { "kdev": { "command": "npx", "args": ["-y", "@kongpingan/kdev", "mcp"] } } }</span></code></pre>
+                  <p data-i18n="agents.other.verify">Any client that starts stdio MCP servers works with this <code>command</code> + <code>args</code>. kdev only prints configuration; it never edits your clients' files.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mcp-step">
+            <span class="mcp-step-n">c</span>
+            <div>
+              <h4 data-i18n="agents.c.title">Try it</h4>
+              <p data-i18n="agents.c.body">Open your agent in a kdev project (or any folder, to create one) and ask: <em>“Which kdev tools do you have?”</em> or <em>“Where is HomeViewModel on each platform?”</em></p>
+              <p class="note" data-i18n="agents.c.trouble">Not showing up? Run the same command in a terminal (<code>kdev mcp</code> should wait silently for input; stop it with Ctrl+C). If it says “command not found”, use the npx form or put the global npm bin folder on the PATH your agent sees.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="h3gap" data-i18n="agents.analyze">2. Analyze before you build</h3>
+        <p data-i18n="agents.analyze.body">Ask for a feature and the agent runs kdev's requirement analysis first. kdev supplies the rules, the project context and the plan format; the agent reasons; kdev checks the plan.</p>
+        <ol class="flowsteps">
+          <li><strong data-i18n="agents.f1.t">Brief</strong><span data-i18n="agents.f1.b"><code>kdev_analyze_requirement</code>: architecture in brief, your features and classes on every platform, related code, checklist, plan format.</span></li>
+          <li><strong data-i18n="agents.f2.t">Analysis</strong><span data-i18n="agents.f2.b">Relation to existing code · tier · future extension · multiple implementations · platforms.</span></li>
+          <li><strong data-i18n="agents.f3.t">Check</strong><span data-i18n="agents.f3.b"><code>kdev_validate_plan</code>: tier vs. layers, names, collisions, cross-feature rules, tests — plus the files to create and change per platform.</span></li>
+          <li><strong data-i18n="agents.f4.t">Approve</strong><span data-i18n="agents.f4.b">You review the plan. No code is written before you say yes.</span></li>
+        </ol>
+        <div class="prompt">
+          <span class="prompt-label" data-i18n="agents.try">Try asking</span>
+          <p data-i18n="agents.try.1">“Analyze this requirement: users can favorite tips and see only favorites on the home screen; syncing to a server may come later. Give me a plan first.”</p>
+        </div>
+
+        <h3 class="h3gap" data-i18n="agents.tools">3. Tools</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th data-i18n="agents.t.tool">Tool</th><th data-i18n="agents.t.what">What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>kdev_analyze_requirement</code></td><td data-i18n="tool.analyze">Analysis brief for a requirement: architecture, existing project, related code, checklist, plan format</td></tr>
+              <tr><td><code>kdev_validate_plan</code></td><td data-i18n="tool.validate">Checks a plan against the conventions and the project; lists files per platform</td></tr>
+              <tr><td><code>kdev_where</code></td><td data-i18n="tool.where">Finds a class or test case id on every platform</td></tr>
+              <tr><td><code>kdev_list_features</code></td><td data-i18n="tool.features">Features, their tier, and which platforms implement them</td></tr>
+              <tr><td><code>kdev_check_names</code></td><td data-i18n="tool.names">Checks class names before files are created</td></tr>
+              <tr><td><code>kdev_conventions</code></td><td data-i18n="tool.conventions">The full architecture rules</td></tr>
+              <tr><td><code>kdev_project_info</code></td><td data-i18n="tool.info">App id, platforms, templates and recorded versions from kdev.json</td></tr>
+              <tr><td><code>kdev_create_app</code></td><td data-i18n="tool.create">Creates a new multi-platform project</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="agents.noagent">No agent? <code>kdev analyze "&lt;requirement&gt;"</code> prints the same brief for any chat tool, and <code>kdev spec check &lt;file&gt;</code> validates a plan.</p>
+      </div>
+    </section>
+
+    <!-- Commands -->
+    <section class="section" id="commands">
+      <div class="wrap">
+        <h2 data-i18n="cmd.title">Commands</h2>
+        <div class="table-wrap">
+          <table class="commands">
+            <thead><tr><th data-i18n="cmd.t.cmd">Command</th><th data-i18n="cmd.t.what">What it does</th><th data-i18n="cmd.t.status">Status</th></tr></thead>
+            <tbody>
+              <tr><td><code>kdev create app</code></td><td data-i18n="cmd.create">Create a multi-platform app from the npm templates</td><td><span class="badge ready" data-i18n="ui.ready">Ready</span></td></tr>
+              <tr><td><code>kdev where &lt;name&gt;</code></td><td data-i18n="cmd.where">Where a class or test case lives on every platform</td><td><span class="badge ready" data-i18n="ui.ready">Ready</span></td></tr>
+              <tr><td><code>kdev analyze "&lt;req&gt;"</code></td><td data-i18n="cmd.analyze">Requirement analysis brief</td><td><span class="badge ready" data-i18n="ui.ready">Ready</span></td></tr>
+              <tr><td><code>kdev spec check &lt;file&gt;</code></td><td data-i18n="cmd.spec">Validate a feature spec / plan</td><td><span class="badge ready" data-i18n="ui.ready">Ready</span></td></tr>
+              <tr><td><code>kdev mcp</code></td><td data-i18n="cmd.mcp">MCP server for AI agents; <code>kdev mcp config &lt;client&gt;</code> prints setup</td><td><span class="badge ready" data-i18n="ui.ready">Ready</span></td></tr>
+              <tr><td><code>kdev add · apply · module</code></td><td data-i18n="cmd.add">Add features, screens, use cases and modules on every platform at once</td><td><span class="badge planned" data-i18n="ui.planned">Planned</span></td></tr>
+              <tr><td><code>kdev related · check · test</code></td><td data-i18n="cmd.related">Upstream/downstream of a file, convention checks, run one test case on every platform</td><td><span class="badge planned" data-i18n="ui.planned">Planned</span></td></tr>
+              <tr><td><code>kdev devices · run · build · publish</code></td><td data-i18n="cmd.run">Find devices, install and run, build and publish</td><td><span class="badge planned" data-i18n="ui.planned">Planned</span></td></tr>
+              <tr><td><code>kdev doctor</code></td><td data-i18n="cmd.doctor">Check and fix the development environment</td><td><span class="badge planned" data-i18n="ui.planned">Planned</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Versions -->
+    <section class="section alt" id="versions">
+      <div class="wrap">
+        <h2 data-i18n="ver.title">Templates and versions</h2>
+        <p class="sub" data-i18n="ver.sub">Each platform comes from its own npm template package, like Capacitor's platform packages. Every SDK and library version a template picks is recorded with a reason, and copied into your project's <code>kdev.json</code>.</p>
+        <div class="tabs" data-tabs id="versions-tabs">
+          <div class="tablist" role="tablist"></div>
+          <div class="versions-panels"></div>
+        </div>
+        <p class="note" id="versions-fallback" data-i18n="ver.fallback">See <code>docs/VERSIONS.md</code> in the repository.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>kdev · Apache-2.0</span>
+      <span class="footer-links">
+        <a href="https://github.com/kongxiaoan/kdev">GitHub</a>
+        <a href="https://www.npmjs.com/package/@kongpingan/kdev">npm</a>
+        <a href="https://github.com/kongxiaoan/kdev/blob/main/docs/MCP.en.md" data-href-zh="https://github.com/kongxiaoan/kdev/blob/main/docs/MCP.md">MCP</a>
+        <a href="https://github.com/kongxiaoan/kdev/blob/main/docs/guide/architecture.md" data-href-zh="https://github.com/kongxiaoan/kdev/blob/main/docs/guide/architecture.zh-CN.md" data-i18n="foot.guide">Architecture guide</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
