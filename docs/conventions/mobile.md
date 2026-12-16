@@ -136,6 +136,55 @@ repositories:
   - name: OrderRepository
     methods: [getOrders(status?), getOrder(id)]
 usecases: []
+tests:
+  OrderListViewModel:
+    - id: shows_orders_after_refresh
+      given: OrderRepository 返回 2 条订单
+      when: Refresh
+      then: UiState 先是 loading，然后显示 2 条订单
+    - id: shows_error_when_load_fails
+      given: OrderRepository 抛出网络错误
+      when: Refresh
+      then: UiState 显示错误信息，可以重试
+  OrderMapper:
+    - id: maps_unknown_status_to_other
+      given: OrderDto 的 status 是未知值
+      when: 转换成 Order
+      then: status 为 OrderStatus.Other
 ```
 
 `kdev apply` 按 spec 在每个平台生成骨架；`kdev check` 检查各平台代码和 spec 是否一致。
+
+## 8. 测试
+
+### 8.1 每个角色对应的测试
+
+| 角色 | 默认生成测试 | 测什么 | 替身 |
+|---|---|---|---|
+| ViewModel | 是 | 用户操作后 UiState 的变化 | `FakeOrderRepository` 或 `FakeGetOrderListUseCase` |
+| UseCase | 是 | 业务规则 | `FakeOrderRepository` |
+| Mapper | 是 | Dto → Entity 的转换，尤其是边界值 | 无 |
+| RepositoryImpl | 可选 | 缓存、数据源之间的取舍 | `FakeOrderRemoteDataSource` |
+| Screen | 可选 | 关键交互（UI 测试） | `FakeOrderListViewModel` |
+
+### 8.2 命名和位置
+
+- **测试类**：`<被测类>Test`，比如 `OrderListViewModelTest`；Dart 文件名照样用 snake_case：`order_list_view_model_test.dart`。
+- **替身**：`Fake<被替换的类>`，放在测试目录的 `fakes/` 下。只用手写的 Fake，不默认引入 mock 框架，这样四个平台的写法一致。
+- **位置**：测试目录的结构和源码目录一一对应：`features/order/presentation/OrderListViewModel` 的测试就在测试目录的 `features/order/presentation/OrderListViewModelTest`。
+- **用例 id**：spec 里每条用例有一个 snake_case 的 id，在每个平台都原样出现：
+
+| 平台 | 写法 |
+|---|---|
+| iOS (XCTest) | `func test_shows_orders_after_refresh()` |
+| Android (JUnit) | `fun shows_orders_after_refresh()` |
+| Flutter | `test('shows_orders_after_refresh', ...)` |
+| React Native (Jest) | `it('shows_orders_after_refresh', ...)` |
+
+这样 `kdev where shows_orders_after_refresh` 能找到这条用例在所有平台的位置，`kdev test shows_orders_after_refresh` 能在所有平台只跑这一条。
+
+### 8.3 用例怎么写
+
+- 用 given / when / then 描述行为，不写实现细节。
+- 用例写在 spec 里，由开发者确认；Agent 可以起草，但不能自行增删已确认的用例。
+- 生成的测试一开始是失败的。逐层实现时，以这一层的测试全部通过作为完成的标准。

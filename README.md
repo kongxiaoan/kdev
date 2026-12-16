@@ -19,9 +19,16 @@ kdev is a CLI and a set of agent plugins. It gives a team's mobile projects (iOS
 
 ## Why
 
-- iOS, Android, Flutter and React Native code all look different, so switching platforms means learning the codebase again.
-- AI writes code fast. Once there is a lot of it, people lose track of where the logic lives and which layer a bug is in.
-- Layering is usually all or nothing: either there is none, or a one-line feature is split into eight classes.
+1. **Language is no longer the barrier, but stepping into another platform's code still is.**
+   With AI, developers no longer need to master every language: an Android developer can ship an iOS feature. But when the AI gets something wrong and a person has to step in, they face an unfamiliar structure and don't know where to start.
+   kdev gives every platform the same layers and class names. Understand one platform and you can read them all.
+
+2. **The same feature, written twice by AI, in two different styles.**
+   When a small manual fix is needed, you have to hunt for it separately on each platform. There is no fast, precise way to find it.
+   kdev puts the same feature into identically named classes in the same layer on every platform. `kdev where` lists them all with one command.
+
+3. **Developers should set the pace, not the AI.**
+   Decide the structure and design the test cases first, then let the AI implement one layer at a time. If a step isn't right, go straight to that step's code. From any file, you can see right away where its upstream, downstream and tests live (`kdev related`), so reading code takes as little effort as possible.
 
 ## What it will look like
 
@@ -39,6 +46,12 @@ kdev plan "Order list with pull-to-refresh and a status filter"
 # Build and install on a connected phone; publish a build
 kdev run --device
 kdev publish --channel testflight
+
+# From any file or class: its upstream, downstream and tests
+kdev related OrderListViewModel
+
+# Run one test case on every platform
+kdev test shows_orders_after_refresh
 
 # Find a class on every platform; check the project still follows the conventions
 kdev where OrderListViewModel

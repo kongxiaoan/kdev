@@ -1,5 +1,15 @@
 # kdev 设计
 
+## 0. 要解决的问题
+
+| 痛点 | 现状 | kdev 的做法 |
+|---|---|---|
+| 1. 语言平权了，但人还是很难及时介入另一端 | 有 AI 后，不用逐一精通每种语言；但另一端的结构陌生，出问题时人接不住 | 所有端用同一套分层和类名，看懂一端就能看懂所有端 |
+| 2. 同一需求在不同端被写成两种风格 | 要做一处小的人工修改，得在每一端分别找、分别猜 | 同一需求在每一端都落到同名的类、同一层；`kdev where` 列出所有端的位置 |
+| 3. 开发节奏被 AI 牵着走 | AI 一次写完一大片，人不知道哪一步出了问题，也不知道该从哪开始读 | 先定结构、先写测试用例，再逐层实现（见第 6 节）；`kdev related` 从任意文件找到上下游和测试 |
+
+所有设计都要能对应回这三点。对不上的功能，先不做。
+
 ## 1. 定位
 
 kdev 包括四样东西：**一套架构约定、一个生成器、一个检查器、一个给 Agent 用的接口**。
@@ -9,7 +19,7 @@ kdev 包括四样东西：**一套架构约定、一个生成器、一个检查�
 - **生成**：让项目从一开始就符合约定（`create`、`add`、`apply`）。
 - **检查**：让项目一直符合约定（`check`）。
 - **Agent 规划**：让 AI 写代码前先按约定想清楚结构（`plan`、MCP）。
-- **定位**：让人在大量代码里快速找到东西（`where`）。
+- **定位**：让人在大量代码里快速找到东西（`where`、`related`）。
 
 ## 2. 用户与命令
 
@@ -64,7 +74,9 @@ kdev 包括四样东西：**一套架构约定、一个生成器、一个检查�
 | 命令 | 作用 |
 |---|---|
 | `kdev plan "<需求>"` | Agent 根据需求输出级别、结构和命名，确认后生成 |
-| `kdev where <类名>` | 列出这个类在各平台的文件位置和所在层 |
+| `kdev where <类名或测试用例 id>` | 列出它在各平台的文件位置和所在层 |
+| `kdev related <文件或类名>` | 列出它的调用链（Screen → ViewModel → UseCase → Repository → DataSource）中的上下游，以及对应的测试 |
+| `kdev test [<类名>\|<用例 id>] [--platform]` | 只跑某个类或某条用例在各平台的测试 |
 | `kdev check` | 检查分层、命名、依赖方向，以及代码和 spec 是否一致 |
 | `kdev mcp` | 启动 MCP server，把以上能力提供给任意 Agent |
 
@@ -182,7 +194,27 @@ spec 写入 spec/features/order.yaml
 - **插件版本跟随 CLI。** 插件声明它需要的最低 CLI 版本，版本不够时提示升级。
 - **插件生成的内容不带 Agent 署名。** 生成的代码、commit、PR 描述里都不加「由某某 Agent 生成」之类的标记。
 
-## 6. 检查器（`kdev check`）
+## 6. 开发流程：开发者控制节奏
+
+一个功能从需求到完成，分成可以随时停下来检查的几步：
+
+| 步骤 | 谁做 | 产物 | 开发者检查什么 |
+|---|---|---|---|
+| 1. 规划 | `kdev plan` | spec：级别、类、命名 | 结构对不对，层是不是多了或少了 |
+| 2. 设计测试用例 | 开发者，或 Agent 起草、开发者确认 | spec 里的 `tests` | 每一层要验证什么行为 |
+| 3. 生成骨架 | `kdev apply` | 所有平台的类和测试（测试先失败） | 不用细看，结构由生成器保证 |
+| 4. 逐层实现 | Agent 或开发者，一次一层：data → domain → presentation | 实现代码 | 这一层的测试是否通过，代码是否满意 |
+| 5. 收尾 | `kdev check` + `kdev test` | 全部通过 | 各平台是否一致 |
+
+要点：
+
+- **测试用例写在 spec 里，各平台共用。** 同一条用例在每个平台的测试里有同一个 id，所以「这个行为在 iOS 上过了，在 Android 上没过」一眼就能看出来。
+- **一次一层。** Agent 每次只实现一层，跑过这一层的测试再进下一层。哪一层不满意，就只看、只改那一层。
+- **哪一步出问题，就去那一步。** 测试失败时，失败的用例 id 直接对应到某一层的某个类，`kdev related` 再给出它的上下游。
+
+测试的命名和位置规则见[移动端约定第 8 节](conventions/mobile.md#8-测试)。
+
+## 7. 检查器（`kdev check`）
 
 | 规则 | 例子 |
 |---|---|
@@ -195,7 +227,7 @@ spec 写入 spec/features/order.yaml
 
 实现上用 tree-sitter 解析 Swift、Kotlin、Dart、TypeScript，只看声明和 import，不做完整编译。每条规则都可以在 `kdev.json` 里调整级别（error / warn / off）。
 
-## 7. CLI 自身的技术选型
+## 8. CLI 自身的技术选型
 
 - TypeScript + Node 20 以上，pnpm monorepo。
 - 包划分：
@@ -211,13 +243,13 @@ spec 写入 spec/features/order.yaml
 - 版本发布：用 changesets 管理版本和 CHANGELOG；CLI、插件、模板分别有自己的版本号。
 - 约定本身（层、角色、后缀、动词表、分级规则）写成一份机器可读的定义，放在 `packages/core/conventions`。生成器、检查器、AGENTS.md 都从这份定义派生，保证三者说的是同一套规则。
 
-## 8. 路线图
+## 9. 路线图
 
 | 阶段 | 内容 |
 |---|---|
 | M0 | 约定文档定稿（当前） |
-| M1 | core + Android、iOS 模板 + `create app`、`add`、`where`、`doctor`、`devices`、`run` |
-| M2 | Flutter、RN 模板 + `module` + spec + `apply` + `check` |
+| M1 | core + Android、iOS 模板 + `create app`、`add`、`where`、`related`、`doctor`、`devices`、`run` |
+| M2 | Flutter、RN 模板 + `module` + spec（含测试用例）+ `apply` + `check` + `test` |
 | M3 | `plan` + `kdev mcp` + 生成 AGENTS.md + Claude Code 插件 |
 | M4 | 其他 Agent 插件 + `build`、`publish` |
 | M5 | `upgrade` |
@@ -226,7 +258,7 @@ spec 写入 spec/features/order.yaml
 
 先做两个平台，把约定在真实代码里验证一遍，再推到四个平台。约定改起来比模板便宜，越早用真实代码检验越好。
 
-## 9. 待定事项
+## 10. 待定事项
 
 1. **npm 包名。** `kdev` 已经被别人占用（一个与本项目无关的 CLI）。建议用 scope 包，比如 `@kdev/cli`，命令名仍然是 `kdev`。scope `@kdev` 下目前查不到包，但这个 npm 组织名能不能注册还要确认。备选：换一个项目名。
 2. **生成代码的许可。** kdev 本身用 Apache-2.0。按 Apache-2.0，从模板生成的代码严格来说也带着这个协议。建议把 `templates/` 单独声明为 0BSD 或 MIT-0，让生成的代码归用户、不带任何义务。
