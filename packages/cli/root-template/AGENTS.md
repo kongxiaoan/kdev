@@ -1,6 +1,35 @@
 # AGENTS.md
 
-This project was created with kdev. Every platform under `apps/` follows the same architecture. Follow these rules when you add or change code, on every platform.
+This project was created with [kdev](https://github.com/kongxiaoan/kdev). Every platform under `apps/` follows the same architecture. Follow these rules when you add or change code, on every platform.
+
+## Project map
+
+| Path | What |
+|---|---|
+| `kdev.json` | App name, app id, platforms and their folders, and the SDK / library versions each platform was created with |
+| `spec/features/<feature>.yaml` | One spec per feature, shared by all platforms: tier, classes, test cases |
+| `apps/<platform>/` | One app per platform. **Each has its own `AGENTS.md` with build/test commands and platform specifics; read it before working there.** |
+
+## kdev tools
+
+If the `kdev` MCP server is connected (this folder's `.mcp.json` sets it up for Claude Code; `kdev mcp config <client>` prints setup for Codex, DeepSeek Harness, WorkBuddy and others), use it:
+
+| Tool | Use it to |
+|---|---|
+| `kdev_conventions` | Read these rules in full, including the role/suffix table |
+| `kdev_project_info` | See platforms, folders and recorded versions |
+| `kdev_list_features` | See every feature, its tier and which platforms implement it |
+| `kdev_where` | Find a class or test case id on every platform (handles Dart snake_case and Jest file names) |
+| `kdev_check_names` | Check class names before creating files |
+
+Without MCP, the CLI does the same: `kdev where HomeViewModel`, `kdev where shows_tips_after_refresh`.
+
+## Workflow for a new or changed feature
+
+1. Write or update `spec/features/<feature>.yaml`: tier (see below), classes, test cases with snake_case ids. Check new names with `kdev_check_names`.
+2. On each platform in `kdev.json` (unless the user asked for fewer): create the classes with the spec's names, write the spec's tests first, then implement one layer at a time (data → domain → presentation), running that platform's tests after each layer.
+3. Use `kdev_where` to confirm the feature exists on every platform with the same class names.
+4. Don't change versions recorded in `kdev.json` silently.
 
 ## Layers
 
@@ -38,9 +67,7 @@ Add a UseCase only if it combines two or more Repositories, holds a business rul
 ## Same feature, every platform
 
 - Class names are identical on all platforms; file names follow each language (Dart uses snake_case).
-- Before adding a feature, write or update `spec/features/<feature>.yaml` (tier, classes, test cases), then implement it on every platform in `apps/`.
 - Test case ids from the spec appear verbatim in test names on every platform (`test_<id>` in XCTest, `<id>` in JUnit, `test('<id>')` in Flutter, `it('<id>')` in Jest).
-- Implement one layer at a time (data → domain → presentation) and make that layer's tests pass before moving on.
 
 ## Versions
 

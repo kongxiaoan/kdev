@@ -129,7 +129,16 @@ App ID 的规则（CLI 会校验）：至少两段，用 `.` 分隔，每段以�
 
 用例 id 在每个平台按[移动端约定第 8.2 节](conventions/mobile.md#8-测试)的写法出现在测试方法名里。
 
-## 6. 依赖注入
+## 6. 给 Agent 的说明（必需）
+
+每个模板的 `files/` 里必须有：
+
+- `AGENTS.md`：开头指向项目根目录的 `../../AGENTS.md`，再写这个平台的目录对照、构建和测试命令（包括按用例 id 只跑一条测试）、在这个平台加功能的步骤、平台特有的写法。
+- `CLAUDE.md`：只有一行 `@AGENTS.md`，让 Claude Code 读到同一份内容。
+
+项目根目录的 `AGENTS.md`、`CLAUDE.md`、`.mcp.json` 由 CLI 自带的 `packages/cli/root-template/` 生成。
+
+## 6.1 依赖注入
 
 第一版四个平台都用手写的 `AppContainer`，不引入 Hilt、get_it 等框架，这样四个平台的组装方式完全一致，也少一层学习成本。
 

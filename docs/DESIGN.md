@@ -78,7 +78,8 @@ kdev 包括四样东西：**一套架构约定、一个生成器、一个检查�
 | `kdev related <文件或类名>` | 列出它的调用链（Screen → ViewModel → UseCase → Repository → DataSource）中的上下游，以及对应的测试 |
 | `kdev test [<类名>\|<用例 id>] [--platform]` | 只跑某个类或某条用例在各平台的测试 |
 | `kdev check` | 检查分层、命名、依赖方向，以及代码和 spec 是否一致 |
-| `kdev mcp` | 启动 MCP server，把以上能力提供给任意 Agent |
+| `kdev mcp` | 启动 MCP server，把以上能力提供给任意 Agent（已实现第一批工具，见 [MCP.md](MCP.md)） |
+| `kdev mcp config <client>` | 打印 Claude Code、Codex、DeepSeek Harness、WorkBuddy 等客户端的接入配置 |
 
 **环境**
 

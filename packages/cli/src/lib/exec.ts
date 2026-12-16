@@ -25,7 +25,9 @@ export function which(tool: string): string | undefined {
 export function run(command: string[], cwd: string): Promise<number> {
   return new Promise((resolve, reject) => {
     const [bin, ...args] = command;
-    const child = spawn(bin, args, { cwd, stdio: "inherit", shell: isWindows });
+    // In MCP mode stdin/stdout carry the protocol: children must not read stdin or write to stdout.
+    const stdio = process.env.KDEV_MCP === "1" ? (["ignore", 2, 2] as const) : "inherit";
+    const child = spawn(bin, args, { cwd, stdio: stdio as never, shell: isWindows });
     child.on("error", reject);
     child.on("close", (code) => resolve(code ?? 1));
   });

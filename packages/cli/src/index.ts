@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 import { Command, Option } from "commander";
 import { createApp, CreateAppOptions } from "./commands/create-app";
+import { readProject } from "./lib/project";
+import { where } from "./lib/where";
+import { Client, clientConfig, CLIENTS } from "./mcp/clients";
+import { startMcpServer } from "./mcp/server";
 // Read at runtime so package.json stays outside rootDir; resolves to packages/cli/package.json.
 const { version } = require("../package.json") as { version: string };
 
@@ -67,11 +71,49 @@ planned(program.command("publish").description("Publish a build").option("--chan
 
 // Conventions & AI
 planned(program.command("plan <request>").description("Let the agent propose tiers, structure and names for a feature"));
-planned(program.command("where <name>").description("Show where a class or test case lives on every platform"));
+program
+  .command("where <name>")
+  .description("Show where a class or test case id lives on every platform")
+  .option("--json", "print JSON")
+  .action((name: string, opts: { json?: boolean }) => {
+    const project = readProject(process.cwd());
+    const hits = where(project, name);
+    if (opts.json) {
+      console.log(JSON.stringify({ root: project.root, query: name, hits }, null, 2));
+      return;
+    }
+    if (!hits.length) {
+      console.log(`Nothing named ${name} in ${project.root}`);
+      process.exitCode = 1;
+      return;
+    }
+    for (const h of hits) {
+      const where = [h.layer, h.feature && `feature ${h.feature}`].filter(Boolean).join(", ");
+      console.log(`${h.platform.padEnd(8)} ${h.path}${h.line ? `:${h.line}` : ""}${where ? `  (${where})` : ""}`);
+    }
+    const missing = Object.keys(project.platforms).filter((p) => !hits.some((h) => h.platform === p));
+    if (missing.length) console.log(`\nnot found on: ${missing.join(", ")}`);
+  });
 planned(program.command("related <target>").description("Show upstream, downstream and tests of a file or class"));
 planned(program.command("test [target]").description("Run tests for a class or test case on every platform"));
 planned(program.command("check").description("Check layers, names and cross-platform consistency"));
-planned(program.command("mcp").description("Start the MCP server for coding agents"));
+const mcp = program.command("mcp").description("MCP server for coding agents (Claude Code, Codex, DeepSeek Harness, WorkBuddy …)");
+mcp
+  .command("serve", { isDefault: true })
+  .description("Start the MCP server on stdio (what `kdev mcp` runs)")
+  .action(async () => {
+    await startMcpServer(version);
+  });
+mcp
+  .command("config <client>")
+  .description(`Print setup for an MCP client: ${CLIENTS.join(", ")}`)
+  .option("--npx", "launch through npx instead of a global kdev install")
+  .action((client: string, opts: { npx?: boolean }) => {
+    if (!(CLIENTS as readonly string[]).includes(client)) {
+      throw new Error(`Unknown client "${client}". Use one of: ${CLIENTS.join(", ")}`);
+    }
+    process.stdout.write(clientConfig(client as Client, opts.npx === true));
+  });
 
 // Environment
 planned(program.command("doctor").description("Check the development environment").option("--fix", "try to fix problems"));

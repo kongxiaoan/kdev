@@ -48,7 +48,16 @@ function rootTemplateDir(): string {
   throw new Error("kdev is missing its root-template directory; reinstall kdev.");
 }
 
-export async function createApp(opts: CreateAppOptions, cliVersion: string): Promise<void> {
+export interface CreateAppResult {
+  projectDir: string;
+  appName: string;
+  appId: string;
+  platforms: Array<{ platform: Platform; outputDir: string; template: string; nextSteps: string[] }>;
+  stillToDo: string[];
+  warnings: string[];
+}
+
+export async function createApp(opts: CreateAppOptions, cliVersion: string): Promise<CreateAppResult | undefined> {
   const interactive = !opts.yes && process.stdin.isTTY === true && process.stdout.isTTY === true;
   const answers = await collectAnswers(opts, interactive);
   const projectDir = path.resolve(answers.dir);
@@ -63,7 +72,7 @@ export async function createApp(opts: CreateAppOptions, cliVersion: string): Pro
   printSummary(answers, projectDir, templates);
   if (interactive && !(await confirm({ message: "Create the project?", default: true }))) {
     console.log("Cancelled.");
-    return;
+    return undefined;
   }
 
   fs.mkdirSync(projectDir, { recursive: true });
@@ -120,7 +129,22 @@ export async function createApp(opts: CreateAppOptions, cliVersion: string): Pro
     else manual.push("git init  # git was not found");
   }
 
-  printDone(projectDir, templates, manual, warnings, (t) => buildTokens({ appName: answers.appName, appId: answers.appId, version: cliVersion, outputDir: t.manifest.outputDir }));
+  const tokensFor = (t: ResolvedTemplate) =>
+    buildTokens({ appName: answers.appName, appId: answers.appId, version: cliVersion, outputDir: t.manifest.outputDir });
+  printDone(projectDir, templates, manual, warnings, tokensFor);
+  return {
+    projectDir,
+    appName: answers.appName,
+    appId: answers.appId,
+    platforms: templates.map((t) => ({
+      platform: t.platform,
+      outputDir: t.manifest.outputDir,
+      template: `${t.packageName}@${t.packageVersion}`,
+      nextSteps: (t.manifest.nextSteps ?? []).map((s) => replaceTokens(s, tokensFor(t))),
+    })),
+    stillToDo: manual,
+    warnings,
+  };
 }
 
 async function collectAnswers(opts: CreateAppOptions, interactive: boolean): Promise<Answers> {

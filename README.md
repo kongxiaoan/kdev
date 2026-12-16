@@ -112,6 +112,18 @@ Skip the questions by passing flags: `kdev create app --name "My Shop" --app-id 
 - Every project starts with a small `home` feature that shows the architecture end to end, with tests.
 - The SDK, toolchain and library versions each platform was created with are recorded in `kdev.json`. See [docs/VERSIONS.md](docs/VERSIONS.md) for the current choices.
 
+## Use it from AI agents
+
+`kdev mcp` is an MCP server, so Codex, Claude Code, DeepSeek Harness, WorkBuddy and other agents can create projects, read the conventions, find a class on every platform and check names themselves:
+
+```bash
+claude mcp add --scope user kdev -- kdev mcp   # Claude Code
+codex mcp add kdev -- kdev mcp                 # Codex
+kdev mcp config deepseek                       # prints setup for DeepSeek Harness (also: workbuddy, generic)
+```
+
+Every generated project also ships `AGENTS.md` (root and per platform), `CLAUDE.md` and `.mcp.json`, so an agent opened in it knows the rules and the commands. See [docs/MCP.en.md](docs/MCP.en.md).
+
 ## What it will look like
 
 ```bash
