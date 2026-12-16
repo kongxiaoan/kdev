@@ -74,6 +74,8 @@ kdev 包括四样东西：**一套架构约定、一个生成器、一个检查�
 | 命令 | 作用 |
 |---|---|
 | `kdev plan "<需求>"` | Agent 根据需求输出级别、结构和命名，确认后生成 |
+| `kdev analyze "<需求>"` | 打印需求分析材料（架构简介、现有项目、相关代码、分析步骤、方案格式），MCP 里是 `kdev_analyze_requirement`（已实现） |
+| `kdev spec check <文件>` | 检查功能 spec / 分析方案，并按平台列出要新建和修改的文件，MCP 里是 `kdev_validate_plan`（已实现） |
 | `kdev where <类名或测试用例 id>` | 列出它在各平台的文件位置和所在层 |
 | `kdev related <文件或类名>` | 列出它的调用链（Screen → ViewModel → UseCase → Repository → DataSource）中的上下游，以及对应的测试 |
 | `kdev test [<类名>\|<用例 id>] [--platform]` | 只跑某个类或某条用例在各平台的测试 |

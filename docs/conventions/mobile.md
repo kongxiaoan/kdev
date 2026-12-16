@@ -164,7 +164,17 @@ tests:
       then: status 为 OrderStatus.Other
 ```
 
-`kdev apply` 按 spec 在每个平台生成骨架；`kdev check` 检查各平台代码和 spec 是否一致。
+需求分析的方案也用这个格式，还可以多写几项：
+
+| 字段 | 内容 |
+|---|---|
+| `platforms` | 这个功能涉及哪些平台，默认是 `kdev.json` 里的全部 |
+| `usecases[].reason` | 这个 UseCase 满足哪个条件：(a) 组合多个 Repository，(b) 有业务规则，(c) 被多个 ViewModel 共用 |
+| `relatesTo.reuse` / `relatesTo.changes` | 复用或修改了哪些现有的类。只能复用其他功能的 domain 层（实体、Repository 接口、UseCase） |
+| `implementations` | 某个接口现在有几个实现、以后可能加哪些、为什么 |
+| `extensionPoints` | 以后可能的变化、为它留的接口，以及现在明确不做什么 |
+
+`kdev spec check <文件>`（或 MCP 工具 `kdev_validate_plan`）检查这些规则。`kdev apply` 按 spec 在每个平台生成骨架；`kdev check` 检查各平台代码和 spec 是否一致。
 
 ## 8. 测试
 

@@ -114,7 +114,7 @@ kdev 会问几个问题，然后生成一个项目，每个平台一个 App：
 
 ## 让 AI Agent 直接用
 
-`kdev mcp` 是一个 MCP server。Codex、Claude Code、DeepSeek Harness、WorkBuddy 等 Agent 接上以后，可以自己创建项目、查约定、在所有平台上定位一个类、检查命名：
+`kdev mcp` 是一个 MCP server。Codex、Claude Code、DeepSeek Harness、WorkBuddy 等 Agent 接上以后，可以结合现有项目分析需求、给出经过检查的方案，还能自己创建项目、查约定、在所有平台上定位一个类、检查命名：
 
 ```bash
 claude mcp add --scope user kdev -- kdev mcp   # Claude Code
