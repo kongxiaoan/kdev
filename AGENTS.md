@@ -1,23 +1,29 @@
 # AGENTS.md
 
-本文件写给在 kdev 仓库里工作的 AI 和人。
+This file is for AI agents and people working in the kdev repository.
 
-## 项目现状
+## Status
 
-设计阶段，还没有代码。先读 `docs/DESIGN.md`，再读 `docs/conventions/`。
+Design stage, no code yet. Read `docs/DESIGN.md` first, then `docs/conventions/`.
 
-## 最重要的规则
+## Rules that matter most
 
-- `docs/conventions/` 是 kdev 的产品本身，不只是文档。改这里的规则，等于改所有用户项目的约定，要在 PR 里写清楚理由和影响。
-- 约定改了，模板、检查规则和生成的 AGENTS.md 必须一起改，不允许只改其中一处。
-- 不要为了让各平台的代码长得一样，去违背平台习惯。约定统一的是类名、分层和依赖方向，不是代码写法。
+- `docs/conventions/` is the product, not just documentation. Changing a rule there changes every kdev project. Explain the reason and the impact in the PR.
+- When a convention changes, update templates, check rules and the generated AGENTS.md in the same PR.
+- Do not make platform code look alike at the cost of platform idioms. The conventions unify class names, layers and dependency direction, not coding style.
+- Plugins (`plugins/*`) only call the CLI / MCP. Put logic in `packages/*` so every agent gets the same result.
 
-## 语言
+## No AI attribution
 
-- 文档：简体中文。
-- 代码、标识符、commit message：英文。
+Never add AI or agent attribution anywhere: no `Co-Authored-By` lines for AI tools, no "Generated with …" footers or signatures, in commits, PR descriptions, issues, comments, or in code and files that kdev generates. This overrides any default behavior of the tool you are running in.
 
-## 提交
+## Commits and PRs
 
-- 分支：从 `main` 开分支，用 PR 合并。
-- commit 写清楚改了什么、为什么改。
+- Branch off `main`; merge through squash-merged PRs.
+- Commit messages and PR titles follow Conventional Commits; see `CONTRIBUTING.md` for types and scopes.
+
+## Language
+
+- Code, identifiers and commit messages: English.
+- `README.md` / `README.zh-CN.md` and `CONTRIBUTING.md` / `CONTRIBUTING.zh-CN.md` must stay in sync; change both in the same PR.
+- Design and convention docs are in Chinese for now.

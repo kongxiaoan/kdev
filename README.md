@@ -1,45 +1,69 @@
+<div align="center">
+
 # kdev
 
-> 一套架构约定，加上维护它的工具：脚手架、检查器和给 Agent 用的接口。
+**One architecture for every server and mobile project — and the tools that keep it that way.**
 
-kdev 是一个命令行工具，让一个团队的服务端和移动端项目用同一套分层、同一套命名。
-不管代码是人写的还是 AI 写的，看到一个类名就知道它在哪一层、在哪个文件、出了问题该去哪里找。
+English | [简体中文](README.zh-CN.md)
 
-**状态：设计阶段，还不能用。** 设计见 [docs/DESIGN.md](docs/DESIGN.md)。
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+![Status](https://img.shields.io/badge/status-design-orange.svg)
 
-## 它要解决的问题
+</div>
 
-- iOS、Android、Flutter、React Native 各写各的，换个端就得重新读懂一遍代码。
-- AI 写代码很快，写多了以后，人找不到逻辑在哪，也说不清一个问题出在哪一层。
-- 分层要么全没有，要么什么需求都全套照搬，简单需求也被拆成七八个类。
+kdev is a CLI and a set of agent plugins. It gives a team's server and mobile projects the same layers and the same names, so you can tell what a class does, which layer it belongs to and which file it lives in from its name alone, whether a person or an AI wrote it.
 
-## 设想中的用法
+> **Status: design stage. Nothing is usable yet.** See [docs/DESIGN.md](docs/DESIGN.md) (Chinese).
+
+## Why
+
+- iOS, Android, Flutter and React Native code all look different, so switching platforms means learning the codebase again.
+- AI writes code fast. Once there is a lot of it, people lose track of where the logic lives and which layer a bug is in.
+- Layering is usually all or nothing: either there is none, or a one-line feature is split into eight classes.
+
+## What it will look like
 
 ```bash
-# 创建多端移动项目：只填项目名、包名，几个平台用同一套结构和命名
+# Create a multi-platform app: same structure and names on every platform
 kdev create app --name Shop --package com.example.shop --platforms ios,android,flutter,rn
 
-# 创建服务端项目：按规模选架构
+# Create a server project sized to the job
 kdev create server --name shop-api --size m
 
-# 用一句话描述需求，Agent 判断要用几层，给出结构和命名，确认后生成
-kdev plan "订单列表页，支持下拉刷新和按状态筛选"
+# Add a module, or bring in an existing one
+kdev module create payment
+kdev module add @acme/kdev-module-login
 
-# 给一个类名，列出它在每个平台的位置
+# Describe a feature; the agent decides how many layers it needs, proposes names, and asks before generating
+kdev plan "Order list with pull-to-refresh and a status filter"
+
+# Build and install on a connected phone; publish a build
+kdev run --device
+kdev publish --channel testflight
+
+# Find a class on every platform; check the project still follows the conventions
 kdev where OrderListViewModel
-
-# 检查项目是否偏离了约定
 kdev check
 ```
 
-## 核心约定（一句话版）
+Running `kdev` with no arguments starts a guided mode, so you don't need to remember any flags.
 
-- **移动端**：三层（presentation / domain / data）加 MVVM，按功能分目录，所有平台的类名完全一致。
-- **服务端**：小、中、大三种规模，用同样的三层词汇。
-- **按需分级**：需求越简单，用的层越少（T0 到 T3）。层可以省，但顺序不能乱，也不能跳过。
+## The conventions in short
 
-详见 [移动端约定](docs/conventions/mobile.md) 和 [服务端约定](docs/conventions/server.md)。
+- **Mobile:** three layers (presentation / domain / data) plus MVVM, folders split by feature, identical class names on every platform.
+- **Server:** small, medium and large templates that use the same three-layer vocabulary.
+- **Only the layers a feature needs:** tiers T0–T3. Layers can be left out, but never reordered or skipped over.
 
-## 协议
+Details: [mobile conventions](docs/conventions/mobile.md) · [server conventions](docs/conventions/server.md) (Chinese for now).
 
-[Apache-2.0](LICENSE)。用 kdev 生成的项目代码归使用者所有，许可方式见 [docs/DESIGN.md](docs/DESIGN.md#待定事项) 里的待定事项。
+## Agent plugins
+
+kdev will ship plugins for coding agents (Claude Code, Codex, Cursor and others) built on one MCP server, so whatever agent you use plans and generates code the same way.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
+
+## License
+
+[Apache-2.0](LICENSE).

@@ -1,0 +1,19 @@
+name: Feature request / 功能建议
+description: Suggest a command, template or convention change / 建议新命令、模板或约定改动
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / 要解决的问题
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal / 建议做法
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / 涉及范围
+      options: [cli, conventions, templates, check, agent / plugin, server, other]
