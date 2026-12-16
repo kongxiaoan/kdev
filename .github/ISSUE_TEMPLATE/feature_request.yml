@@ -16,4 +16,4 @@ body:
     id: area
     attributes:
       label: Area / 涉及范围
-      options: [cli, conventions, templates, check, agent / plugin, server, other]
+      options: [cli, conventions, templates, check, agent / plugin, run / publish, other]

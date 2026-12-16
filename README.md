@@ -4,7 +4,7 @@
 
 # kdev
 
-**One architecture for every server and mobile project — and the tools that keep it that way.**
+**One architecture for every mobile project — and the tools that keep it that way.**
 
 English | [简体中文](README.zh-CN.md)
 
@@ -13,7 +13,7 @@ English | [简体中文](README.zh-CN.md)
 
 </div>
 
-kdev is a CLI and a set of agent plugins. It gives a team's server and mobile projects the same layers and the same names, so you can tell what a class does, which layer it belongs to and which file it lives in from its name alone, whether a person or an AI wrote it.
+kdev is a CLI and a set of agent plugins. It gives a team's mobile projects (iOS, Android, Flutter, React Native) the same layers and the same names, so you can tell what a class does, which layer it belongs to and which file it lives in from its name alone, whether a person or an AI wrote it.
 
 > **Status: design stage. Nothing is usable yet.** See [docs/DESIGN.md](docs/DESIGN.md) (Chinese).
 
@@ -28,9 +28,6 @@ kdev is a CLI and a set of agent plugins. It gives a team's server and mobile pr
 ```bash
 # Create a multi-platform app: same structure and names on every platform
 kdev create app --name Shop --package com.example.shop --platforms ios,android,flutter,rn
-
-# Create a server project sized to the job
-kdev create server --name shop-api --size m
 
 # Add a module, or bring in an existing one
 kdev module create payment
@@ -53,10 +50,9 @@ Running `kdev` with no arguments starts a guided mode, so you don't need to reme
 ## The conventions in short
 
 - **Mobile:** three layers (presentation / domain / data) plus MVVM, folders split by feature, identical class names on every platform.
-- **Server:** small, medium and large templates that use the same three-layer vocabulary.
 - **Only the layers a feature needs:** tiers T0–T3. Layers can be left out, but never reordered or skipped over.
 
-Details: [mobile conventions](docs/conventions/mobile.md) · [server conventions](docs/conventions/server.md) (Chinese for now).
+Details: [mobile conventions](docs/conventions/mobile.md) (Chinese for now).
 
 ## Agent plugins
 

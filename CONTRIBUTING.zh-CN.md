@@ -12,7 +12,7 @@
 
 ## 流程
 
-1. Fork 仓库，从 `main` 开分支：`feat/module-add`、`fix/where-dart-paths`、`docs/server-tiers`。
+1. Fork 仓库，从 `main` 开分支：`feat/module-add`、`fix/where-dart-paths`、`docs/tier-rules`。
 2. 一个 PR 只做一件事。
 3. 提 PR 时填好模板。PR 用 squash 方式合并。
 
@@ -29,7 +29,7 @@
 ```
 
 - **type**：`feat`、`fix`、`docs`、`refactor`、`perf`、`test`、`build`、`ci`、`chore`、`revert`
-- **scope（可选）**：`cli`、`core`、`check`、`mcp`、`agent`、`plugin`、`template-ios`、`template-android`、`template-flutter`、`template-rn`、`template-server`、`conventions`
+- **scope（可选）**：`cli`、`core`、`check`、`mcp`、`agent`、`plugin`、`template-ios`、`template-android`、`template-flutter`、`template-rn`、`conventions`
 - **subject**：英文祈使句，小写开头，结尾不加句号，不超过 72 个字符
 - **不兼容改动**：在 type 或 scope 后加 `!`，并在 footer 写 `BREAKING CHANGE:`
 

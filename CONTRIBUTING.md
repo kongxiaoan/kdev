@@ -12,7 +12,7 @@ Thanks for your interest. kdev is in the design stage, so the most useful contri
 
 ## Workflow
 
-1. Fork the repo and branch off `main`: `feat/module-add`, `fix/where-dart-paths`, `docs/server-tiers`.
+1. Fork the repo and branch off `main`: `feat/module-add`, `fix/where-dart-paths`, `docs/tier-rules`.
 2. Keep each pull request to one topic.
 3. Open a pull request and fill in the template. Pull requests are squash-merged.
 
@@ -29,7 +29,7 @@ We use [Conventional Commits](https://www.conventionalcommits.org/):
 ```
 
 - **type:** `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`
-- **scope (optional):** `cli`, `core`, `check`, `mcp`, `agent`, `plugin`, `template-ios`, `template-android`, `template-flutter`, `template-rn`, `template-server`, `conventions`
+- **scope (optional):** `cli`, `core`, `check`, `mcp`, `agent`, `plugin`, `template-ios`, `template-android`, `template-flutter`, `template-rn`, `conventions`
 - **subject:** imperative mood, lower case, no period, 72 characters at most
 - **breaking changes:** add `!` after the type or scope, and a `BREAKING CHANGE:` footer
 

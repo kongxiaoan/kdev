@@ -4,7 +4,7 @@
 
 # kdev
 
-**让所有服务端和移动端项目用同一套架构，并有工具把它一直维持下去。**
+**让所有移动端项目用同一套架构，并有工具把它一直维持下去。**
 
 [English](README.md) | 简体中文
 
@@ -13,7 +13,7 @@
 
 </div>
 
-kdev 是一个命令行工具，加上一组 Agent 插件。它让一个团队的服务端和移动端项目用同一套分层、同一套命名。不管代码是人写的还是 AI 写的，看到一个类名就知道它是做什么的、在哪一层、在哪个文件。
+kdev 是一个命令行工具，加上一组 Agent 插件。它让一个团队的移动端项目（iOS、Android、Flutter、React Native）用同一套分层、同一套命名。不管代码是人写的还是 AI 写的，看到一个类名就知道它是做什么的、在哪一层、在哪个文件。
 
 > **状态：设计阶段，还不能用。** 设计见 [docs/DESIGN.md](docs/DESIGN.md)。
 
@@ -28,9 +28,6 @@ kdev 是一个命令行工具，加上一组 Agent 插件。它让一个团队�
 ```bash
 # 创建多端移动项目：各平台结构和命名一致
 kdev create app --name Shop --package com.example.shop --platforms ios,android,flutter,rn
-
-# 按规模创建服务端项目
-kdev create server --name shop-api --size m
 
 # 新建模块，或引入已有模块
 kdev module create payment
@@ -53,10 +50,9 @@ kdev check
 ## 核心约定（一句话版）
 
 - **移动端**：三层（presentation / domain / data）加 MVVM，按功能分目录，所有平台的类名完全一致。
-- **服务端**：小、中、大三种规模的模板，用同样的三层词汇。
 - **按需分级**：需求越简单，用的层越少（T0 到 T3）。层可以省，但顺序不能乱，也不能跳过。
 
-详见 [移动端约定](docs/conventions/mobile.md) 和 [服务端约定](docs/conventions/server.md)。
+详见 [移动端约定](docs/conventions/mobile.md)。
 
 ## Agent 插件
 

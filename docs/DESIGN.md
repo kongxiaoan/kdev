@@ -35,7 +35,6 @@ kdev 包括四样东西：**一套架构约定、一个生成器、一个检查�
 | 命令 | 作用 |
 |---|---|
 | `kdev create app` | 创建多端移动项目：输入项目名、包名，选平台 |
-| `kdev create server --size s\|m\|l` | 创建服务端项目 |
 | `kdev upgrade` | 把项目迁移到新版本的模板和约定 |
 
 **结构**
@@ -58,8 +57,7 @@ kdev 包括四样东西：**一套架构约定、一个生成器、一个检查�
 | `kdev run [--device <id>] [--platform ios\|android]` | 编译、安装到手机或模拟器上并启动 |
 | `kdev install <包文件>` | 把已有的 apk / aab / ipa 装到手机上 |
 | `kdev build [--release]` | 打包 |
-| `kdev publish --channel <渠道>` | 发布：TestFlight、App Store、Google Play 内测轨道、Firebase App Distribution、蒲公英等；服务端则是推送镜像 |
-| `kdev deploy` | 部署服务端（第一版只支持 Docker / compose） |
+| `kdev publish --channel <渠道>` | 发布：TestFlight、App Store、Google Play 内测轨道、Firebase App Distribution、蒲公英等 |
 
 **约定与 AI**
 
@@ -99,7 +97,6 @@ shop/
   spec/features/*.yaml      每个功能一份，各平台共用
   apps/
     ios/  android/  flutter/  rn/
-  server/                   可选
 ```
 
 默认把所有平台放在一个仓库。需要拆成多个仓库时，每个仓库各放一份 `spec/`，由 `kdev check` 检查它们是否一致。
@@ -194,7 +191,7 @@ spec 写入 spec/features/order.yaml
 | 命名 | UseCase 的动词不在动词表里 |
 | 跨平台一致 | spec 里有 `GetOrderListUseCase`，但 Android 里没有 |
 | 级别一致 | spec 写 T2，代码里却出现了 UseCase：要么升级 spec，要么删掉 |
-| 模块边界（服务端 M/L） | 模块 A 直接引用了模块 B 的 `data/` |
+| 模块边界 | 模块 A 直接引用了模块 B 的 `data/` |
 
 实现上用 tree-sitter 解析 Swift、Kotlin、Dart、TypeScript，只看声明和 import，不做完整编译。每条规则都可以在 `kdev.json` 里调整级别（error / warn / off）。
 
@@ -223,8 +220,7 @@ spec 写入 spec/features/order.yaml
 | M2 | Flutter、RN 模板 + `module` + spec + `apply` + `check` |
 | M3 | `plan` + `kdev mcp` + 生成 AGENTS.md + Claude Code 插件 |
 | M4 | 其他 Agent 插件 + `build`、`publish` |
-| M5 | 服务端 S、M + `deploy`（Docker） |
-| M6 | 服务端 L + `upgrade` |
+| M5 | `upgrade` |
 
 `doctor`、`devices`、`run` 放在 M1：普通用户第一次就要用到它们，而且这几个命令最容易让人感觉到 kdev 好用。
 
@@ -234,7 +230,6 @@ spec 写入 spec/features/order.yaml
 
 1. **npm 包名。** `kdev` 已经被别人占用（一个与本项目无关的 CLI）。建议用 scope 包，比如 `@kdev/cli`，命令名仍然是 `kdev`。scope `@kdev` 下目前查不到包，但这个 npm 组织名能不能注册还要确认。备选：换一个项目名。
 2. **生成代码的许可。** kdev 本身用 Apache-2.0。按 Apache-2.0，从模板生成的代码严格来说也带着这个协议。建议把 `templates/` 单独声明为 0BSD 或 MIT-0，让生成的代码归用户、不带任何义务。
-3. **服务端语言。** 第一版用 TypeScript，还是用 Kotlin / Spring Boot（对移动端团队，尤其是 Android 开发更熟），需要拍板。
-4. **Flutter 状态管理。** 默认用 `ChangeNotifier` 最贴近 MVVM；Riverpod 或 Bloc 社区更常用，可以作为备选模板。
-5. **仓库归属。** 目前建在个人账号下（私有）。以后要不要转到组织下，以什么名义开源，需要决定。
-6. **设计文档的语言。** README 和 CONTRIBUTING 已经是中英双语；设计和约定文档目前只有中文。公开发布前要补英文版，或者改成英文为主、中文为辅。
+3. **Flutter 状态管理。** 默认用 `ChangeNotifier` 最贴近 MVVM；Riverpod 或 Bloc 社区更常用，可以作为备选模板。
+4. **仓库归属。** 目前建在个人账号下（私有）。以后要不要转到组织下，以什么名义开源，需要决定。
+5. **设计文档的语言。** README 和 CONTRIBUTING 已经是中英双语；设计和约定文档目前只有中文。公开发布前要补英文版，或者改成英文为主、中文为辅。
