@@ -46,6 +46,45 @@ kdev 建立在「三层架构 + MVVM」之上。没接触过也没关系，先�
 
 **[阅读完整指南 →](docs/guide/architecture.zh-CN.md)** 用一个需求从头走到尾，带 Kotlin、Swift、Dart、TypeScript 代码，还讲了测试、依赖注入、背后的设计原则和常见疑问。
 
+## 安装
+
+> kdev 还在设计阶段：`kdev --help` 能看到所有命令，但都还没有实现，npm 包也还没发布。
+
+需要 **Node.js 22 或更高版本**。
+
+### 方式一：安装 npm 包
+
+```bash
+npm install -g @kongpingan/kdev
+kdev --version
+```
+
+用 pnpm 的话：`pnpm add -g @kongpingan/kdev`。不想安装、只跑一次：`npx @kongpingan/kdev --help`。
+
+包名带 scope，是因为 npm 上的 `kdev` 已经被别人占用了；装好后敲的命令仍然是 `kdev`。
+
+升级：`npm update -g @kongpingan/kdev` · 卸载：`npm uninstall -g @kongpingan/kdev`
+
+### 方式二：下载源码构建
+
+适合参与开发，或者想试用 `main` 上的最新代码。还需要先装好 [pnpm](https://pnpm.io/zh/installation)。
+
+```bash
+git clone https://github.com/kongxiaoan/kdev.git
+cd kdev
+pnpm install
+pnpm build
+
+# 不安装，直接运行
+pnpm kdev --help
+
+# 或者把 kdev 链接到全局，指向这份源码
+cd packages/cli && npm link
+kdev --version
+```
+
+拉取新代码后，重新执行 `pnpm install && pnpm build`，链接的 `kdev` 会直接用上新代码。取消链接：`npm unlink -g @kongpingan/kdev`。
+
 ## 设想中的用法
 
 ```bash

@@ -4,7 +4,9 @@ This file is for AI agents and people working in the kdev repository.
 
 ## Status
 
-Design stage, no code yet. Read `docs/DESIGN.md` first, then `docs/conventions/`.
+Design stage. `packages/cli` registers every command with Commander.js but none is implemented. Read `docs/DESIGN.md` first, then `docs/conventions/`.
+
+Build: `pnpm install && pnpm build`; run: `pnpm kdev --help`. Releasing: `docs/RELEASING.md`.
 
 ## Rules that matter most
 

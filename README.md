@@ -46,6 +46,45 @@ A user action travels `Screen → ViewModel → (UseCase) → Repository → Dat
 
 **[Read the full guide →](docs/guide/architecture.md)** It walks one feature through every layer with code for Kotlin, Swift, Dart and TypeScript, plus testing, dependency injection, the design principles behind it and common questions.
 
+## Install
+
+> kdev is in the design stage: every command is listed in `kdev --help`, but none is implemented yet. The npm package has not been published.
+
+Requires **Node.js 22 or later**.
+
+### Option 1: install the npm package
+
+```bash
+npm install -g @kongpingan/kdev
+kdev --version
+```
+
+With pnpm: `pnpm add -g @kongpingan/kdev`. To run it once without installing: `npx @kongpingan/kdev --help`.
+
+The package is scoped because the name `kdev` was already taken on npm; the command you type is still `kdev`.
+
+Update: `npm update -g @kongpingan/kdev` · Uninstall: `npm uninstall -g @kongpingan/kdev`
+
+### Option 2: build from source
+
+For contributors, or to try the latest `main`. Requires [pnpm](https://pnpm.io/installation) as well.
+
+```bash
+git clone https://github.com/kongxiaoan/kdev.git
+cd kdev
+pnpm install
+pnpm build
+
+# Run without installing
+pnpm kdev --help
+
+# Or put `kdev` on your PATH, linked to this checkout
+cd packages/cli && npm link
+kdev --version
+```
+
+After pulling new changes, run `pnpm install && pnpm build` again; the linked `kdev` picks them up. Remove the link with `npm unlink -g @kongpingan/kdev`.
+
 ## What it will look like
 
 ```bash

@@ -229,8 +229,11 @@ spec 写入 spec/features/order.yaml
 
 ## 8. CLI 自身的技术选型
 
-- TypeScript + Node 20 以上，pnpm monorepo。
-- 包划分：
+- TypeScript，编译成 CommonJS；命令行框架用 [Commander.js](https://github.com/tj/commander.js) 14（CommonJS 版本。Commander 15 起只提供 ESM）。
+- Node.js 22 以上，pnpm monorepo。
+- npm 包名 `@kongpingan/kdev`，命令名 `kdev`。发布流程见 [RELEASING.md](RELEASING.md)。
+- 目前只有 `packages/cli` 一个包，所有命令都已注册但还没实现。下面其他包等到需要时再拆出来。
+- 计划中的包划分：
   - `packages/cli`：命令入口
   - `packages/core`：约定模型、spec、命名转换、模板渲染
   - `packages/check`：检查器
@@ -260,7 +263,7 @@ spec 写入 spec/features/order.yaml
 
 ## 10. 待定事项
 
-1. **npm 包名。** `kdev` 已经被别人占用（一个与本项目无关的 CLI）。建议用 scope 包，比如 `@kdev/cli`，命令名仍然是 `kdev`。scope `@kdev` 下目前查不到包，但这个 npm 组织名能不能注册还要确认。备选：换一个项目名。
+1. ~~**npm 包名。**~~ 已定：`kdev` 被别人占用，改用 `@kongpingan/kdev`，命令名仍然是 `kdev`。
 2. **生成代码的许可。** kdev 本身用 Apache-2.0。按 Apache-2.0，从模板生成的代码严格来说也带着这个协议。建议把 `templates/` 单独声明为 0BSD 或 MIT-0，让生成的代码归用户、不带任何义务。
 3. **Flutter 状态管理。** 默认用 `ChangeNotifier` 最贴近 MVVM；Riverpod 或 Bloc 社区更常用，可以作为备选模板。
 4. **仓库归属。** 目前建在个人账号下（私有）。以后要不要转到组织下，以什么名义开源，需要决定。
