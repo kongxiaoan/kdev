@@ -1,6 +1,6 @@
 # 发布到 npm
 
-本文写给维护者。
+本文写给维护者。发布由 GitHub Actions 完成（`.github/workflows/release.yml`），本机不需要登录 npm。
 
 ## 包
 
@@ -8,27 +8,35 @@
 |---|---|---|
 | `@kongpingan/kdev` | `packages/cli` | `kdev` |
 
-## 第一次发布前
-
-1. 在本机登录 npm 账号：`npm login`，然后用 `npm whoami` 确认是 `kongpingan`。
-2. 账号开启双重验证（2FA），发布时会要求输入一次性验证码。
-3. 不要把 npm token 写进仓库、`.npmrc` 或任何提交里。以后改成 CI 自动发布时，优先用 npm 的 Trusted Publishing（GitHub Actions OIDC），不需要长期 token；实在要用 token，就用只有发布权限的 granular token，存成 GitHub Actions secret。
-
 ## 每次发布
 
-```bash
-git switch main && git pull
-pnpm install
-pnpm build
+1. 开 PR 改 `packages/cli/package.json` 里的 `version`，合进 `main`。
+2. 在 `main` 上打对应的 tag 并推送：
 
-cd packages/cli
-npm version <patch|minor|major>    # 改版本号并打 tag
-npm pack --dry-run                  # 检查要发布哪些文件
-npm publish                         # 包名带 scope，publishConfig 已设为 public
+   ```bash
+   git switch main && git pull
+   git tag v0.1.0        # 必须和 package.json 里的版本一致
+   git push origin v0.1.0
+   ```
 
-git push --follow-tags
-```
+3. Release workflow 会检查 tag 和版本号是否一致，然后类型检查、构建、发布。
+   - 版本号带 `-`（如 `0.2.0-beta.1`）会发到 `next` 标签，不影响 `npm install` 默认装到的版本。
+4. 发布后用 `npx @kongpingan/kdev@<版本> --version` 验证。
 
-- `prepack` 会自动构建，并把仓库根目录的 `LICENSE` 复制进包里。
-- 发布后用 `npx @kongpingan/kdev@<版本> --version` 验证。
-- npm 上发布过的版本号不能复用。发错了用 `npm deprecate` 标记，不要依赖 `npm unpublish`。
+npm 上发布过的版本号不能复用。发错了用 `npm deprecate` 标记，不要依赖 `npm unpublish`。
+
+## 认证
+
+workflow 运行在 GitHub 的 `npm` 环境（environment）里，支持两种认证方式：
+
+1. **Trusted Publishing（目标方式）**：在 npmjs.com 上给 `@kongpingan/kdev` 配置受信任的发布者：
+   - Publisher：GitHub Actions
+   - 仓库：`kongxiaoan/kdev`
+   - Workflow：`release.yml`
+   - Environment：`npm`
+
+   配好后不需要任何长期 token。这个设置要在包已经存在之后才能配，所以第一次发布要用下面的 token。
+
+2. **`NPM_TOKEN`（只用于第一次发布）**：npm granular access token，存成 `npm` 环境里的 secret。第一次发布成功、配好 Trusted Publishing 之后，删掉这个 secret，并在 npmjs.com 上吊销这个 token。
+
+token 不能写进仓库、`.npmrc`、日志或任何提交里。
