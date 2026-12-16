@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 import { Command, Option } from "commander";
 import { createApp, CreateAppOptions } from "./commands/create-app";
-import { readProject } from "./lib/project";
+import * as fs from "node:fs";
+import { buildBrief, validatePlan } from "./lib/analysis";
+import { inventory } from "./lib/inventory";
+import { findProjectRoot, readProject } from "./lib/project";
+import { parseSpec } from "./lib/spec";
 import { where } from "./lib/where";
 import { Client, clientConfig, CLIENTS } from "./mcp/clients";
 import { startMcpServer } from "./mcp/server";
@@ -93,6 +97,39 @@ program
     }
     const missing = Object.keys(project.platforms).filter((p) => !hits.some((h) => h.platform === p));
     if (missing.length) console.log(`\nnot found on: ${missing.join(", ")}`);
+  });
+program
+  .command("analyze <requirement...>")
+  .description("Print a requirement analysis brief (architecture, related code, checklist, plan format) to give to any AI agent")
+  .action((parts: string[]) => {
+    const requirement = parts.join(" ");
+    const root = findProjectRoot(process.cwd());
+    const project = root ? readProject(root) : undefined;
+    process.stdout.write(buildBrief(requirement, project, project ? inventory(project) : []));
+  });
+program
+  .command("spec")
+  .description("Work with feature specs")
+  .command("check <file>")
+  .description("Validate a feature spec / analysis plan against the conventions and this project")
+  .option("--json", "print JSON")
+  .action((file: string, opts: { json?: boolean }) => {
+    const root = findProjectRoot(process.cwd());
+    const project = root ? readProject(root) : undefined;
+    const result = validatePlan(parseSpec(fs.readFileSync(file, "utf8")), project, project ? inventory(project) : []);
+    if (opts.json) {
+      console.log(JSON.stringify(result, null, 2));
+    } else {
+      for (const i of result.issues) console.log(`${i.severity.padEnd(7)} ${i.where}: ${i.message}`);
+      for (const action of ["create", "update"] as const) {
+        const files = result.files.filter((f) => f.action === action);
+        if (!files.length) continue;
+        console.log(`\nFiles to ${action === "create" ? "create" : "change"}:`);
+        for (const f of files) console.log(`  ${f.platform.padEnd(8)} ${f.path}`);
+      }
+      console.log(result.ok ? "\n✓ valid" : "\n✗ fix the errors above");
+    }
+    if (!result.ok) process.exitCode = 1;
   });
 planned(program.command("related <target>").description("Show upstream, downstream and tests of a file or class"));
 planned(program.command("test [target]").description("Run tests for a class or test case on every platform"));

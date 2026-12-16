@@ -114,7 +114,7 @@ Skip the questions by passing flags: `kdev create app --name "My Shop" --app-id 
 
 ## Use it from AI agents
 
-`kdev mcp` is an MCP server, so Codex, Claude Code, DeepSeek Harness, WorkBuddy and other agents can create projects, read the conventions, find a class on every platform and check names themselves:
+`kdev mcp` is an MCP server, so Codex, Claude Code, DeepSeek Harness, WorkBuddy and other agents can analyze a requirement against your project and propose a checked plan, create projects, read the conventions, find a class on every platform and check names themselves:
 
 ```bash
 claude mcp add --scope user kdev -- kdev mcp   # Claude Code

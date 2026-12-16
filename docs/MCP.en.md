@@ -65,6 +65,8 @@ args = ["mcp"]
 
 | Tool | What it does | Writes files? |
 |---|---|---|
+| `kdev_analyze_requirement` | **Start here for a requirement.** Returns an analysis brief: the architecture in brief, the project's features and classes (from specs and the code on every platform), existing code the requirement may touch, a fixed checklist and the plan format | No |
+| `kdev_validate_plan` | Checks the agent's plan (a spec): tier vs. layers, UseCase justification, names, collisions with existing classes, cross-feature dependencies, implementations, test cases; lists files to create and change per platform | No |
 | `kdev_conventions` | The full architecture rules: layers, suffixes, folders, tiers, tests | No |
 | `kdev_project_info` | Reads `kdev.json`: app name, app id, platform folders, templates, recorded SDK and library versions | No |
 | `kdev_list_features` | Features in `spec/features/`, their tier, and which platforms implement them | No |
@@ -74,9 +76,21 @@ args = ["mcp"]
 
 Tools that read a project take `projectDir` (any folder inside it); the default is the server's working directory, i.e. where you started the agent.
 
+## Requirement analysis
+
+The agent does the thinking; kdev supplies the rules, the context and the format, then checks the result:
+
+1. The agent calls `kdev_analyze_requirement`.
+2. It follows the brief: explain how the architecture applies; relation to the existing project (reuse / extend / new, tier changes, affected tests, cross-feature dependencies); tier and UseCase justification; future extension (seams, and what is not built now); multiple implementations; platforms.
+3. It writes the plan (a spec), checks it with `kdev_validate_plan` and fixes every error.
+4. It presents the plan for your approval before writing code.
+
+In clients that support MCP prompts this is also a slash command, `analyze_requirement` (`/mcp__kdev__analyze_requirement <requirement>` in Claude Code). Without an agent: `kdev analyze "<requirement>"` prints the same brief for any chat tool, and `kdev spec check <file>` validates a plan.
+
 ## Things to ask your agent
 
 - "Use kdev to create an app called My Shop, app id com.example.myshop, Android and iOS only."
+- "Analyze this requirement: users can favorite tips and see only favorites on the home screen; syncing to a server may come later. Give me a plan first."
 - "Where is HomeViewModel on each platform?"
 - "I want an order list feature. Propose the structure and names following kdev's conventions and check them before writing code."
 - "Which platforms have the shows_tips_after_refresh test?"

@@ -4,14 +4,19 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { createApp } from "../commands/create-app";
+import { buildBrief, validatePlan } from "../lib/analysis";
 import { checkNames, ROLES, USECASE_VERBS } from "../lib/conventions";
+import { inventory } from "../lib/inventory";
+import { findProjectRoot } from "../lib/project";
+import { parseSpec } from "../lib/spec";
 import { validateAppId } from "../lib/names";
 import { listFeatures, readProject } from "../lib/project";
 import { PLATFORMS } from "../lib/templates";
 import { where } from "../lib/where";
 
 const INSTRUCTIONS = `kdev keeps every platform of a mobile app (Android, iOS, Flutter, React Native) on one architecture: presentation → domain ← data, MVVM, identical class names on every platform.
-Before adding or changing a feature: call kdev_conventions once, read the feature's spec with kdev_list_features, check new class names with kdev_check_names, and use kdev_where to find a class on every platform.
+For any new requirement or feature request, first run kdev_analyze_requirement, write a plan in its format, check it with kdev_validate_plan, and get the user's approval before writing code.
+Otherwise, before changing a feature: call kdev_conventions once, read the feature's spec with kdev_list_features, check new class names with kdev_check_names, and use kdev_where to find a class on every platform.
 Tools that read a project take projectDir (any folder inside a kdev project; defaults to the server's working directory).`;
 
 const json = (value: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(value, null, 2) }] });
@@ -122,6 +127,79 @@ export function buildServer(version: string): McpServer {
       const issues = checkNames(args.names);
       return json({ ok: !issues.some((i) => i.severity === "error"), issues });
     },
+  );
+
+  const loadProject = (dir?: string) => {
+    const root = findProjectRoot(dir ?? process.cwd());
+    if (!root) return { project: undefined, inv: [] };
+    const project = readProject(root);
+    return { project, inv: inventory(project) };
+  };
+
+  server.registerTool(
+    "kdev_analyze_requirement",
+    {
+      title: "Analyze a requirement",
+      description:
+        "Start here for any new requirement or feature request in a kdev project. Returns an analysis brief: the architecture in brief, this project's features and classes on every platform, existing code the requirement may touch, a checklist (relation to existing code, tier, future extension, multiple implementations, platforms) and the plan format. Follow it, then check the plan with kdev_validate_plan. Works outside a project too (analysis for a new app).",
+      inputSchema: { requirement: z.string().min(1).describe("The requirement, in the user's words"), projectDir },
+      annotations: { readOnlyHint: true },
+    },
+    async (args) => {
+      try {
+        const { project, inv } = loadProject(args.projectDir);
+        return { content: [{ type: "text" as const, text: buildBrief(args.requirement, project, inv) }] };
+      } catch (err) {
+        return fail(err);
+      }
+    },
+  );
+
+  server.registerTool(
+    "kdev_validate_plan",
+    {
+      title: "Validate a plan",
+      description:
+        "Checks a feature plan (the spec YAML from kdev_analyze_requirement's plan format) against the conventions and the existing project: tier vs. layers, UseCase justification, names, collisions with existing classes, cross-feature dependencies, implementations, test cases. Returns errors/warnings and the files to create on each platform. Fix every error before presenting the plan.",
+      inputSchema: { spec: z.string().min(1).describe("The plan as YAML (or JSON)"), projectDir },
+      annotations: { readOnlyHint: true },
+    },
+    async (args) => {
+      try {
+        const { project, inv } = loadProject(args.projectDir);
+        return json(validatePlan(parseSpec(args.spec), project, inv));
+      } catch (err) {
+        return fail(err);
+      }
+    },
+  );
+
+  server.registerPrompt(
+    "analyze_requirement",
+    {
+      title: "Analyze a requirement with kdev",
+      description: "Explain the architecture, analyze a requirement against the existing project, and propose a validated plan before any code is written.",
+      argsSchema: { requirement: z.string().describe("The requirement to analyze") },
+    },
+    ({ requirement }) => ({
+      messages: [
+        {
+          role: "user" as const,
+          content: {
+            type: "text" as const,
+            text: `Analyze this requirement for the current kdev project, then propose a plan. Don't write code yet.
+
+1. Call kdev_analyze_requirement with the requirement and follow the brief it returns.
+2. Read the specs of the features it touches (kdev_list_features, kdev_where as needed).
+3. Write the spec in the brief's plan format and call kdev_validate_plan; fix every error and re-validate.
+4. Present the plan in the brief's order, including the per-platform files from kdev_validate_plan, and ask me to approve it.
+
+Requirement:
+${requirement}`,
+          },
+        },
+      ],
+    }),
   );
 
   server.registerTool(

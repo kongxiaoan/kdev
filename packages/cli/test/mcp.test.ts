@@ -48,13 +48,32 @@ test("MCP server lists tools and answers calls", { skip: !templatesReady && "tem
 
     const { tools } = await client.listTools();
     assert.deepEqual(tools.map((t) => t.name).sort(), [
+      "kdev_analyze_requirement",
       "kdev_check_names",
       "kdev_conventions",
       "kdev_create_app",
       "kdev_list_features",
       "kdev_project_info",
+      "kdev_validate_plan",
       "kdev_where",
     ]);
+
+    const { prompts } = await client.listPrompts();
+    assert.deepEqual(prompts.map((p) => p.name), ["analyze_requirement"]);
+    const prompt = await client.getPrompt({ name: "analyze_requirement", arguments: { requirement: "收藏提示" } });
+    assert.match((prompt.messages[0].content as TextContent).text, /kdev_analyze_requirement[\s\S]*收藏提示/);
+
+    const brief = await client.callTool({ name: "kdev_analyze_requirement", arguments: { requirement: "Favorite tips", projectDir: dir } });
+    assert.match(((brief as { content: TextContent[] }).content[0]).text, /# kdev requirement analysis/);
+
+    const plan = parse(
+      await client.callTool({
+        name: "kdev_validate_plan",
+        arguments: { projectDir: dir, spec: "feature: about\ntier: T0\nreason: static page\nscreens:\n  - name: About\n" },
+      }),
+    );
+    assert.equal(plan.ok, true);
+    assert.equal(plan.files.filter((f: { platform: string }) => f.platform === "ios").length, 1);
 
     const hits = parse(await client.callTool({ name: "kdev_where", arguments: { name: "TipMapper", projectDir: dir } }));
     assert.equal(hits.hits.length, 4);

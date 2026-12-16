@@ -75,6 +75,8 @@ args = ["mcp"]
 
 | 工具 | 作用 | 会改文件吗 |
 |---|---|---|
+| `kdev_analyze_requirement` | **需求分析的起点**。返回一份分析材料：架构简介、项目现有的功能和类（来自 spec 和四个平台的代码）、可能相关的现有代码、固定的分析步骤和方案格式 | 否 |
+| `kdev_validate_plan` | 检查 Agent 写出的方案（spec）：级别和层是否一致、UseCase 是否站得住、命名、和现有类是否重名、跨功能依赖、多实现、测试用例；并按平台列出要新建和要修改的文件 | 否 |
 | `kdev_conventions` | 返回完整的架构约定：分层、后缀、目录、分级、测试规则 | 否 |
 | `kdev_project_info` | 读 `kdev.json`：应用名、App ID、各平台目录、模板、记录的 SDK 和依赖版本 | 否 |
 | `kdev_list_features` | 列出 `spec/features/` 里的功能、级别，以及哪些平台已经实现 | 否 |
@@ -84,9 +86,29 @@ args = ["mcp"]
 
 读项目的工具都接受 `projectDir`（项目里的任意目录），默认是 MCP server 的工作目录，也就是你启动 Agent 的位置。
 
+## 需求分析
+
+需求分析由 Agent 来想，kdev 负责把规则、上下文和格式交给它，再检查它的结论：
+
+1. Agent 调 `kdev_analyze_requirement`，拿到分析材料。
+2. 按材料里的步骤分析：
+   - 先用几句话讲清楚这套架构在这个需求上怎么用；
+   - 和现有项目的关系：复用、扩展还是新建；是否会让已有功能升级；影响哪些已有测试；有没有跨功能依赖；
+   - 分级，以及 UseCase 是否站得住；
+   - 未来可能的扩展：留什么接口，明确现在不做什么；
+   - 是否需要多个实现；
+   - 涉及哪些平台，各平台有什么不同。
+3. 按固定格式写出方案（spec），调 `kdev_validate_plan` 检查，把错误全部修掉。
+4. 把方案交给你确认，确认之前不写代码。
+
+在 Claude Code 等支持 MCP prompt 的工具里，这个流程也是一个斜杠命令：`analyze_requirement`（Claude Code 里是 `/mcp__kdev__analyze_requirement <需求>`）。
+
+不用 Agent 也可以：`kdev analyze "<需求>"` 打印同一份分析材料，可以贴给任何聊天工具；`kdev spec check <文件>` 检查方案。
+
 ## 可以这样对 Agent 说
 
 - 「用 kdev 创建一个叫 My Shop 的 App，包名 com.example.myshop，只要 Android 和 iOS。」
+- 「分析一下这个需求：用户可以收藏提示，首页可以只看收藏的；以后可能要同步到服务器。先给方案。」
 - 「HomeViewModel 在各个平台上分别在哪？」
 - 「我要加一个订单列表功能，先按 kdev 的约定给我结构和命名，检查一遍再动手。」
 - 「shows_tips_after_refresh 这条用例在哪几个平台上有？」

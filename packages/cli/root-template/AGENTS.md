@@ -16,17 +16,19 @@ If the `kdev` MCP server is connected (this folder's `.mcp.json` sets it up for 
 
 | Tool | Use it to |
 |---|---|
+| `kdev_analyze_requirement` | **Start here for any new requirement**: architecture brief, this project's features, related code, analysis checklist, plan format |
+| `kdev_validate_plan` | Check your plan (spec) and get the files to create / change on each platform |
 | `kdev_conventions` | Read these rules in full, including the role/suffix table |
 | `kdev_project_info` | See platforms, folders and recorded versions |
 | `kdev_list_features` | See every feature, its tier and which platforms implement it |
 | `kdev_where` | Find a class or test case id on every platform (handles Dart snake_case and Jest file names) |
 | `kdev_check_names` | Check class names before creating files |
 
-Without MCP, the CLI does the same: `kdev where HomeViewModel`, `kdev where shows_tips_after_refresh`.
+Without MCP, the CLI does the same: `kdev analyze "<requirement>"`, `kdev spec check <file>`, `kdev where HomeViewModel`, `kdev where shows_tips_after_refresh`.
 
 ## Workflow for a new or changed feature
 
-1. Write or update `spec/features/<feature>.yaml`: tier (see below), classes, test cases with snake_case ids. Check new names with `kdev_check_names`.
+1. Analyze first: run `kdev_analyze_requirement` (or `kdev analyze`), work through its checklist — relation to existing features, tier, future extension, multiple implementations, platforms — and write the plan as `spec/features/<feature>.yaml`. Validate it with `kdev_validate_plan` and get the user's approval before writing code.
 2. On each platform in `kdev.json` (unless the user asked for fewer): create the classes with the spec's names, write the spec's tests first, then implement one layer at a time (data → domain → presentation), running that platform's tests after each layer.
 3. Use `kdev_where` to confirm the feature exists on every platform with the same class names.
 4. Don't change versions recorded in `kdev.json` silently.
