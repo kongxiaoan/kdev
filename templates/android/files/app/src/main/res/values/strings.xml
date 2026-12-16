@@ -1,0 +1,5 @@
+<resources>
+    <!-- Quoted so that apostrophes in the app name need no escaping. -->
+    <string name="app_name">"__KDEV_APP_NAME__"</string>
+    <string name="home_retry">Retry</string>
+</resources>

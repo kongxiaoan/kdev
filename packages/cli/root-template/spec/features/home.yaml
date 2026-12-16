@@ -1,0 +1,31 @@
+# Shared by every platform in apps/. See AGENTS.md.
+feature: home
+tier: T2
+reason: Reads tips from a local data source; no business rules, so no UseCase.
+screens:
+  - name: Home
+    actions: [Refresh]
+entities:
+  - name: Tip
+    fields: { id: String, title: String, body: String }
+repositories:
+  - name: TipRepository
+    methods: [getTips()]
+dataSources:
+  - name: TipLocalDataSource
+usecases: []
+tests:
+  HomeViewModel:
+    - id: shows_tips_after_refresh
+      given: TipRepository returns 2 tips
+      when: Refresh
+      then: uiState is no longer loading and shows 2 tips
+    - id: shows_error_when_load_fails
+      given: TipRepository throws an error
+      when: Refresh
+      then: uiState shows the error message and no tips
+  TipMapper:
+    - id: maps_text_to_trimmed_body
+      given: a TipDto whose text is "  hi  "
+      when: mapped to Tip
+      then: body is "hi"

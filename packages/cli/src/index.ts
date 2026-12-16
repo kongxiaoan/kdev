@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-import { Command } from "commander";
+import { Command, Option } from "commander";
+import { createApp, CreateAppOptions } from "./commands/create-app";
 // Read at runtime so package.json stays outside rootDir; resolves to packages/cli/package.json.
 const { version } = require("../package.json") as { version: string };
 
@@ -22,14 +23,24 @@ function planned(cmd: Command): Command {
 
 // Project
 const create = program.command("create").description("Create a project");
-planned(
-  create
-    .command("app")
-    .description("Create a multi-platform mobile app")
-    .option("--name <name>", "project name")
-    .option("--package <id>", "package name / bundle id, e.g. com.example.shop")
-    .option("--platforms <list>", "comma-separated: ios,android,flutter,rn"),
-);
+create
+  .command("app")
+  .description("Create a multi-platform mobile app (asks for anything you don't pass)")
+  .option("--name <name>", "app name, e.g. \"My Shop\"")
+  .option("--app-id <id>", "App ID: Android package name / iOS bundle id, e.g. com.example.myshop")
+  .option("--dir <path>", "project directory (default: app name in kebab-case)")
+  .option("--platforms <list>", "comma-separated: android,ios,flutter,rn (default: all)")
+  .option("--no-git", "don't initialize a git repository")
+  .option("-y, --yes", "don't ask; use defaults for anything not passed")
+  .addOption(new Option("--templates <source>", "where templates come from").choices(["auto", "npm", "local"]).default("auto"))
+  .option("--template-dir <path>", "use templates from this directory (a checkout's templates/)")
+  .option("--template-version <version>", "npm version or tag of the template packages", "latest")
+  .option("--skip-base", "don't run official scaffolds (flutter create, React Native init); print them instead")
+  .action(async (opts: CreateAppOptions & { git: boolean }, cmd: Command) => {
+    // commander sets git=true by default for --no-git; only treat it as answered when the user passed it.
+    const gitGiven = cmd.getOptionValueSource("git") === "cli";
+    await createApp({ ...opts, git: gitGiven ? opts.git : undefined }, version);
+  });
 planned(program.command("upgrade").description("Migrate the project to newer templates and conventions"));
 
 // Structure
@@ -66,4 +77,11 @@ planned(program.command("mcp").description("Start the MCP server for coding agen
 planned(program.command("doctor").description("Check the development environment").option("--fix", "try to fix problems"));
 planned(program.command("config").description("Show or change configuration"));
 
-program.parseAsync(process.argv);
+program.parseAsync(process.argv).catch((err: unknown) => {
+  if (err instanceof Error && err.name === "ExitPromptError") {
+    console.error("Cancelled.");
+  } else {
+    console.error(`\n✗ ${err instanceof Error ? err.message : String(err)}`);
+  }
+  process.exitCode = 1;
+});

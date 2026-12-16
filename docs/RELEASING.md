@@ -7,10 +7,16 @@
 | 包 | 目录 | 命令 |
 |---|---|---|
 | `@kongpingan/kdev` | `packages/cli` | `kdev` |
+| `@kongpingan/kdev-template-android` | `templates/android` | |
+| `@kongpingan/kdev-template-ios` | `templates/ios` | |
+| `@kongpingan/kdev-template-flutter` | `templates/flutter` | |
+| `@kongpingan/kdev-template-rn` | `templates/rn` | |
+
+五个包版本号保持一致，一起发布。workflow 先发四个模板，再发 CLI；某个包这个版本已经发过就跳过。
 
 ## 每次发布
 
-1. 开 PR 改 `packages/cli/package.json` 里的 `version`，合进 `main`。
+1. 开 PR 把五个包的 `version` 改成同一个新版本，合进 `main`。
 2. 在 `main` 上打对应的 tag 并推送：
 
    ```bash
@@ -19,7 +25,7 @@
    git push origin v0.1.0
    ```
 
-3. Release workflow 会检查 tag 和版本号是否一致，然后类型检查、构建、发布。
+3. Release workflow 会检查 tag 和五个包的版本号是否一致，然后类型检查、构建、跑测试、发布。
    - 版本号带 `-`（如 `0.2.0-beta.1`）会发到 `next` 标签，不影响 `npm install` 默认装到的版本。
 4. 发布后用 `npx @kongpingan/kdev@<版本> --version` 验证。
 
@@ -49,3 +55,19 @@ token 不能写进仓库、`.npmrc`、日志或任何提交里。
 - 其他链接改成 GitHub 上对应版本 tag 的地址。仓库公开之前，别人点这些链接会看到 404。
 
 不要手动编辑 `packages/cli/README.md`，它每次打包都会重新生成，也不进 git。
+
+## 新包第一次发布
+
+npm 上还不存在的包，第一次用 token 发布时会进入「待批准」（staged）状态，需要账号本人用 2FA 批准：
+
+```bash
+npm login
+npm stage list @kongpingan/kdev-template-android   # 拿到 stage id
+npm stage approve <stage-id>                        # 会要求 2FA
+```
+
+批准后再给这个包配置 Trusted Publishing（每个包要单独配）：
+
+```bash
+npm trust github @kongpingan/kdev-template-android --file release.yml --repo kongxiaoan/kdev --env npm --allow-publish
+```

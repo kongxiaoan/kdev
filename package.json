@@ -9,6 +9,7 @@
   "scripts": {
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
-    "kdev": "node packages/cli/dist/index.js"
+    "kdev": "node packages/cli/dist/index.js",
+    "test": "pnpm -r --if-present test"
   }
 }

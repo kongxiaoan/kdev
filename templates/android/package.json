@@ -1,0 +1,32 @@
+{
+  "name": "@kongpingan/kdev-template-android",
+  "version": "0.1.0",
+  "description": "kdev Android template: a Jetpack Compose app with the kdev three-layer MVVM layout and a sample home feature.",
+  "license": "Apache-2.0",
+  "files": [
+    "template.json",
+    "files",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kongxiaoan/kdev.git",
+    "directory": "templates/android"
+  },
+  "homepage": "https://github.com/kongxiaoan/kdev#readme",
+  "bugs": "https://github.com/kongxiaoan/kdev/issues",
+  "keywords": [
+    "kdev",
+    "kdev-template",
+    "android",
+    "kotlin",
+    "jetpack-compose",
+    "mvvm",
+    "architecture",
+    "template"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "kongxiaoan (https://github.com/kongxiaoan)"
+}

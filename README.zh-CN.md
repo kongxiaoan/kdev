@@ -89,11 +89,34 @@ kdev --version
 
 拉取新代码后，重新执行 `pnpm install && pnpm build`，链接的 `kdev` 会直接用上新代码。取消链接：`npm unlink -g @kongpingan/kdev`。
 
+## 创建第一个项目
+
+```bash
+kdev create app
+```
+
+kdev 会问几个问题，然后生成一个项目，每个平台一个 App：
+
+```
+? App name                                      My Shop
+? App ID (Android package name / iOS bundle id) com.example.myshop
+? Project directory                             my-shop
+? Platforms                                     ◉ Android  ◉ iOS  ◉ Flutter  ◉ React Native
+? Initialize a git repository?                  Yes
+```
+
+不想回答问题，可以直接传参数：`kdev create app --name "My Shop" --app-id com.example.myshop --platforms android,ios --yes`。
+
+- 各平台的代码来自 npm 上的模板包（`@kongpingan/kdev-template-android`、`-ios`、`-flutter`、`-rn`），做法和 Capacitor 的原生平台包一样。从源码运行时，kdev 直接用仓库里的 `templates/`。
+- Flutter 和 React Native 先用官方脚手架生成原生工程（`flutter create`、React Native Community CLI），所以需要先装好这些工具；iOS 用 [XcodeGen](https://github.com/yonaskolb/XcodeGen) 生成 Xcode 工程。
+- 每个项目自带一个小的 `home` 功能，从头到尾演示这套架构，并带测试。
+- 每个平台生成时用的 SDK、工具链和依赖版本都记录在 `kdev.json` 里。当前选用的版本见 [docs/VERSIONS.md](docs/VERSIONS.md)。
+
 ## 设想中的用法
 
 ```bash
 # 创建多端移动项目：各平台结构和命名一致
-kdev create app --name Shop --package com.example.shop --platforms ios,android,flutter,rn
+kdev create app --name Shop --app-id com.example.shop --platforms android,ios,flutter,rn
 
 # 新建模块，或引入已有模块
 kdev module create payment

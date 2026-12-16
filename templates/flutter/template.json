@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "platform": "flutter",
+  "displayName": "Flutter",
+  "conventions": 1,
+  "outputDir": "apps/flutter",
+  "base": {
+    "command": [
+      "flutter",
+      "create",
+      "__KDEV_OUTPUT_DIR__",
+      "--org",
+      "__KDEV_APP_ID_ORG__",
+      "--project-name",
+      "__KDEV_APP_ID_LAST__",
+      "--platforms",
+      "android,ios",
+      "--no-pub"
+    ],
+    "tool": "flutter"
+  },
+  "remove": ["test/widget_test.dart"],
+  "nextSteps": ["flutter pub get", "flutter run", "flutter test"],
+  "versions": [
+    {
+      "name": "Flutter SDK",
+      "key": "flutter",
+      "value": "3.44.1",
+      "kind": "toolchain",
+      "reason": "Current stable release; the template is generated and tested with it."
+    },
+    {
+      "name": "Dart SDK constraint",
+      "key": "dart",
+      "value": "^3.12.0",
+      "kind": "toolchain",
+      "reason": "Dart version bundled with Flutter 3.44; allows newer 3.x patch and minor releases."
+    },
+    {
+      "name": "Android minSdk",
+      "key": "minSdk",
+      "value": "24",
+      "kind": "platform",
+      "reason": "Flutter 3.44 default (flutter.minSdkVersion), left as the scaffold sets it."
+    },
+    {
+      "name": "Android compileSdk",
+      "key": "compileSdk",
+      "value": "36",
+      "kind": "platform",
+      "reason": "Flutter 3.44 default (flutter.compileSdkVersion), left as the scaffold sets it."
+    },
+    {
+      "name": "Android targetSdk",
+      "key": "targetSdk",
+      "value": "36",
+      "kind": "platform",
+      "reason": "Flutter 3.44 default (flutter.targetSdkVersion), left as the scaffold sets it."
+    },
+    {
+      "name": "iOS deployment target",
+      "key": "iosDeploymentTarget",
+      "value": "13.0",
+      "kind": "platform",
+      "reason": "Set by flutter create in Flutter 3.44; the lowest iOS version Flutter supports."
+    },
+    {
+      "name": "Android Gradle Plugin",
+      "key": "agp",
+      "value": "9.0.1",
+      "kind": "build",
+      "reason": "Pinned by flutter create in Flutter 3.44; kept so the Flutter Gradle plugin stays compatible."
+    },
+    {
+      "name": "Kotlin Gradle Plugin",
+      "key": "kotlin",
+      "value": "2.3.20",
+      "kind": "build",
+      "reason": "Pinned by flutter create in Flutter 3.44 for the Android host app."
+    },
+    {
+      "name": "Gradle",
+      "key": "gradle",
+      "value": "9.1.0",
+      "kind": "build",
+      "reason": "Gradle wrapper version written by flutter create in Flutter 3.44."
+    },
+    {
+      "name": "flutter_lints",
+      "key": "flutter_lints",
+      "value": "^6.0.0",
+      "kind": "test",
+      "reason": "Official recommended lint set; same version flutter create adds."
+    },
+    {
+      "name": "flutter_test",
+      "key": "flutter_test",
+      "value": "sdk",
+      "kind": "test",
+      "reason": "Ships with the Flutter SDK; no mock framework, tests use hand-written fakes."
+    }
+  ]
+}

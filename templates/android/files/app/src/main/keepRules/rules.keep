@@ -1,0 +1,3 @@
+# Project-specific R8 keep rules.
+# AGP combines every keep rule file in src/main/keepRules and passes it to R8.
+# See https://d.android.com/r/tools/r8/keep-rules

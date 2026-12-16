@@ -28,24 +28,36 @@ jobs:
       - name: Use an npm version that supports trusted publishing
         run: npm install -g npm@^11.5.1
 
-      - name: Check tag matches package version
+      - name: Check tag matches every package version
         id: version
         run: |
           tag="${GITHUB_REF_NAME#v}"
-          pkg="$(node -p "require('./packages/cli/package.json').version")"
-          if [ "$tag" != "$pkg" ]; then
-            echo "::error::Tag v$tag does not match packages/cli/package.json version $pkg"
-            exit 1
-          fi
-          if [[ "$pkg" == *-* ]]; then echo "dist_tag=next" >> "$GITHUB_OUTPUT"; else echo "dist_tag=latest" >> "$GITHUB_OUTPUT"; fi
+          for dir in packages/cli templates/*; do
+            v="$(node -p "require('./$dir/package.json').version")"
+            if [ "$v" != "$tag" ]; then
+              echo "::error::$dir is $v but the tag is v$tag. Bump every package to the same version."
+              exit 1
+            fi
+          done
+          if [[ "$tag" == *-* ]]; then echo "dist_tag=next" >> "$GITHUB_OUTPUT"; else echo "dist_tag=latest" >> "$GITHUB_OUTPUT"; fi
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm build
+      - run: pnpm test
 
+      # Templates first, so the CLI never points at templates that aren't published yet.
       - name: Publish
-        working-directory: packages/cli
-        run: npm publish --tag "${{ steps.version.outputs.dist_tag }}"
+        run: |
+          for dir in templates/android templates/ios templates/flutter templates/rn packages/cli; do
+            name="$(node -p "require('./$dir/package.json').name")"
+            version="$(node -p "require('./$dir/package.json').version")"
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is already published, skipping"
+              continue
+            fi
+            (cd "$dir" && npm publish --tag "${{ steps.version.outputs.dist_tag }}")
+          done
         env:
           # Only needed until trusted publishing is configured on npmjs.com; see docs/RELEASING.md.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

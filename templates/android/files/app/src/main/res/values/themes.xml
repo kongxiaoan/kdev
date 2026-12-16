@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Window theme only. Compose screens are styled by MaterialTheme in MainActivity. -->
+    <style name="Theme.__KDEV_NAME_PASCAL__" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

@@ -89,11 +89,34 @@ kdev --version
 
 After pulling new changes, run `pnpm install && pnpm build` again; the linked `kdev` picks them up. Remove the link with `npm unlink -g @kongpingan/kdev`.
 
+## Create your first app
+
+```bash
+kdev create app
+```
+
+kdev asks a few questions, then creates one project with an app per platform:
+
+```
+? App name                                      My Shop
+? App ID (Android package name / iOS bundle id) com.example.myshop
+? Project directory                             my-shop
+? Platforms                                     ◉ Android  ◉ iOS  ◉ Flutter  ◉ React Native
+? Initialize a git repository?                  Yes
+```
+
+Skip the questions by passing flags: `kdev create app --name "My Shop" --app-id com.example.myshop --platforms android,ios --yes`.
+
+- Platform code comes from template packages on npm (`@kongpingan/kdev-template-android`, `-ios`, `-flutter`, `-rn`), like Capacitor's native platform packages. From a source checkout, kdev uses the repo's `templates/` instead.
+- Flutter and React Native start from their official scaffolds (`flutter create`, React Native Community CLI), so those tools must be installed; iOS uses [XcodeGen](https://github.com/yonaskolb/XcodeGen) to generate the Xcode project.
+- Every project starts with a small `home` feature that shows the architecture end to end, with tests.
+- The SDK, toolchain and library versions each platform was created with are recorded in `kdev.json`. See [docs/VERSIONS.md](docs/VERSIONS.md) for the current choices.
+
 ## What it will look like
 
 ```bash
 # Create a multi-platform app: same structure and names on every platform
-kdev create app --name Shop --package com.example.shop --platforms ios,android,flutter,rn
+kdev create app --name Shop --app-id com.example.shop --platforms android,ios,flutter,rn
 
 # Add a module, or bring in an existing one
 kdev module create payment

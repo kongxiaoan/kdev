@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "displayName": "iOS",
+  "conventions": 1,
+  "outputDir": "apps/ios",
+  "post": {
+    "command": ["xcodegen", "generate"],
+    "tool": "xcodegen"
+  },
+  "nextSteps": [
+    "brew install xcodegen",
+    "xcodegen generate",
+    "open __KDEV_NAME_PASCAL__.xcodeproj",
+    "xcodebuild test -scheme __KDEV_NAME_PASCAL__ -destination 'platform=iOS Simulator,name=iPhone 17'"
+  ],
+  "versions": [
+    {
+      "name": "Xcode",
+      "key": "xcode",
+      "value": ">=26.0",
+      "kind": "toolchain",
+      "reason": "App Store uploads need the iOS 26 SDK or later; written against Xcode 27.3, the current stable release."
+    },
+    {
+      "name": "Swift language mode",
+      "key": "swiftLanguageMode",
+      "value": "6",
+      "kind": "toolchain",
+      "reason": "New code starts with full compile-time data-race checking; the sample needs only @MainActor and Sendable."
+    },
+    {
+      "name": "iOS deployment target",
+      "key": "iosDeploymentTarget",
+      "value": "17.0",
+      "kind": "platform",
+      "reason": "Lowest iOS version with the Observation framework (@Observable), which the ViewModels use."
+    },
+    {
+      "name": "XcodeGen",
+      "key": "xcodegen",
+      "value": ">=2.47.0",
+      "kind": "build",
+      "reason": "First release whose generated projects open in Xcode 27.2+; enforced by minimumXcodeGenVersion, latest is 2.49.1."
+    },
+    {
+      "name": "Xcode project format",
+      "key": "projectFormat",
+      "value": "xcode16_0",
+      "kind": "build",
+      "reason": "XcodeGen's default format (objectVersion 77); opens in every supported Xcode, no newer project features needed."
+    },
+    {
+      "name": "Unit test framework",
+      "key": "testFramework",
+      "value": "XCTest",
+      "kind": "test",
+      "reason": "Bundled with Xcode and supports the func test_<case_id>() naming the conventions require."
+    }
+  ]
+}

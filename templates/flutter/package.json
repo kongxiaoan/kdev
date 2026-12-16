@@ -1,0 +1,27 @@
+{
+  "name": "@kongpingan/kdev-template-flutter",
+  "version": "0.1.0",
+  "description": "Flutter app template for kdev: flutter create plus a three-layer MVVM overlay with a sample home feature.",
+  "license": "Apache-2.0",
+  "files": [
+    "template.json",
+    "files",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kongxiaoan/kdev.git",
+    "directory": "templates/flutter"
+  },
+  "keywords": [
+    "kdev",
+    "template",
+    "flutter",
+    "dart",
+    "mvvm",
+    "clean-architecture"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@kongpingan/kdev-template-rn",
+  "version": "0.1.0",
+  "description": "kdev template for React Native: the official React Native CLI scaffold plus a three-layer MVVM sample feature.",
+  "keywords": [
+    "kdev",
+    "kdev-template",
+    "react-native",
+    "template",
+    "mvvm",
+    "clean-architecture"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kongxiaoan/kdev.git",
+    "directory": "templates/rn"
+  },
+  "files": [
+    "template.json",
+    "files",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

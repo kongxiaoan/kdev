@@ -365,7 +365,7 @@ class OrderListViewModel : ViewModel() {
 }
 ```
 
-kdev 的模板里，Android 默认用 Hilt，iOS 和 React Native 用手写的容器，Flutter 用 get_it。工具不同，道理一样。
+kdev 的模板在四个平台上都用手写的 `AppContainer`，组装方式完全一致。项目变大以后，可以换成 Hilt、get_it 这类框架，道理不变。
 
 ## 8. Fake 与测试
 

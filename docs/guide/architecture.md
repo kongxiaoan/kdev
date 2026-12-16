@@ -366,7 +366,7 @@ class OrderListViewModel : ViewModel() {
 }
 ```
 
-kdev's templates use Hilt on Android, a hand-written container on iOS and React Native, and get_it on Flutter. Different tools, same idea.
+kdev's templates use a hand-written `AppContainer` on all four platforms, so wiring looks the same everywhere. As a project grows you can switch to a framework such as Hilt or get_it; the idea stays the same.
 
 ## 8. Fakes and tests
 
