@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 612" width="440" height="612" role="img" aria-label="Android feature folder structure">
+<style>
+.bg{fill:#ffffff;stroke:#d0d7de}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",Helvetica,Arial,sans-serif;fill:#1f2328}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.mut{fill:#59636e}
+.chip{fill:#f6f8fa;stroke:#d0d7de}
+.ghost{fill:none;stroke:#d0d7de;stroke-dasharray:4 3}
+.ghostt{fill:#afb8c1}
+.lp{fill:#0969da}.ld{fill:#1a7f37}.la{fill:#bc4c00}
+.tp{fill:#0969da}.td{fill:#1a7f37}.ta{fill:#bc4c00}
+.bad{fill:#cf222e}.good{fill:#1a7f37}
+.rule{stroke:#d0d7de}
+.ring{fill:#f6f8fa;stroke:#d0d7de}
+.core{fill:#dafbe1;stroke:#1a7f37}
+.arrow{stroke:#59636e;fill:none;stroke-width:2}
+.ah{fill:#59636e}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0d1117;stroke:#30363d}
+text{fill:#e6edf3}
+.mut{fill:#9198a1}
+.chip{fill:#161b22;stroke:#30363d}
+.ghost{stroke:#30363d}
+.ghostt{fill:#484f58}
+.lp{fill:#4493f8}.ld{fill:#3fb950}.la{fill:#db6d28}
+.tp{fill:#4493f8}.td{fill:#3fb950}.ta{fill:#db6d28}
+.bad{fill:#f85149}.good{fill:#3fb950}
+.rule{stroke:#30363d}
+.ring{fill:#161b22;stroke:#30363d}
+.core{fill:#0f2e1a;stroke:#3fb950}
+.arrow{stroke:#9198a1}
+.ah{fill:#9198a1}
+}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="439" height="611" rx="14"/>
+<text x="28" y="44" font-size="20" font-weight="700">Android</text>
+<text class="mono mut" x="28" y="68" font-size="12.5">Kotlin · Jetpack Compose</text>
+<rect class="chip" x="28" y="89" width="36.8" height="21" rx="5"/><text class="mono mut" x="35" y="104" font-size="12">src</text><text class="mono mut" x="74.8" y="104" font-size="12.5">app/src/main/java/com/example/shop/</text>
+<text class="mono" x="28" y="130" font-size="13"><tspan class="mut"></tspan><tspan class="" font-weight="700">features/order/</tspan></text>
+<text class="mono" x="28" y="151" font-size="13"><tspan class="mut">├── </tspan><tspan class="tp" font-weight="700">presentation/</tspan></text>
+<text class="mono" x="28" y="172" font-size="13"><tspan class="mut">│   ├── </tspan><tspan class="">OrderListScreen.kt</tspan></text>
+<text class="mono" x="28" y="193" font-size="13"><tspan class="mut">│   ├── </tspan><tspan class="">OrderListViewModel.kt</tspan></text>
+<text class="mono" x="28" y="214" font-size="13"><tspan class="mut">│   └── </tspan><tspan class="">OrderListUiState.kt</tspan></text>
+<text class="mono" x="28" y="235" font-size="13"><tspan class="mut">├── </tspan><tspan class="td" font-weight="700">domain/</tspan></text>
+<text class="mono" x="28" y="256" font-size="13"><tspan class="mut">│   ├── </tspan><tspan class="">Order.kt</tspan></text>
+<text class="mono" x="28" y="277" font-size="13"><tspan class="mut">│   └── </tspan><tspan class="">OrderRepository.kt</tspan></text>
+<text class="mono" x="28" y="298" font-size="13"><tspan class="mut">└── </tspan><tspan class="ta" font-weight="700">data/</tspan></text>
+<text class="mono" x="28" y="319" font-size="13"><tspan class="mut">    ├── </tspan><tspan class="">OrderRepositoryImpl.kt</tspan></text>
+<text class="mono" x="28" y="340" font-size="13"><tspan class="mut">    ├── </tspan><tspan class="">OrderRemoteDataSource.kt</tspan></text>
+<text class="mono" x="28" y="361" font-size="13"><tspan class="mut">    ├── </tspan><tspan class="">OrderDto.kt</tspan></text>
+<text class="mono" x="28" y="382" font-size="13"><tspan class="mut">    └── </tspan><tspan class="">OrderMapper.kt</tspan></text>
+<rect class="chip" x="28" y="410" width="44.4" height="21" rx="5"/><text class="mono mut" x="35" y="425" font-size="12">test</text><text class="mono mut" x="82.4" y="425" font-size="12.5">app/src/test/java/com/example/shop/</text>
+<text class="mono" x="28" y="451" font-size="13"><tspan class="mut"></tspan><tspan class="" font-weight="700">features/order/</tspan></text>
+<text class="mono" x="28" y="472" font-size="13"><tspan class="mut">├── </tspan><tspan class="tp" font-weight="700">presentation/</tspan></text>
+<text class="mono" x="28" y="493" font-size="13"><tspan class="mut">│   └── </tspan><tspan class="">OrderListViewModelTest.kt</tspan></text>
+<text class="mono" x="28" y="514" font-size="13"><tspan class="mut">├── </tspan><tspan class="ta" font-weight="700">data/</tspan></text>
+<text class="mono" x="28" y="535" font-size="13"><tspan class="mut">│   └── </tspan><tspan class="">OrderMapperTest.kt</tspan></text>
+<text class="mono" x="28" y="556" font-size="13"><tspan class="mut">└── </tspan><tspan class="mut" font-weight="700">fakes/</tspan></text>
+<text class="mono" x="28" y="577" font-size="13"><tspan class="mut">    └── </tspan><tspan class="">FakeOrderRepository.kt</tspan></text>
+</svg>

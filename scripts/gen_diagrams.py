@@ -137,4 +137,75 @@ open(f'{out}/compare.zh-CN.svg','w').write(compare('zh'))
 open(f'{out}/compare.en.svg','w').write(compare('en'))
 open(f'{out}/layers.svg','w').write(layers())
 open(f'{out}/tiers.svg','w').write(tiers())
+
+NB = ' '
+
+def tree_lines(features_label, layers, tests):
+    """Return [(prefix, name, cls)] for one tree. layers: [(folder, cls, [files])]."""
+    out = [('', features_label, 'b')]
+    for i, (folder, cls, files) in enumerate(layers):
+        last = i == len(layers) - 1
+        out.append(('└── ' if last else '├── ', folder + '/', cls))
+        pad = '    ' if last else '│   '
+        for j, f in enumerate(files):
+            out.append((pad + ('└── ' if j == len(files) - 1 else '├── '), f, ''))
+    return out
+
+def platform_tree(title, stack, src_root, test_root, ext, case):
+    n = case  # function to name a class in this platform's file style
+    src = [
+        ('presentation', 'tp', [n('OrderListScreen'), n('OrderListViewModel'), n('OrderListUiState')]),
+        ('domain', 'td', [n('Order'), n('OrderRepository')]),
+        ('data', 'ta', [n('OrderRepositoryImpl'), n('OrderRemoteDataSource'), n('OrderDto'), n('OrderMapper')]),
+    ]
+    tst = [
+        ('presentation', 'tp', [n('OrderListViewModel', test=True)]),
+        ('data', 'ta', [n('OrderMapper', test=True)]),
+        ('fakes', 'mut', [n('FakeOrderRepository')]),
+    ]
+    b = []
+    b.append(f'<text x="28" y="44" font-size="20" font-weight="700">{title}</text>')
+    b.append(f'<text class="mono mut" x="28" y="68" font-size="12.5">{stack}</text>')
+    y = 104
+    for label, root, rows in [('src', src_root, tree_lines('features/order/', src, None)),
+                              ('test', test_root, tree_lines('features/order/', tst, None))]:
+        b.append(f'<rect class="chip" x="28" y="{y-15}" width="{len(label)*7.6+14}" height="21" rx="5"/>'
+                 f'<text class="mono mut" x="35" y="{y}" font-size="12">{label}</text>'
+                 f'<text class="mono mut" x="{28+len(label)*7.6+24}" y="{y}" font-size="12.5">{root}</text>')
+        y += 26
+        for prefix, name, cls in rows:
+            pre = prefix.replace(' ', NB)
+            weight = ' font-weight="700"' if cls else ''
+            klass = {'b': '', '': ''}.get(cls, cls)
+            b.append(f'<text class="mono" x="28" y="{y}" font-size="13"><tspan class="mut">{pre}</tspan>'
+                     f'<tspan class="{klass}"{weight}>{name}</tspan></text>')
+            y += 21
+        y += 22
+    return b, y - 8
+
+def pascal(ext, test_suffix):
+    return lambda c, test=False: f'{c}{test_suffix if test else ""}{ext}'
+
+def snake(c, test=False):
+    import re
+    s = re.sub(r'(?<!^)(?=[A-Z])', '_', c).lower()
+    return f'{s}{"_test" if test else ""}.dart'
+
+def platforms():
+    specs = [
+        ('android', 'Android', 'Kotlin · Jetpack Compose', 'app/src/main/java/com/example/shop/', 'app/src/test/java/com/example/shop/', pascal('.kt', 'Test')),
+        ('ios', 'iOS', 'Swift · SwiftUI', 'Shop/', 'ShopTests/', pascal('.swift', 'Test')),
+        ('flutter', 'Flutter', 'Dart', 'lib/', 'test/', snake),
+        ('rn', 'React Native', 'TypeScript', 'src/', '__tests__/', None),
+    ]
+    for key, title, stack, src_root, test_root, fn in specs:
+        if key == 'rn':
+            def fn(c, test=False):
+                if test: return f'{c}.test.ts'
+                return f'{c}.tsx' if c.endswith('Screen') else f'{c}.ts'
+        body, h = platform_tree(title, stack, src_root, test_root, None, fn)
+        open(f'{out}/tree.{key}.svg', 'w').write(svg(440, h, '\n'.join(body), f'{title} feature folder structure'))
+
+platforms()
+
 print('done')

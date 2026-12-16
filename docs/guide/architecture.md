@@ -212,7 +212,7 @@ Same class name, same property and method names. Only the idioms change.
 <summary>iOS (Swift)</summary>
 
 ```swift
-// Features/Order/Presentation/OrderListViewModel.swift
+// Shop/features/order/presentation/OrderListViewModel.swift
 @Observable
 final class OrderListViewModel {
     private(set) var uiState = OrderListUiState()

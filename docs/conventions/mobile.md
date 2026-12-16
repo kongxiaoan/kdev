@@ -47,6 +47,17 @@ data           RepositoryImpl    Repository 的实现
       data/
 ```
 
+各平台的源码根目录和测试根目录：
+
+| 平台 | 源码根目录 | 测试根目录 |
+|---|---|---|
+| Android | `app/src/main/java/<包路径>/` | `app/src/test/java/<包路径>/` |
+| iOS | `<App>/`（如 `Shop/`） | `<App>Tests/`（如 `ShopTests/`） |
+| Flutter | `lib/` | `test/` |
+| React Native | `src/` | `__tests__/` |
+
+`features/` 下的结构在四个平台完全一样。
+
 ## 4. 命名
 
 ### 4.1 类名（所有平台完全一致）
@@ -169,7 +180,7 @@ tests:
 
 ### 8.2 命名和位置
 
-- **测试类**：`<被测类>Test`，比如 `OrderListViewModelTest`；Dart 文件名照样用 snake_case：`order_list_view_model_test.dart`。
+- **测试类**：`<被测类>Test`，比如 `OrderListViewModelTest`（iOS 也用 `Test`，不用 Xcode 默认的 `Tests`）。文件名跟各语言习惯：Dart 是 `order_list_view_model_test.dart`，React Native 按 Jest 习惯是 `OrderListViewModel.test.ts`。
 - **替身**：`Fake<被替换的类>`，放在测试目录的 `fakes/` 下。只用手写的 Fake，不默认引入 mock 框架，这样四个平台的写法一致。
 - **位置**：测试目录的结构和源码目录一一对应：`features/order/presentation/OrderListViewModel` 的测试就在测试目录的 `features/order/presentation/OrderListViewModelTest`。
 - **用例 id**：spec 里每条用例有一个 snake_case 的 id，在每个平台都原样出现：

@@ -32,6 +32,15 @@ kdev is a CLI and a set of agent plugins. It gives a team's mobile projects (iOS
 
 <p align="center"><img src="assets/diagrams/compare.en.svg" width="860" alt="Without kdev, the same feature has different class names on iOS and Android; with kdev, every class matches one to one"></p>
 
+The same feature as a kdev project generates it on each platform: identical layers and class names, with tests in a mirrored folder.
+
+<p align="center">
+  <img src="assets/diagrams/tree.android.svg" width="420" alt="Android folder structure of the order feature">
+  <img src="assets/diagrams/tree.ios.svg" width="420" alt="iOS folder structure of the order feature">
+  <img src="assets/diagrams/tree.flutter.svg" width="420" alt="Flutter folder structure of the order feature">
+  <img src="assets/diagrams/tree.rn.svg" width="420" alt="React Native folder structure of the order feature">
+</p>
+
 ## Learn the architecture in 5 minutes
 
 kdev is built on a three-layer architecture plus MVVM. If you haven't used it before, this is all you need to start:

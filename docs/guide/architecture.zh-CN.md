@@ -212,7 +212,7 @@ fun OrderListScreen(viewModel: OrderListViewModel) {
 <summary>iOS（Swift）</summary>
 
 ```swift
-// Features/Order/Presentation/OrderListViewModel.swift
+// Shop/features/order/presentation/OrderListViewModel.swift
 @Observable
 final class OrderListViewModel {
     private(set) var uiState = OrderListUiState()
