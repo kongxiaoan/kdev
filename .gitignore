@@ -4,4 +4,7 @@ dist/
 *.log
 .env
 .env.*
+# generated at pack time by scripts/prepare-package.js
 packages/cli/LICENSE
+packages/cli/README.md
+packages/cli/assets/

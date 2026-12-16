@@ -40,3 +40,12 @@ workflow 运行在 GitHub 的 `npm` 环境（environment）里，支持两种认
 2. **`NPM_TOKEN`（只用于第一次发布）**：npm granular access token，存成 `npm` 环境里的 secret。第一次发布成功、配好 Trusted Publishing 之后，删掉这个 secret，并在 npmjs.com 上吊销这个 token。
 
 token 不能写进仓库、`.npmrc`、日志或任何提交里。
+
+## npm 页面上的 README
+
+打包时（`prepack`）`scripts/prepare-package.js` 会把仓库根目录的英文 `README.md`、`LICENSE` 和 `assets/` 下的图片复制进包里，并改写 README 里的相对链接：
+
+- 图片改成 jsDelivr 地址，从同一版本的 npm 包里取，所以 GitHub 仓库是否公开都能显示。
+- 其他链接改成 GitHub 上对应版本 tag 的地址。仓库公开之前，别人点这些链接会看到 404。
+
+不要手动编辑 `packages/cli/README.md`，它每次打包都会重新生成，也不进 git。

@@ -9,6 +9,7 @@
   },
   "files": [
     "dist",
+    "assets",
     "README.md",
     "LICENSE"
   ],
@@ -22,14 +23,24 @@
   },
   "homepage": "https://github.com/kongxiaoan/kdev#readme",
   "bugs": "https://github.com/kongxiaoan/kdev/issues",
-  "keywords": ["cli", "architecture", "mobile", "ios", "android", "flutter", "react-native", "mvvm", "scaffold"],
+  "keywords": [
+    "cli",
+    "architecture",
+    "mobile",
+    "ios",
+    "android",
+    "flutter",
+    "react-native",
+    "mvvm",
+    "scaffold"
+  ],
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "prepack": "pnpm build && cp ../../LICENSE ./LICENSE"
+    "prepack": "pnpm build && node ../../scripts/prepare-package.js"
   },
   "dependencies": {
     "commander": "^14.0.3"
@@ -37,5 +48,6 @@
   "devDependencies": {
     "@types/node": "^22.20.8",
     "typescript": "^7.0.2"
-  }
+  },
+  "author": "kongxiaoan (https://github.com/kongxiaoan)"
 }
