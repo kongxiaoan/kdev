@@ -65,6 +65,19 @@
   }
   document.querySelectorAll("[data-tabs]:not(#versions-tabs)").forEach(wireTabs);
 
+  // Global install vs. npx: swaps every MCP snippet at once.
+  let variant = store.get("kdev-mcp-variant") || "global";
+  function applyVariant() {
+    document.querySelectorAll("[data-variant]").forEach((el) => { el.hidden = el.dataset.variant !== variant; });
+    document.querySelectorAll("[data-variant-pick]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.variantPick === variant)));
+  }
+  document.querySelectorAll("[data-variant-pick]").forEach((b) => b.addEventListener("click", () => {
+    variant = b.dataset.variantPick;
+    store.set("kdev-mcp-variant", variant);
+    applyVariant();
+  }));
+  applyVariant();
+
   // Versions, generated from templates/*/template.json at build time (versions.json).
   let versions = null;
   let selected = "android";

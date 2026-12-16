@@ -44,7 +44,7 @@
         </div>
         <div class="hero-actions">
           <a class="btn primary" href="#start" data-i18n="hero.cta">Create your first app</a>
-          <a class="btn" href="#agents" data-i18n="hero.cta2">Use it with AI agents</a>
+          <a class="btn" href="#mcp-install" data-i18n="hero.cta2">Install the MCP server</a>
         </div>
         <p class="note" data-i18n="hero.status">Early stage: <code>create app</code>, <code>where</code>, <code>analyze</code> and the MCP server work today; other commands are planned.</p>
       </div>
@@ -192,29 +192,60 @@ kdev create app --name "My Shop" --app-id com.example.myshop --platforms android
         <h2 data-i18n="agents.title">Use kdev from AI agents</h2>
         <p class="sub" data-i18n="agents.sub"><code>kdev mcp</code> is an MCP server. Connect it once and your agent can analyze requirements against your project, propose a checked plan, find code on every platform and create projects.</p>
 
-        <h3 data-i18n="agents.connect">1. Connect your agent</h3>
-        <div class="tabs" data-tabs>
-          <div class="tablist" role="tablist">
-            <button role="tab" aria-selected="true" data-tab="claude">Claude Code</button>
-            <button role="tab" aria-selected="false" data-tab="codex">Codex</button>
-            <button role="tab" aria-selected="false" data-tab="dsh">DeepSeek Harness</button>
-            <button role="tab" aria-selected="false" data-tab="workbuddy">WorkBuddy</button>
-            <button role="tab" aria-selected="false" data-tab="other" data-i18n="agents.other">Other</button>
-          </div>
-          <div class="tabpanel" data-panel="claude">
-<pre><code>claude mcp add --scope user kdev -- kdev mcp</code></pre>
-            <p data-i18n="agents.claude">Projects created by kdev ship <code>.mcp.json</code>, so Claude Code offers to enable kdev when you open them.</p>
-          </div>
-          <div class="tabpanel" data-panel="codex" hidden>
-<pre><code>codex mcp add kdev -- kdev mcp
+        <h3 id="mcp-install" data-i18n="agents.install">1. Install the MCP server</h3>
+        <p data-i18n="agents.install.body">The MCP server ships inside the kdev CLI. Pick how your agent should start it, add it to your agent, then check that it's connected.</p>
 
-<span class="c"># or in ~/.codex/config.toml</span>
+        <div class="mcp-steps">
+          <div class="mcp-step">
+            <span class="mcp-step-n">a</span>
+            <div>
+              <h4 data-i18n="agents.a.title">Choose how to run it</h4>
+              <div class="segmented" role="group" aria-label="How to run kdev">
+                <button type="button" aria-pressed="true" data-variant-pick="global" data-i18n="agents.a.global">Global install</button>
+                <button type="button" aria-pressed="false" data-variant-pick="npx" data-i18n="agents.a.npx">npx (no install)</button>
+              </div>
+<pre data-variant="global"><code>npm install -g @kongpingan/kdev
+kdev mcp config generic   <span class="c"># prints the server entry; proves kdev is on PATH</span></code></pre>
+<pre data-variant="npx" hidden><code><span class="c"># nothing to install; the agent runs:</span>
+npx -y @kongpingan/kdev mcp</code></pre>
+              <p class="note" data-i18n="agents.a.note">Global install starts faster and works offline. npx always runs the latest release but needs network on first start. Until kdev is published to npm, install it from source (see Get started) and use the global form.</p>
+            </div>
+          </div>
+
+          <div class="mcp-step">
+            <span class="mcp-step-n">b</span>
+            <div>
+              <h4 data-i18n="agents.b.title">Add it to your agent</h4>
+              <div class="tabs" data-tabs>
+                <div class="tablist" role="tablist">
+                  <button role="tab" aria-selected="true" data-tab="claude">Claude Code</button>
+                  <button role="tab" aria-selected="false" data-tab="codex">Codex</button>
+                  <button role="tab" aria-selected="false" data-tab="dsh">DeepSeek Harness</button>
+                  <button role="tab" aria-selected="false" data-tab="workbuddy">WorkBuddy</button>
+                  <button role="tab" aria-selected="false" data-tab="other" data-i18n="agents.other">Other</button>
+                </div>
+                <div class="tabpanel" data-panel="claude">
+<pre data-variant="global"><code>claude mcp add --scope user kdev -- kdev mcp</code></pre>
+<pre data-variant="npx" hidden><code>claude mcp add --scope user kdev -- npx -y @kongpingan/kdev mcp</code></pre>
+                  <p data-i18n="agents.claude.verify">Check: <code>claude mcp list</code> shows <code>kdev ✓ Connected</code>; inside Claude Code, <code>/mcp</code> lists its tools. Projects created by kdev already contain <code>.mcp.json</code>, so Claude Code offers to enable kdev there without this step.</p>
+                </div>
+                <div class="tabpanel" data-panel="codex" hidden>
+<pre data-variant="global"><code>codex mcp add kdev -- kdev mcp
+
+<span class="c"># or add to ~/.codex/config.toml</span>
 [mcp_servers.kdev]
 command = "kdev"
 args = ["mcp"]</code></pre>
-          </div>
-          <div class="tabpanel" data-panel="dsh" hidden>
-<pre><code><span class="c"># kdev.cordis.yml  →  dsh web --patch "$PWD/kdev.cordis.yml"</span>
+<pre data-variant="npx" hidden><code>codex mcp add kdev -- npx -y @kongpingan/kdev mcp
+
+<span class="c"># or add to ~/.codex/config.toml</span>
+[mcp_servers.kdev]
+command = "npx"
+args = ["-y", "@kongpingan/kdev", "mcp"]</code></pre>
+                  <p data-i18n="agents.codex.verify">Check: <code>codex mcp list</code> shows <code>kdev</code>; in a Codex session, <code>/mcp</code> lists its tools.</p>
+                </div>
+                <div class="tabpanel" data-panel="dsh" hidden>
+<pre data-variant="global"><code><span class="c"># save as kdev.cordis.yml</span>
 - insert:
     - id: kdev
       name: '@deepseek-ai/dsh-mcp-client'
@@ -225,18 +256,54 @@ args = ["mcp"]</code></pre>
         args: ["mcp"]
         env: {}
         cwd: !!js process.cwd()</code></pre>
-          </div>
-          <div class="tabpanel" data-panel="workbuddy" hidden>
-<pre><code><span class="c">// ~/.workbuddy/.mcp.json — add the entry, keep existing ones, restart WorkBuddy</span>
+<pre data-variant="npx" hidden><code><span class="c"># save as kdev.cordis.yml</span>
+- insert:
+    - id: kdev
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: kdev
+        transport: stdio
+        command: npx
+        args: ["-y", "@kongpingan/kdev", "mcp"]
+        env: {}
+        cwd: !!js process.cwd()</code></pre>
+<pre><code>dsh web --patch "$PWD/kdev.cordis.yml"
+<span class="c"># to keep it: merge the insert into $DSH_HOME/cordis.patch.yml (don't overwrite that file)</span></code></pre>
+                  <p data-i18n="agents.dsh.verify">Check: the session's tool list contains <code>mcp__kdev__kdev_where</code> and the other kdev tools.</p>
+                </div>
+                <div class="tabpanel" data-panel="workbuddy" hidden>
+<pre data-variant="global"><code><span class="c">// ~/.workbuddy/.mcp.json — add "kdev" under "mcpServers", keep existing entries</span>
 {
   "mcpServers": {
     "kdev": { "command": "kdev", "args": ["mcp"] }
   }
 }</code></pre>
+<pre data-variant="npx" hidden><code><span class="c">// ~/.workbuddy/.mcp.json — add "kdev" under "mcpServers", keep existing entries</span>
+{
+  "mcpServers": {
+    "kdev": { "command": "npx", "args": ["-y", "@kongpingan/kdev", "mcp"] }
+  }
+}</code></pre>
+                  <p data-i18n="agents.wb.verify">Restart WorkBuddy, then check that kdev appears in its MCP / connectors list with its tools.</p>
+                </div>
+                <div class="tabpanel" data-panel="other" hidden>
+<pre data-variant="global"><code>kdev mcp config generic     <span class="c"># prints { "mcpServers": { "kdev": { "command": "kdev", "args": ["mcp"] } } }</span>
+kdev mcp config claude      <span class="c"># also: codex, deepseek, workbuddy</span></code></pre>
+<pre data-variant="npx" hidden><code>npx -y @kongpingan/kdev mcp config generic --npx
+<span class="c"># { "mcpServers": { "kdev": { "command": "npx", "args": ["-y", "@kongpingan/kdev", "mcp"] } } }</span></code></pre>
+                  <p data-i18n="agents.other.verify">Any client that starts stdio MCP servers works with this <code>command</code> + <code>args</code>. kdev only prints configuration; it never edits your clients' files.</p>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="tabpanel" data-panel="other" hidden>
-<pre><code>kdev mcp config generic     <span class="c"># prints { "mcpServers": { "kdev": … } }</span>
-kdev mcp config claude --npx   <span class="c"># launch via npx instead of a global install</span></code></pre>
+
+          <div class="mcp-step">
+            <span class="mcp-step-n">c</span>
+            <div>
+              <h4 data-i18n="agents.c.title">Try it</h4>
+              <p data-i18n="agents.c.body">Open your agent in a kdev project (or any folder, to create one) and ask: <em>“Which kdev tools do you have?”</em> or <em>“Where is HomeViewModel on each platform?”</em></p>
+              <p class="note" data-i18n="agents.c.trouble">Not showing up? Run the same command in a terminal (<code>kdev mcp</code> should wait silently for input; stop it with Ctrl+C). If it says “command not found”, use the npx form or put the global npm bin folder on the PATH your agent sees.</p>
+            </div>
           </div>
         </div>
 

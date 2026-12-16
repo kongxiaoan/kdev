@@ -116,11 +116,21 @@ kdev 会问几个问题，然后生成一个项目，每个平台一个 App：
 
 `kdev mcp` 是一个 MCP server。Codex、Claude Code、DeepSeek Harness、WorkBuddy 等 Agent 接上以后，可以结合现有项目分析需求、给出经过检查的方案，还能自己创建项目、查约定、在所有平台上定位一个类、检查命名：
 
+**1. 安装**（也可以跳过，把下面的 `kdev mcp` 都换成 `npx -y @kongpingan/kdev mcp`）：
+
 ```bash
-claude mcp add --scope user kdev -- kdev mcp   # Claude Code
-codex mcp add kdev -- kdev mcp                 # Codex
+npm install -g @kongpingan/kdev
+```
+
+**2. 加到你的 Agent 里：**
+
+```bash
+claude mcp add --scope user kdev -- kdev mcp   # Claude Code   → 确认：claude mcp list
+codex mcp add kdev -- kdev mcp                 # Codex         → 确认：codex mcp list
 kdev mcp config deepseek                       # 打印 DeepSeek Harness 的配置（还支持 workbuddy、generic）
 ```
+
+**3. 试一试：** 问你的 Agent「你有哪些 kdev 工具？」
 
 每个生成的项目也自带 `AGENTS.md`（根目录和每个平台各一份）、`CLAUDE.md` 和 `.mcp.json`，Agent 一打开项目就知道规则和命令。详见 [docs/MCP.md](docs/MCP.md)。
 

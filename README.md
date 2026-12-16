@@ -116,11 +116,21 @@ Skip the questions by passing flags: `kdev create app --name "My Shop" --app-id 
 
 `kdev mcp` is an MCP server, so Codex, Claude Code, DeepSeek Harness, WorkBuddy and other agents can analyze a requirement against your project and propose a checked plan, create projects, read the conventions, find a class on every platform and check names themselves:
 
+**1. Install** (or skip this and use `npx -y @kongpingan/kdev mcp` wherever `kdev mcp` appears below):
+
 ```bash
-claude mcp add --scope user kdev -- kdev mcp   # Claude Code
-codex mcp add kdev -- kdev mcp                 # Codex
+npm install -g @kongpingan/kdev
+```
+
+**2. Add it to your agent:**
+
+```bash
+claude mcp add --scope user kdev -- kdev mcp   # Claude Code   → check: claude mcp list
+codex mcp add kdev -- kdev mcp                 # Codex         → check: codex mcp list
 kdev mcp config deepseek                       # prints setup for DeepSeek Harness (also: workbuddy, generic)
 ```
+
+**3. Try it:** ask your agent "Which kdev tools do you have?"
 
 Every generated project also ships `AGENTS.md` (root and per platform), `CLAUDE.md` and `.mcp.json`, so an agent opened in it knows the rules and the commands. See [docs/MCP.en.md](docs/MCP.en.md).
 
