@@ -37,7 +37,7 @@ create
   .option("--name <name>", "app name, e.g. \"My Shop\"")
   .option("--app-id <id>", "App ID: Android package name / iOS bundle id, e.g. com.example.myshop")
   .option("--dir <path>", "project directory (default: app name in kebab-case)")
-  .option("--platforms <list>", "comma-separated: android,ios,flutter,rn (default: all)")
+  .option("--platforms <list>", "android, ios, flutter, rn, a comma-separated list, or all (asked if omitted; --yes means all)")
   .option("--no-git", "don't initialize a git repository")
   .option("-y, --yes", "don't ask; use defaults for anything not passed")
   .addOption(new Option("--templates <source>", "where templates come from").choices(["auto", "npm", "local"]).default("auto"))

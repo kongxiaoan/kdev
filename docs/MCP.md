@@ -82,7 +82,7 @@ args = ["mcp"]
 | `kdev_list_features` | 列出 `spec/features/` 里的功能、级别，以及哪些平台已经实现 | 否 |
 | `kdev_where` | 在所有平台上找一个类或一条测试用例（自动处理 Dart 的 snake_case 和 Jest 的 `.test.ts`） | 否 |
 | `kdev_check_names` | 创建文件前检查类名：后缀和层是否对应、UseCase 动词、禁止 Manager / Helper 这类含糊的名字 | 否 |
-| `kdev_create_app` | 创建新的多端项目，等同于 `kdev create app --yes` | 会创建新目录 |
+| `kdev_create_app` | 创建新项目，可以只要一个平台，也可以要全部平台，等同于 `kdev create app --yes` | 会创建新目录 |
 
 读项目的工具都接受 `projectDir`（项目里的任意目录），默认是 MCP server 的工作目录，也就是你启动 Agent 的位置。
 

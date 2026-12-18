@@ -43,5 +43,7 @@ test("tokens", () => {
 
 test("platform parsing", () => {
   assert.deepEqual(parsePlatforms("rn, Android"), ["android", "rn"]);
+  assert.deepEqual(parsePlatforms("all"), ["android", "ios", "flutter", "rn"]);
+  assert.deepEqual(parsePlatforms("ios"), ["ios"]);
   assert.throws(() => parsePlatforms("web"));
 });

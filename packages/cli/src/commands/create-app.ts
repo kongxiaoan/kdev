@@ -1,7 +1,7 @@
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import { checkbox, confirm, input } from "@inquirer/prompts";
+import { checkbox, confirm, input, select, Separator } from "@inquirer/prompts";
 import { display, run, which } from "../lib/exec";
 import { defaultAppId, kebabCase, validateAppId, validateAppName } from "../lib/names";
 import { deepMerge, isEmptyDir, renderDir } from "../lib/render";
@@ -189,11 +189,7 @@ async function collectAnswers(opts: CreateAppOptions, interactive: boolean): Pro
   if (opts.platforms) {
     platforms = parsePlatforms(opts.platforms);
   } else if (interactive) {
-    platforms = await checkbox({
-      message: "Platforms",
-      choices: PLATFORMS.map((p) => ({ name: PLATFORM_LABELS[p], value: p, checked: true })),
-      validate: (v) => (v.length ? true : "Pick at least one platform"),
-    });
+    platforms = await askPlatforms();
   } else {
     platforms = [...PLATFORMS];
   }
@@ -204,10 +200,32 @@ async function collectAnswers(opts: CreateAppOptions, interactive: boolean): Pro
   return { appName: appName!, appId: appId!, dir, platforms, git };
 }
 
+/** One platform by default; "All platforms" or "Choose several…" when you need more. */
+async function askPlatforms(): Promise<Platform[]> {
+  const choice = await select<Platform | "all" | "several">({
+    message: "Platform",
+    choices: [
+      ...PLATFORMS.map((p) => ({ name: PLATFORM_LABELS[p], value: p })),
+      new Separator(),
+      { name: "All platforms (Android, iOS, Flutter, React Native)", value: "all" as const },
+      { name: "Choose several…", value: "several" as const },
+    ],
+    default: "android",
+  });
+  if (choice === "all") return [...PLATFORMS];
+  if (choice !== "several") return [choice];
+  return checkbox({
+    message: "Platforms (space to select, enter to confirm)",
+    choices: PLATFORMS.map((p) => ({ name: PLATFORM_LABELS[p], value: p, checked: false })),
+    validate: (v) => (v.length ? true : "Pick at least one platform"),
+  });
+}
+
 export function parsePlatforms(value: string): Platform[] {
+  if (value.trim().toLowerCase() === "all") return [...PLATFORMS];
   const list = value.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
   const unknown = list.filter((p) => !(PLATFORMS as readonly string[]).includes(p));
-  if (unknown.length) throw new Error(`Unknown platform: ${unknown.join(", ")}. Use ${PLATFORMS.join(", ")}.`);
+  if (unknown.length) throw new Error(`Unknown platform: ${unknown.join(", ")}. Use ${PLATFORMS.join(", ")} or all.`);
   if (!list.length) throw new Error("--platforms must list at least one platform.");
   return PLATFORMS.filter((p) => list.includes(p));
 }
@@ -267,11 +285,11 @@ function writeKdevJson(projectDir: string, a: Answers, templates: ResolvedTempla
 
 function printSummary(a: Answers, projectDir: string, templates: ResolvedTemplate[]): void {
   console.log("\nkdev will create:");
-  console.log(`  App name   ${a.appName}`);
-  console.log(`  App ID     ${a.appId}`);
-  console.log(`  Directory  ${projectDir}`);
-  for (const t of templates) console.log(`  ${t.manifest.displayName.padEnd(10)} ${t.manifest.outputDir}  (${t.packageName}@${t.packageVersion}, ${t.source})`);
-  console.log(`  Git        ${a.git ? "yes" : "no"}\n`);
+  console.log(`  App name     ${a.appName}`);
+  console.log(`  App ID       ${a.appId}`);
+  console.log(`  Directory    ${projectDir}`);
+  for (const t of templates) console.log(`  ${t.manifest.displayName.padEnd(12)} ${t.manifest.outputDir}  (${t.packageName}@${t.packageVersion}, ${t.source})`);
+  console.log(`  Git          ${a.git ? "yes" : "no"}\n`);
 }
 
 function printDone(

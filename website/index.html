@@ -116,13 +116,14 @@ cd packages/cli &amp;&amp; npm link   # puts `kdev` on your PATH</code></pre>
 <span class="q">?</span> App name                                      <span class="a">My Shop</span>
 <span class="q">?</span> App ID (Android package name / iOS bundle id) <span class="a">com.example.myshop</span>
 <span class="q">?</span> Project directory                             <span class="a">my-shop</span>
-<span class="q">?</span> Platforms                                     <span class="a">◉ Android ◉ iOS ◉ Flutter ◉ React Native</span>
+<span class="q">?</span> Platform                                      <span class="a">Android (Kotlin, Jetpack Compose)</span>  <span class="p">· one, several, or all</span>
 <span class="q">?</span> Initialize a git repository?                  <span class="a">Yes</span>
 
 <span class="ok">✓</span> Created my-shop</code></pre>
             </div>
 <pre><code><span class="c"># without questions</span>
-kdev create app --name "My Shop" --app-id com.example.myshop --platforms android,ios --yes</code></pre>
+kdev create app --name "My Shop" --app-id com.example.myshop --platforms android --yes
+kdev create app --name "My Shop" --app-id com.example.myshop --platforms all --yes</code></pre>
           </li>
           <li>
             <h3 data-i18n="start.3.title">Open what you got</h3>
