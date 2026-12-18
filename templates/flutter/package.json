@@ -1,6 +1,6 @@
 {
   "name": "@kongpingan/kdev-template-flutter",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Flutter app template for kdev: flutter create plus a three-layer MVVM overlay with a sample home feature.",
   "license": "Apache-2.0",
   "files": [

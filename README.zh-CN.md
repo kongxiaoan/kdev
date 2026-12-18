@@ -158,11 +158,13 @@ kdev 会问几个问题，然后生成一个项目，每个平台一个 App：
 ? App name                                      My Shop
 ? App ID (Android package name / iOS bundle id) com.example.myshop
 ? Project directory                             my-shop
-? Platforms                                     ◉ Android  ◉ iOS  ◉ Flutter  ◉ React Native
+? Platform                                      Android (Kotlin, Jetpack Compose)
 ? Initialize a git repository?                  Yes
 ```
 
-不想回答问题，可以直接传参数：`kdev create app --name "My Shop" --app-id com.example.myshop --platforms android,ios --yes`。
+选平台时可以只选一个（默认 Android），也可以选「All platforms」（全部平台）或「Choose several…」（选几个）。
+
+不想回答问题，可以直接传参数：`kdev create app --name "My Shop" --app-id com.example.myshop --platforms android --yes`（`--platforms` 也可以写成逗号分隔的列表，或者 `all`）。
 
 - 各平台的代码来自 npm 上的模板包（`@kongpingan/kdev-template-android`、`-ios`、`-flutter`、`-rn`），做法和 Capacitor 的原生平台包一样。从源码运行时，kdev 直接用仓库里的 `templates/`。
 - Flutter 和 React Native 先用官方脚手架生成原生工程（`flutter create`、React Native Community CLI），所以需要先装好这些工具；iOS 用 [XcodeGen](https://github.com/yonaskolb/XcodeGen) 生成 Xcode 工程。

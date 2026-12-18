@@ -158,11 +158,13 @@ kdev asks a few questions, then creates one project with an app per platform:
 ? App name                                      My Shop
 ? App ID (Android package name / iOS bundle id) com.example.myshop
 ? Project directory                             my-shop
-? Platforms                                     ◉ Android  ◉ iOS  ◉ Flutter  ◉ React Native
+? Platform                                      Android (Kotlin, Jetpack Compose)
 ? Initialize a git repository?                  Yes
 ```
 
-Skip the questions by passing flags: `kdev create app --name "My Shop" --app-id com.example.myshop --platforms android,ios --yes`.
+The platform question offers one platform (the default is Android), **All platforms**, or **Choose several…**.
+
+Skip the questions by passing flags: `kdev create app --name "My Shop" --app-id com.example.myshop --platforms android --yes` (`--platforms` also takes a comma-separated list or `all`).
 
 - Platform code comes from template packages on npm (`@kongpingan/kdev-template-android`, `-ios`, `-flutter`, `-rn`), like Capacitor's native platform packages. From a source checkout, kdev uses the repo's `templates/` instead.
 - Flutter and React Native start from their official scaffolds (`flutter create`, React Native Community CLI), so those tools must be installed; iOS uses [XcodeGen](https://github.com/yonaskolb/XcodeGen) to generate the Xcode project.

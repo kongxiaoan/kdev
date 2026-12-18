@@ -90,14 +90,20 @@ kdev 包括四样东西：**一套架构约定、一个生成器、一个检查�
 | `kdev doctor [--fix]` | 检查 Xcode、Android SDK、JDK、Flutter、Node、CocoaPods 等是否就绪，`--fix` 尽量自动修好 |
 | `kdev config` | 查看和修改配置（模型、发布渠道凭据的位置等） |
 
-### 2.3 功能（feature）和模块（module）的区别
+### 2.3 在项目的哪一级运行
+
+所有针对已有项目的命令（`module`、`add`、`apply`、`where`、`related`、`check`、`test`、`analyze`、`spec check`、`upgrade`、MCP 工具），都可以在 `kdev.json` 所在目录或它下面的任意子目录里运行。kdev 会向上找到 `kdev.json`，所有路径都以那一级为准，和当前所在的目录无关。在项目之外运行时，会提示需要进入项目。
+
+不管选了几个平台，生成的项目根目录结构都一样：`AGENTS.md`、`CLAUDE.md`、`README.md`、`.gitignore`、`.mcp.json`、`kdev.json`、`spec/`、`apps/<platform>/`。
+
+### 2.4 功能（feature）和模块（module）的区别
 
 - **feature** 是目录级的：`features/order/`，同一个工程里按功能分目录。
 - **module** 是工程级的：Android 的 Gradle module、iOS 的 Swift Package、Flutter 的 Dart package、RN 的 workspace package。一个 module 可以包含多个 feature。
 
 小项目只有一个 app module，按 feature 分目录就够了。项目变大、需要多人并行或复用时，再拆出 module。分级的思路和分层一样：按需拆，不预先拆。
 
-### 2.4 运行与发布的实现原则
+### 2.5 运行与发布的实现原则
 
 - **封装各平台的官方工具，不另造轮子。** iOS 用 `xcodebuild` 和 `xcrun devicectl`，Android 用 Gradle 和 `adb`，Flutter、RN 用各自的 CLI。kdev 负责统一入口、找设备、整理报错。
 - **发布到商店时可以选用 fastlane，但不强制依赖它。** 不装 fastlane 也能打包、装真机、发到 Firebase、蒲公英这类分发渠道。

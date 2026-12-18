@@ -29,6 +29,23 @@ function planned(cmd: Command): Command {
   });
 }
 
+/**
+ * Commands that work on an existing project run from the folder with kdev.json or any folder
+ * below it; every path they touch is relative to the kdev.json folder, not to the current folder.
+ */
+function projectCommand(cmd: Command): Command {
+  return cmd.action(() => {
+    const name = cmd.parent && cmd.parent !== program ? `${cmd.parent.name()} ${cmd.name()}` : cmd.name();
+    const root = findProjectRoot(process.cwd());
+    if (!root) {
+      console.error(`kdev ${name} runs inside a kdev project: the folder that contains kdev.json, or any folder below it.`);
+    } else {
+      console.error(`kdev ${name} is not implemented yet (project root: ${root}). See https://github.com/kongxiaoan/kdev/blob/main/docs/DESIGN.md`);
+    }
+    process.exitCode = 1;
+  });
+}
+
 // Project
 const create = program.command("create").description("Create a project");
 create
@@ -37,7 +54,7 @@ create
   .option("--name <name>", "app name, e.g. \"My Shop\"")
   .option("--app-id <id>", "App ID: Android package name / iOS bundle id, e.g. com.example.myshop")
   .option("--dir <path>", "project directory (default: app name in kebab-case)")
-  .option("--platforms <list>", "comma-separated: android,ios,flutter,rn (default: all)")
+  .option("--platforms <list>", "android, ios, flutter, rn, a comma-separated list, or all (asked if omitted; --yes means all)")
   .option("--no-git", "don't initialize a git repository")
   .option("-y, --yes", "don't ask; use defaults for anything not passed")
   .addOption(new Option("--templates <source>", "where templates come from").choices(["auto", "npm", "local"]).default("auto"))
@@ -49,16 +66,16 @@ create
     const gitGiven = cmd.getOptionValueSource("git") === "cli";
     await createApp({ ...opts, git: gitGiven ? opts.git : undefined }, version);
   });
-planned(program.command("upgrade").description("Migrate the project to newer templates and conventions"));
+projectCommand(program.command("upgrade").description("Migrate the project to newer templates and conventions"));
 
 // Structure
 const mod = program.command("module").description("Manage modules");
-planned(mod.command("create <name>").description("Create a module on every platform"));
-planned(mod.command("add <source>").description("Add an existing module (npm package, git URL or path)"));
-planned(mod.command("remove <name>").description("Remove a module"));
-planned(mod.command("list").description("List modules and their dependencies"));
-planned(program.command("add <role> <name>").description("Add a feature, screen, usecase or repository"));
-planned(program.command("apply <spec>").description("Generate code on every platform from a feature spec"));
+projectCommand(mod.command("create <name>").description("Create a module on every platform"));
+projectCommand(mod.command("add <source>").description("Add an existing module (npm package, git URL or path)"));
+projectCommand(mod.command("remove <name>").description("Remove a module"));
+projectCommand(mod.command("list").description("List modules and their dependencies"));
+projectCommand(program.command("add <role> <name>").description("Add a feature, screen, usecase or repository"));
+projectCommand(program.command("apply <spec>").description("Generate code on every platform from a feature spec"));
 
 // Run & publish
 planned(program.command("devices").description("List connected devices and simulators"));
@@ -131,9 +148,9 @@ program
     }
     if (!result.ok) process.exitCode = 1;
   });
-planned(program.command("related <target>").description("Show upstream, downstream and tests of a file or class"));
-planned(program.command("test [target]").description("Run tests for a class or test case on every platform"));
-planned(program.command("check").description("Check layers, names and cross-platform consistency"));
+projectCommand(program.command("related <target>").description("Show upstream, downstream and tests of a file or class"));
+projectCommand(program.command("test [target]").description("Run tests for a class or test case on every platform"));
+projectCommand(program.command("check").description("Check layers, names and cross-platform consistency"));
 const mcp = program.command("mcp").description("MCP server for coding agents (Claude Code, Codex, DeepSeek Harness, WorkBuddy …)");
 mcp
   .command("serve", { isDefault: true })
