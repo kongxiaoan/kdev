@@ -42,6 +42,23 @@
     "npm run ios",
     "npm test"
   ],
+  "module": {
+    "files": "module",
+    "dir": "modules/__KDEV_MODULE_KEBAB__",
+    "edits": [
+      {
+        "file": "package.json",
+        "type": "json",
+        "set": ["dependencies", "@__KDEV_NAME_KEBAB__/__KDEV_MODULE_KEBAB__"],
+        "value": "file:modules/__KDEV_MODULE_KEBAB__"
+      }
+    ],
+    "nextSteps": [
+      "npm install",
+      "npx tsc --noEmit",
+      "npm test -- modules/__KDEV_MODULE_KEBAB__"
+    ]
+  },
   "versions": [
     {
       "name": "React Native",

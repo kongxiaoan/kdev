@@ -27,6 +27,18 @@ export function buildTokens(input: TokenInput): Tokens {
   };
 }
 
+/** Adds the module placeholders from docs/TEMPLATES.md §8.2. */
+export function withModuleTokens(tokens: Tokens, moduleName: string): Tokens {
+  return {
+    ...tokens,
+    __KDEV_MODULE_NAME__: moduleName,
+    __KDEV_MODULE_PASCAL__: pascalCase(moduleName),
+    __KDEV_MODULE_CAMEL__: camelCase(moduleName),
+    __KDEV_MODULE_SNAKE__: snakeCase(moduleName),
+    __KDEV_MODULE_KEBAB__: kebabCase(moduleName),
+  };
+}
+
 /** Replaces every known token. Longer tokens go first so __KDEV_APP_ID_PATH__ wins over __KDEV_APP_ID__. */
 export function replaceTokens(text: string, tokens: Tokens): string {
   const keys = Object.keys(tokens).sort((a, b) => b.length - a.length);

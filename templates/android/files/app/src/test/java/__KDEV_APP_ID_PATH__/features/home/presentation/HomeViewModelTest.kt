@@ -1,5 +1,6 @@
 package __KDEV_APP_ID__.features.home.presentation
 
+import __KDEV_APP_ID__.features.home.domain.GetTipsUseCase
 import __KDEV_APP_ID__.features.home.domain.Tip
 import __KDEV_APP_ID__.features.home.fakes.FakeTipRepository
 import __KDEV_APP_ID__.testing.MainDispatcherRule
@@ -22,7 +23,7 @@ class HomeViewModelTest {
             Tip(id = "1", title = "First", body = "One"),
             Tip(id = "2", title = "Second", body = "Two"),
         )
-        val viewModel = HomeViewModel(FakeTipRepository(Result.success(tips)))
+        val viewModel = HomeViewModel(GetTipsUseCase(FakeTipRepository(Result.success(tips))))
 
         viewModel.refresh()
         advanceUntilIdle()
@@ -34,7 +35,7 @@ class HomeViewModelTest {
 
     @Test
     fun shows_error_when_load_fails() = runTest {
-        val viewModel = HomeViewModel(FakeTipRepository(Result.failure(IOException("Network error"))))
+        val viewModel = HomeViewModel(GetTipsUseCase(FakeTipRepository(Result.failure(IOException("Network error")))))
 
         viewModel.refresh()
         advanceUntilIdle()

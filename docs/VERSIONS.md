@@ -6,7 +6,7 @@ kdev 每个平台模板选定的 SDK、工具链和依赖版本。生成项目�
 
 ## Android
 
-`@kongpingan/kdev-template-android@0.1.1`
+`@kongpingan/kdev-template-android@0.2.0`
 
 | 名称 | key | 版本 / 取值 | 类别 | 选择理由 |
 |---|---|---|---|---|
@@ -15,7 +15,7 @@ kdev 每个平台模板选定的 SDK、工具链和依赖版本。生成项目�
 | Kotlin | `kotlin` | `2.2.10` | 语言 / 工具链 | Kotlin version AGP 9.5.2 compiles with; the Compose compiler plugin must match it. |
 | JDK | `jdk` | `17+` | 语言 / 工具链 | AGP 9 requires at least JDK 17 to run Gradle; the JDK bundled with Android Studio works. |
 | Java bytecode target | `javaTarget` | `11` | 语言 / 工具链 | Android Studio's default for new projects; supported on every device from minSdk up. |
-| compileSdk | `compileSdk` | `37` | 系统版本 | Latest stable Android API, required by current AndroidX libraries. |
+| compileSdk | `compileSdk` | `37.2` | 系统版本 | Android 17 with minor API level 2 (release(37) { minorApiLevel = 2 }); Compose UI 1.13 from the Compose BOM requires compileSdk 37.1 or newer. |
 | targetSdk | `targetSdk` | `37` | 系统版本 | Targets the latest platform behavior, as Google Play requires for new apps. |
 | minSdk | `minSdk` | `24` | 系统版本 | Android 7.0 covers nearly all active devices and is Android Studio's default. |
 | Compose BOM | `composeBom` | `2026.12.00` | 运行时依赖 | Latest stable BOM; keeps all Compose libraries on mutually tested versions. |
@@ -27,7 +27,7 @@ kdev 每个平台模板选定的 SDK、工具链和依赖版本。生成项目�
 
 ## iOS
 
-`@kongpingan/kdev-template-ios@0.1.1`
+`@kongpingan/kdev-template-ios@0.2.0`
 
 | 名称 | key | 版本 / 取值 | 类别 | 选择理由 |
 |---|---|---|---|---|
@@ -40,7 +40,7 @@ kdev 每个平台模板选定的 SDK、工具链和依赖版本。生成项目�
 
 ## Flutter
 
-`@kongpingan/kdev-template-flutter@0.1.1`
+`@kongpingan/kdev-template-flutter@0.2.0`
 
 | 名称 | key | 版本 / 取值 | 类别 | 选择理由 |
 |---|---|---|---|---|
@@ -58,7 +58,7 @@ kdev 每个平台模板选定的 SDK、工具链和依赖版本。生成项目�
 
 ## React Native
 
-`@kongpingan/kdev-template-rn@0.1.1`
+`@kongpingan/kdev-template-rn@0.2.0`
 
 | 名称 | key | 版本 / 取值 | 类别 | 选择理由 |
 |---|---|---|---|---|

@@ -23,6 +23,7 @@ If the `kdev` MCP server is connected (this folder's `.mcp.json` sets it up for 
 | `kdev_list_features` | See every feature, its tier and which platforms implement it |
 | `kdev_where` | Find a class or test case id on every platform (handles Dart snake_case and Jest file names) |
 | `kdev_check_names` | Check class names before creating files |
+| `kdev_list_modules`, `kdev_create_module` | See or create build-level modules (Gradle library / Swift Package / Dart package / RN local package) |
 
 Run kdev commands from this folder or any folder below it; kdev finds `kdev.json` and resolves every path from here. Without MCP, the CLI does the same: `kdev analyze "<requirement>"`, `kdev spec check <file>`, `kdev where HomeViewModel`, `kdev where shows_tips_after_refresh`.
 

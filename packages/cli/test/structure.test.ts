@@ -29,9 +29,11 @@ test("one platform gets the same project structure as four", { skip: !templatesR
     const cli = path.join(__dirname, "..", "..", "dist", "index.js");
     if (fs.existsSync(cli)) {
       const inside = spawnSync(process.execPath, [cli, "module", "list"], { cwd: deep, encoding: "utf8" });
-      assert.ok(inside.stderr.includes(`project root: ${fs.realpathSync(dir)}`), inside.stderr);
+      assert.match(inside.stdout, /No modules yet/);
       const outside = spawnSync(process.execPath, [cli, "module", "list"], { cwd: tmp, encoding: "utf8" });
-      assert.match(outside.stderr, /runs inside a kdev project/);
+      assert.match(outside.stderr, /No kdev\.json found/);
+      const planned = spawnSync(process.execPath, [cli, "related", "HomeViewModel"], { cwd: deep, encoding: "utf8" });
+      assert.ok(planned.stderr.includes(`project root: ${fs.realpathSync(dir)}`), planned.stderr);
       const where = spawnSync(process.execPath, [cli, "where", "HomeViewModel"], { cwd: deep, encoding: "utf8" });
       assert.match(where.stdout, /^android\s+apps\/android\//m);
     }

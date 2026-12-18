@@ -72,6 +72,8 @@ args = ["mcp"]
 | `kdev_list_features` | Features in `spec/features/`, their tier, and which platforms implement them | No |
 | `kdev_where` | Finds a class or a test case id on every platform (handles Dart snake_case and Jest `.test.ts`) | No |
 | `kdev_check_names` | Checks class names before you create files: suffix vs. layer, UseCase verbs, no vague Manager / Helper names | No |
+| `kdev_list_modules` | Build-level modules and their folder on each platform | No |
+| `kdev_create_module` | Creates a build-level module on every platform and wires it in, like `kdev module create` | Creates folders, edits build files |
 | `kdev_create_app` | Creates a new multi-platform project, like `kdev create app --yes` | Creates a new folder |
 
 Tools that read a project take `projectDir` (any folder inside it); the default is the server's working directory, i.e. where you started the agent.

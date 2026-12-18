@@ -1,0 +1,12 @@
+{
+  "name": "@__KDEV_NAME_KEBAB__/__KDEV_MODULE_KEBAB__",
+  "version": "0.0.1",
+  "private": true,
+  "description": "The __KDEV_MODULE_NAME__ module of __KDEV_APP_NAME__, created by kdev module create.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  }
+}

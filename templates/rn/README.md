@@ -1,6 +1,6 @@
 # @kongpingan/kdev-template-rn
 
-The React Native template for `kdev create app`. It generates `apps/rn`: an app created by the official React Native Community CLI, with kdev's three-layer MVVM structure and the `home` sample feature on top.
+The React Native template for `kdev create app`. It generates `apps/rn`: an app created by the official React Native Community CLI, with kdev's three-layer MVVM structure and the `home` sample feature on top. The sample shows the full flow `HomeScreen` → `useHomeViewModel` → `GetTipsUseCase` → `TipRepository` → `TipLocalDataSource`; `GetTipsUseCase` holds the business rule (hide tips without a body, sort by title).
 
 ## What it generates
 
@@ -37,6 +37,31 @@ The React Native template for `kdev create app`. It generates `apps/rn`: an app 
 In React Native the ViewModel is a hook, so it is named `useHomeViewModel`; the file is still `HomeViewModel.ts`. A hook can only run inside a component, so `AppContainer` provides the ViewModel's dependency (`tipRepository`) and `App.tsx` calls `useHomeViewModel(container.tipRepository)` and passes the result to `HomeScreen`.
 
 The default Jest `testMatch` treats every file under `__tests__/` as a test, which would run `fakes/FakeTipRepository.ts`. The overlay's `jest.config.js` limits tests to `__tests__/**/*.test.[jt]s(x)`.
+
+## Modules
+
+`kdev module create <name>` renders `module/` into `apps/rn/modules/<kebab>/`, a local npm package:
+
+```
+package.json                     @<app-kebab>/<kebab>, private, main/types -> src/index.ts
+src/index.ts                     public API; exports <Pascal>Module
+src/<Pascal>Module.ts            marker with the module name
+src/features/                    the module's features, same layers as the app
+__tests__/<Pascal>Module.test.ts exposes_module_name
+AGENTS.md, CLAUDE.md
+```
+
+The package is named after the app (`@my-shop/user-profile`) so it never collides with a registry package. It is wired in with one edit: `"@<app-kebab>/<kebab>": "file:modules/<kebab>"` in the app's `dependencies`. `npm install` links it into `node_modules`, and the app imports it as `@my-shop/user-profile`.
+
+There is no build step and no extra config: Metro and Jest follow the symlink to the TypeScript sources and transform them with the app's Babel config, `tsconfig.json` already includes `modules/`, and the app's Jest `testMatch` runs the module's tests. `react` and `react-native` are peer dependencies, so the module uses the app's single copy.
+
+After creating a module, run in `apps/rn`:
+
+```sh
+npm install
+npx tsc --noEmit
+npm test -- modules/<kebab>
+```
 
 ## Requirements
 

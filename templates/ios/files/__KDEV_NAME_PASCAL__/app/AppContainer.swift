@@ -2,13 +2,14 @@
 /// of each interface the app uses. Screens get their ViewModels from here.
 @MainActor
 final class AppContainer {
-    private let tipRepository: any TipRepository
+    private let getTipsUseCase: GetTipsUseCase
 
     init() {
-        tipRepository = TipRepositoryImpl(localDataSource: TipLocalDataSource())
+        let tipRepository = TipRepositoryImpl(localDataSource: TipLocalDataSource())
+        getTipsUseCase = GetTipsUseCase(tipRepository: tipRepository)
     }
 
     func homeViewModel() -> HomeViewModel {
-        HomeViewModel(tipRepository: tipRepository)
+        HomeViewModel(getTips: getTipsUseCase)
     }
 }

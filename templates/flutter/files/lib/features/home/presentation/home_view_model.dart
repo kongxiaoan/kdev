@@ -1,16 +1,15 @@
 import 'package:flutter/foundation.dart';
 
-import 'package:__KDEV_APP_ID_LAST__/features/home/domain/tip_repository.dart';
+import 'package:__KDEV_APP_ID_LAST__/features/home/domain/get_tips_use_case.dart';
 import 'package:__KDEV_APP_ID_LAST__/features/home/presentation/home_ui_state.dart';
 
 /// Presentation layer: holds the home screen state and handles its actions.
 ///
-/// Tier T2: no business rules, so it calls the repository directly
-/// instead of going through a UseCase.
+/// Loads tips through [GetTipsUseCase], which holds the business rule.
 class HomeViewModel extends ChangeNotifier {
-  HomeViewModel(this._tipRepository);
+  HomeViewModel(this._getTips);
 
-  final TipRepository _tipRepository;
+  final GetTipsUseCase _getTips;
 
   HomeUiState uiState = const HomeUiState();
 
@@ -18,7 +17,7 @@ class HomeViewModel extends ChangeNotifier {
     uiState = uiState.copyWith(isLoading: true, error: null);
     notifyListeners();
     try {
-      final tips = await _tipRepository.getTips();
+      final tips = await _getTips();
       uiState = uiState.copyWith(isLoading: false, tips: tips);
     } catch (e) {
       uiState = uiState.copyWith(

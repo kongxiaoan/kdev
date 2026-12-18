@@ -30,9 +30,9 @@ test("inventory, brief and plan validation on a generated project", { skip: !tem
     const project = readProject(dir);
     const inv = inventory(project);
     const home = inv.find((f) => f.feature === "home")!;
-    assert.equal(home.tier, "T2");
+    assert.equal(home.tier, "T3");
     assert.deepEqual(home.platforms.sort(), ["android", "flutter", "ios", "rn"]);
-    for (const name of ["HomeScreen", "HomeViewModel", "Tip", "TipRepository", "TipRepositoryImpl", "TipLocalDataSource", "TipMapper"]) {
+    for (const name of ["HomeScreen", "HomeViewModel", "GetTipsUseCase", "Tip", "TipRepository", "TipRepositoryImpl", "TipLocalDataSource", "TipMapper"]) {
       const c = home.classes.find((x) => x.name === name);
       assert.ok(c, `${name} in inventory`);
       assert.equal(c!.platforms.length, 4, `${name} on all platforms`);
@@ -41,8 +41,8 @@ test("inventory, brief and plan validation on a generated project", { skip: !tem
 
     const brief = buildBrief("Let users favorite tips and filter by favorites", project, inv);
     assert.match(brief, /## Analysis checklist/);
-    assert.match(brief, /\| home \| T2 \|/);
-    assert.match(brief, /feature `home` \(matched “tip”\): .*`TipRepository`/);
+    assert.match(brief, /\| home \| T3 \|.*GetTipsUseCase/);
+    assert.match(brief, /feature `home` \(matched “tip”[^)]*\): .*`GetTipsUseCase`.*`TipRepository`/);
     assert.ok(ok0(project, inv));
 
     const ok = validatePlan(parseSpec(ORDER_T2), project, inv);

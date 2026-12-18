@@ -21,6 +21,23 @@
   },
   "remove": ["test/widget_test.dart"],
   "nextSteps": ["flutter pub get", "flutter run", "flutter test"],
+  "module": {
+    "files": "module",
+    "dir": "packages/__KDEV_MODULE_SNAKE__",
+    "edits": [
+      {
+        "file": "pubspec.yaml",
+        "type": "yaml",
+        "set": ["dependencies", "__KDEV_MODULE_SNAKE__"],
+        "value": { "path": "packages/__KDEV_MODULE_SNAKE__" }
+      }
+    ],
+    "nextSteps": [
+      "flutter pub get",
+      "cd packages/__KDEV_MODULE_SNAKE__ && flutter test",
+      "flutter analyze"
+    ]
+  },
   "versions": [
     {
       "name": "Flutter SDK",

@@ -171,6 +171,25 @@ Skip the questions by passing flags: `kdev create app --name "My Shop" --app-id 
 - Every project starts with a small `home` feature that shows the architecture end to end, with tests.
 - The SDK, toolchain and library versions each platform was created with are recorded in `kdev.json`. See [docs/VERSIONS.md](docs/VERSIONS.md) for the current choices.
 
+## Split into modules
+
+When a project grows, split it into build-level modules. One command creates the module on every platform and wires it into each app:
+
+```bash
+kdev module create payment     # run from the kdev.json folder or any folder below it
+kdev module list
+kdev module remove payment     # unwires and deletes (asks first)
+```
+
+| Platform | Module | Wired in through |
+|---|---|---|
+| Android | Gradle library `apps/android/payment/` | `settings.gradle.kts`, `app/build.gradle.kts` |
+| iOS | Swift Package `apps/ios/Modules/Payment/` | `project.yml` (XcodeGen packages + app dependency + scheme tests) |
+| Flutter | Dart package `apps/flutter/packages/payment/` | `pubspec.yaml` path dependency |
+| React Native | Local package `apps/rn/modules/payment/` | `package.json` `file:` dependency |
+
+Share a module between projects: `kdev module pack payment --out ~/kdev-modules`, then `kdev module add ~/kdev-modules/payment` in another project (a git URL or npm package works too). The app id, package paths and npm scope are adapted to the new project. Modules are recorded in `kdev.json`.
+
 ## Use it from AI agents
 
 `kdev mcp` is an MCP server, so Codex, Claude Code, DeepSeek Harness, WorkBuddy and other agents can analyze a requirement against your project and propose a checked plan, create projects, read the conventions, find a class on every platform and check names themselves. Setup for each agent is under [Install → Add the MCP server to your agent](#add-the-mcp-server-to-your-agent).

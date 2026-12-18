@@ -4,26 +4,147 @@
   "displayName": "Android",
   "conventions": 1,
   "outputDir": "apps/android",
-  "executable": ["gradlew"],
+  "executable": [
+    "gradlew"
+  ],
   "nextSteps": [
     "./gradlew :app:assembleDebug",
     "./gradlew test",
     "Open apps/android in Android Studio and run the app configuration"
   ],
+  "module": {
+    "files": "module",
+    "dir": "__KDEV_MODULE_KEBAB__",
+    "edits": [
+      {
+        "file": "gradle/libs.versions.toml",
+        "type": "line",
+        "after": "[plugins]",
+        "line": "android-library = { id = \"com.android.library\", version.ref = \"agp\" }",
+        "keep": true
+      },
+      {
+        "file": "build.gradle.kts",
+        "type": "line",
+        "after": "plugins {",
+        "line": "    alias(libs.plugins.android.library) apply false",
+        "keep": true
+      },
+      {
+        "file": "settings.gradle.kts",
+        "type": "line",
+        "line": "include(\":__KDEV_MODULE_KEBAB__\")"
+      },
+      {
+        "file": "app/build.gradle.kts",
+        "type": "line",
+        "after": "dependencies {",
+        "line": "    implementation(project(\":__KDEV_MODULE_KEBAB__\"))"
+      }
+    ],
+    "nextSteps": [
+      "./gradlew :__KDEV_MODULE_KEBAB__:test",
+      "./gradlew :app:assembleDebug"
+    ]
+  },
   "versions": [
-    { "name": "Gradle", "key": "gradle", "value": "9.6.0", "kind": "build", "reason": "Gradle version paired with AGP 9.5 and pinned through the wrapper." },
-    { "name": "Android Gradle Plugin", "key": "agp", "value": "9.5.2", "kind": "build", "reason": "Current stable AGP with built-in Kotlin support, so no separate kotlin-android plugin is needed." },
-    { "name": "Kotlin", "key": "kotlin", "value": "2.2.10", "kind": "toolchain", "reason": "Kotlin version AGP 9.5.2 compiles with; the Compose compiler plugin must match it." },
-    { "name": "JDK", "key": "jdk", "value": "17+", "kind": "toolchain", "reason": "AGP 9 requires at least JDK 17 to run Gradle; the JDK bundled with Android Studio works." },
-    { "name": "Java bytecode target", "key": "javaTarget", "value": "11", "kind": "toolchain", "reason": "Android Studio's default for new projects; supported on every device from minSdk up." },
-    { "name": "compileSdk", "key": "compileSdk", "value": "37", "kind": "platform", "reason": "Latest stable Android API, required by current AndroidX libraries." },
-    { "name": "targetSdk", "key": "targetSdk", "value": "37", "kind": "platform", "reason": "Targets the latest platform behavior, as Google Play requires for new apps." },
-    { "name": "minSdk", "key": "minSdk", "value": "24", "kind": "platform", "reason": "Android 7.0 covers nearly all active devices and is Android Studio's default." },
-    { "name": "Compose BOM", "key": "composeBom", "value": "2026.12.00", "kind": "library", "reason": "Latest stable BOM; keeps all Compose libraries on mutually tested versions." },
-    { "name": "Activity Compose", "key": "activityCompose", "value": "1.13.0", "kind": "library", "reason": "Latest stable release; provides setContent and edge-to-edge for ComponentActivity." },
-    { "name": "Lifecycle", "key": "lifecycle", "value": "2.11.1", "kind": "library", "reason": "Latest stable release; provides ViewModel, viewModelScope, viewModel() and collectAsStateWithLifecycle." },
-    { "name": "Kotlin Coroutines", "key": "coroutines", "value": "1.11.0", "kind": "library", "reason": "Latest stable release; built with Kotlin 2.2, so it works with the Kotlin version above." },
-    { "name": "JUnit", "key": "junit", "value": "4.13.2", "kind": "test", "reason": "Runner for local JVM unit tests that the Android Gradle Plugin supports out of the box." },
-    { "name": "Kotlin Coroutines Test", "key": "coroutinesTest", "value": "1.11.0", "kind": "test", "reason": "runTest and test dispatchers for ViewModel tests; same version as coroutines." }
+    {
+      "name": "Gradle",
+      "key": "gradle",
+      "value": "9.6.0",
+      "kind": "build",
+      "reason": "Gradle version paired with AGP 9.5 and pinned through the wrapper."
+    },
+    {
+      "name": "Android Gradle Plugin",
+      "key": "agp",
+      "value": "9.5.2",
+      "kind": "build",
+      "reason": "Current stable AGP with built-in Kotlin support, so no separate kotlin-android plugin is needed."
+    },
+    {
+      "name": "Kotlin",
+      "key": "kotlin",
+      "value": "2.2.10",
+      "kind": "toolchain",
+      "reason": "Kotlin version AGP 9.5.2 compiles with; the Compose compiler plugin must match it."
+    },
+    {
+      "name": "JDK",
+      "key": "jdk",
+      "value": "17+",
+      "kind": "toolchain",
+      "reason": "AGP 9 requires at least JDK 17 to run Gradle; the JDK bundled with Android Studio works."
+    },
+    {
+      "name": "Java bytecode target",
+      "key": "javaTarget",
+      "value": "11",
+      "kind": "toolchain",
+      "reason": "Android Studio's default for new projects; supported on every device from minSdk up."
+    },
+    {
+      "name": "compileSdk",
+      "key": "compileSdk",
+      "value": "37.2",
+      "kind": "platform",
+      "reason": "Android 17 with minor API level 2 (release(37) { minorApiLevel = 2 }); Compose UI 1.13 from the Compose BOM requires compileSdk 37.1 or newer."
+    },
+    {
+      "name": "targetSdk",
+      "key": "targetSdk",
+      "value": "37",
+      "kind": "platform",
+      "reason": "Targets the latest platform behavior, as Google Play requires for new apps."
+    },
+    {
+      "name": "minSdk",
+      "key": "minSdk",
+      "value": "24",
+      "kind": "platform",
+      "reason": "Android 7.0 covers nearly all active devices and is Android Studio's default."
+    },
+    {
+      "name": "Compose BOM",
+      "key": "composeBom",
+      "value": "2026.12.00",
+      "kind": "library",
+      "reason": "Latest stable BOM; keeps all Compose libraries on mutually tested versions."
+    },
+    {
+      "name": "Activity Compose",
+      "key": "activityCompose",
+      "value": "1.13.0",
+      "kind": "library",
+      "reason": "Latest stable release; provides setContent and edge-to-edge for ComponentActivity."
+    },
+    {
+      "name": "Lifecycle",
+      "key": "lifecycle",
+      "value": "2.11.1",
+      "kind": "library",
+      "reason": "Latest stable release; provides ViewModel, viewModelScope, viewModel() and collectAsStateWithLifecycle."
+    },
+    {
+      "name": "Kotlin Coroutines",
+      "key": "coroutines",
+      "value": "1.11.0",
+      "kind": "library",
+      "reason": "Latest stable release; built with Kotlin 2.2, so it works with the Kotlin version above."
+    },
+    {
+      "name": "JUnit",
+      "key": "junit",
+      "value": "4.13.2",
+      "kind": "test",
+      "reason": "Runner for local JVM unit tests that the Android Gradle Plugin supports out of the box."
+    },
+    {
+      "name": "Kotlin Coroutines Test",
+      "key": "coroutinesTest",
+      "value": "1.11.0",
+      "kind": "test",
+      "reason": "runTest and test dispatchers for ViewModel tests; same version as coroutines."
+    }
   ]
 }

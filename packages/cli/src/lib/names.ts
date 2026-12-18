@@ -62,3 +62,13 @@ export function defaultAppId(appName: string): string {
   if (RESERVED.has(last)) last = `${last}app`;
   return `com.example.${last}`;
 }
+
+const RESERVED_MODULES = new Set(["app", "core", "features", "test", "tests", "src", "lib", "build", "gradle", "modules", "packages", "android", "ios", "flutter", "rn"]);
+
+/** Module names: lowercase, start with a letter, letters/digits joined by - or _. */
+export function validateModuleName(name: string): string | undefined {
+  if (!/^[a-z][a-z0-9]*(?:[-_][a-z0-9]+)*$/.test(name)) return "Use lowercase letters and digits, optionally joined by - or _ (e.g. payment, user-profile).";
+  if (name.length > 30) return "Module names are at most 30 characters.";
+  if (RESERVED_MODULES.has(name) || RESERVED.has(name.replace(/[-_]/g, ""))) return `"${name}" is reserved; choose another name.`;
+  return undefined;
+}

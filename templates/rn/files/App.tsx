@@ -9,7 +9,7 @@ const container = new AppContainer();
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
-  const homeViewModel = useHomeViewModel(container.tipRepository);
+  const homeViewModel = useHomeViewModel(container.getTipsUseCase);
 
   return (
     <SafeAreaProvider>

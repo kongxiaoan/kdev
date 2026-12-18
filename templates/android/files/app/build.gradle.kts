@@ -7,7 +7,7 @@ plugins {
 android {
     namespace = "__KDEV_APP_ID__"
     compileSdk {
-        version = release(37)
+        version = release(37) { minorApiLevel = 2 }
     }
 
     defaultConfig {

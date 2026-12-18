@@ -94,23 +94,24 @@ App ID 的规则（CLI 会校验）：至少两段，用 `.` 分隔，每段以�
 
 每个模板都带同一个示例功能 `home`，用来演示约定，内容在四个平台上完全一致：
 
-- **级别 T2**：读取数据，没有业务规则，所以没有 UseCase。
+- **级别 T3**：读取数据，并且有一条业务规则（隐藏正文为空的提示、其余按标题排序），所以四层都有，作为完整流程的演示：Screen → ViewModel → UseCase → Repository → DataSource。
 - **数据来自本地**：`TipLocalDataSource` 返回写死的 `TipDto` 列表，不需要网络和后端，生成后就能运行。
 
 | 层 | 类 | 说明 |
 |---|---|---|
 | presentation | `HomeScreen` | 标题显示应用名，下面是提示列表；加载中、出错（带重试按钮）、列表三种状态 |
-| | `HomeViewModel` | `uiState` + `refresh()` |
+| | `HomeViewModel` | `uiState` + `refresh()`；依赖 `GetTipsUseCase`，不直接调 Repository |
 | | `HomeUiState` | `isLoading: Boolean`、`tips: List<Tip>`、`error: String?` |
 | domain | `Tip` | `id: String`、`title: String`、`body: String` |
+| | `GetTipsUseCase` | 业务规则：过滤掉 `body` 去掉空白后为空的提示，其余按标题排序（不区分大小写）。调用方式按各语言习惯：Kotlin `operator fun invoke`、Swift `callAsFunction`、Dart `call()`、TypeScript `execute()` |
 | | `TipRepository` | `getTips(): List<Tip>`（异步） |
 | data | `TipDto` | `id`、`title`、`text`（模拟接口字段，和实体字段名不同） |
 | | `TipMapper` | `TipDto` → `Tip`：`text` 去掉首尾空白后作为 `body` |
 | | `TipLocalDataSource` | `fetchTips()` 返回下面三条 |
 | | `TipRepositoryImpl` | 调 `TipLocalDataSource` 并用 `TipMapper` 转换 |
-| app | `AppContainer` | 手写依赖注入：创建 `TipLocalDataSource` → `TipRepositoryImpl`，提供 `HomeViewModel` |
+| app | `AppContainer` | 手写依赖注入：创建 `TipLocalDataSource` → `TipRepositoryImpl` → `GetTipsUseCase`，提供 `HomeViewModel` |
 
-方法名在四个平台上保持一致：`TipLocalDataSource.fetchTips()`、`TipMapper.toEntity(dto)`、`TipRepository.getTips()`、`HomeViewModel.refresh()`。`AppContainer` 按各平台习惯提供 ViewModel：iOS、Flutter 是 `homeViewModel()`，Android 是 `homeViewModelFactory`（`ViewModelProvider.Factory`），React Native 的 ViewModel 是 hook，所以容器只提供 `tipRepository`，由组件调用 `useHomeViewModel(container.tipRepository)`。
+方法名在四个平台上保持一致：`TipLocalDataSource.fetchTips()`、`TipMapper.toEntity(dto)`、`TipRepository.getTips()`、`HomeViewModel.refresh()`。`AppContainer` 按各平台习惯提供 ViewModel：iOS、Flutter 是 `homeViewModel()`，Android 是 `homeViewModelFactory`（`ViewModelProvider.Factory`），React Native 的 ViewModel 是 hook，所以容器只提供 `getTipsUseCase`，由组件调用 `useHomeViewModel(container.getTipsUseCase)`。
 
 示例数据（`id` / `title` / `text`）：
 
@@ -124,6 +125,8 @@ App ID 的规则（CLI 会校验）：至少两段，用 `.` 分隔，每段以�
 |---|---|---|
 | `HomeViewModelTest` | `shows_tips_after_refresh` | Fake 返回 2 条，`refresh()` 后 `tips` 有 2 条、`isLoading` 为 false |
 | | `shows_error_when_load_fails` | Fake 抛错，`refresh()` 后 `error` 是错误信息、`tips` 为空 |
+| `GetTipsUseCaseTest` | `hides_tips_without_body` | Fake 返回一条正文为空白的提示，结果里没有它 |
+| | `sorts_tips_by_title` | 标题 `beta`、`Alpha` 排序后 `Alpha` 在前 |
 | `TipMapperTest` | `maps_text_to_trimmed_body` | `text` 为 `"  hi  "` 时 `body` 为 `"hi"` |
 | `FakeTipRepository` | | 构造时传入要返回的列表或要抛的错误 |
 
@@ -174,3 +177,80 @@ App ID 的规则（CLI 会校验）：至少两段，用 `.` 分隔，每段以�
 ```
 
 这样每个由 kdev 生成的项目，都能查到它当初用的是哪些版本。各模板版本的汇总见 [VERSIONS.md](VERSIONS.md)。
+
+## 8. 模块（`kdev module`）
+
+模块是**工程级**的：每个平台各生成一个独立的构建单元，并接入主工程。
+
+| 平台 | 模块形态 | 默认位置（相对平台目录） | 接入方式 |
+|---|---|---|---|
+| Android | Gradle library module | `<kebab>/` | `settings.gradle.kts` 里 `include`，`app/build.gradle.kts` 里 `implementation(project(...))` |
+| iOS | Swift Package | `Modules/<Pascal>/` | `project.yml` 的 `packages` 加本地包，app target 的 `dependencies` 加 `package` |
+| Flutter | Dart package | `packages/<snake>/` | `pubspec.yaml` 的 `dependencies` 加 `path` 依赖 |
+| React Native | 本地包 | `modules/<kebab>/` | `package.json` 的 `dependencies` 加 `file:` 依赖 |
+
+### 8.1 template.json 的 `module` 段
+
+```jsonc
+"module": {
+  "files": "module",                          // 包里的目录，渲染到模块目录
+  "dir": "__KDEV_MODULE_KEBAB__",             // 模块目录，相对 outputDir
+  "edits": [                                  // 接入主工程的改动，按顺序执行，都必须是幂等的
+    { "file": "settings.gradle.kts", "type": "line", "line": "include(\":__KDEV_MODULE_KEBAB__\")" },
+    { "file": "app/build.gradle.kts", "type": "line", "after": "dependencies {", "line": "    implementation(project(\":__KDEV_MODULE_KEBAB__\"))" },
+    { "file": "gradle/libs.versions.toml", "type": "line", "after": "[plugins]", "line": "android-library = { id = \"com.android.library\", version.ref = \"agp\" }", "keep": true },
+    { "file": "project.yml", "type": "yaml", "set": ["packages", "__KDEV_MODULE_PASCAL__"], "value": { "path": "Modules/__KDEV_MODULE_PASCAL__" } },
+    { "file": "project.yml", "type": "yaml", "append": ["targets", "__KDEV_NAME_PASCAL__", "dependencies"], "value": { "package": "__KDEV_MODULE_PASCAL__" } },
+    { "file": "package.json", "type": "json", "set": ["dependencies", "@__KDEV_NAME_KEBAB__/__KDEV_MODULE_KEBAB__"], "value": "file:modules/__KDEV_MODULE_KEBAB__" }
+  ],
+  "nextSteps": ["./gradlew :__KDEV_MODULE_KEBAB__:test"]
+}
+```
+
+改动类型（`file` 都相对 outputDir）：
+
+| type | 作用 | `module remove` 时 |
+|---|---|---|
+| `line` | 文件里没有这一行（去掉首尾空白比较）就加上：有 `after` 时插在第一个包含 `after` 文本的行后面，否则追加到文件末尾。找不到 `after` 时报错 | 删掉这一行 |
+| `yaml` + `set` | 把路径处的值设为 `value`（保留文件里的注释和格式） | 删掉这个键 |
+| `yaml` + `append` | 路径处的列表里没有相同的项就追加 `value`（列表不存在就创建） | 删掉这一项 |
+| `json` + `set` | 把路径处的值设为 `value` | 删掉这个键 |
+
+`"keep": true` 表示这是第一次建模块时需要的公共设置（比如声明 library 插件），删除模块时保留。
+
+### 8.2 模块占位符
+
+除了第 3 节的占位符，模块文件和 `module` 段里还可以用（以 `kdev module create user-profile` 为例）：
+
+| 占位符 | 值 |
+|---|---|
+| `__KDEV_MODULE_NAME__` | `user-profile`（用户输入） |
+| `__KDEV_MODULE_PASCAL__` | `UserProfile` |
+| `__KDEV_MODULE_CAMEL__` | `userProfile` |
+| `__KDEV_MODULE_SNAKE__` | `user_profile` |
+| `__KDEV_MODULE_KEBAB__` | `user-profile` |
+
+模块名规则：小写字母开头，只含小写字母、数字、`-`、`_`，不超过 30 个字符，不能是 `app`、`core`、`features`、`test` 等保留名。
+
+### 8.3 模块骨架的内容
+
+每个平台的模块骨架都包含同样的东西：
+
+- 一个公开的标记类型 `<Pascal>Module`，只有一个常量 `name`（值是 `__KDEV_MODULE_NAME__`），用来确认模块已经接好。
+- 一条测试 `<Pascal>ModuleTest`，用例 id `exposes_module_name`，断言 `name` 正确。
+- 空的 `features/` 目录（放一个 `_dot_gitkeep`），模块里的功能和 app 里一样按 `features/<feature>/{presentation,domain,data}` 分层。
+- 一份 `AGENTS.md`：说明这是一个模块、怎么构建和测试它、依赖规则。
+
+依赖规则：app 依赖模块，模块不能依赖 app；模块之间只能依赖对方的 domain 层。
+
+### 8.4 共享模块（`module pack` / `module add`）
+
+`kdev module pack <name>` 把一个模块各平台的目录打成一个**模块包**目录：
+
+```
+<name>/
+  kdev-module.json      { "name": "<name>", "kdev": "<版本>", "platforms": { "android": "android", "ios": "ios", ... } }
+  android/  ios/  flutter/  rn/
+```
+
+`kdev module add <source>` 把模块包装进当前项目：`<source>` 可以是本地目录、git 地址或 npm 包。只装当前项目有、模块包里也有的平台，接入步骤用当前项目模板里的 `module.edits`。

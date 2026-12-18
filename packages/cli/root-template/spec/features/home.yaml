@@ -1,7 +1,7 @@
 # Shared by every platform in apps/. See AGENTS.md.
 feature: home
-tier: T2
-reason: Reads tips from a local data source; no business rules, so no UseCase.
+tier: T3
+reason: Showing tips has a business rule (hide tips without a body, sort by title), so it goes in a UseCase.
 screens:
   - name: Home
     actions: [Refresh]
@@ -13,7 +13,9 @@ repositories:
     methods: [getTips()]
 dataSources:
   - name: TipLocalDataSource
-usecases: []
+usecases:
+  - name: GetTipsUseCase
+    reason: "(b) business rule: hide tips without a body and sort the rest by title"
 tests:
   HomeViewModel:
     - id: shows_tips_after_refresh
@@ -24,6 +26,15 @@ tests:
       given: TipRepository throws an error
       when: Refresh
       then: uiState shows the error message and no tips
+  GetTipsUseCase:
+    - id: hides_tips_without_body
+      given: TipRepository returns a tip whose body is blank
+      when: the use case runs
+      then: that tip is not in the result
+    - id: sorts_tips_by_title
+      given: tips titled "beta" and "Alpha"
+      when: the use case runs
+      then: Alpha comes first
   TipMapper:
     - id: maps_text_to_trimmed_body
       given: a TipDto whose text is "  hi  "
