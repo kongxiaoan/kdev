@@ -1,6 +1,6 @@
 {
   "name": "@kongpingan/kdev-template-rn",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "kdev template for React Native: the official React Native CLI scaffold plus a three-layer MVVM sample feature.",
   "keywords": [
     "kdev",

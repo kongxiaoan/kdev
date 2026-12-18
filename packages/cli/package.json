@@ -1,6 +1,6 @@
 {
   "name": "@kongpingan/kdev",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "One architecture for every mobile project: scaffolding, checks and agent tools for iOS, Android, Flutter and React Native.",
   "license": "Apache-2.0",
   "type": "commonjs",
