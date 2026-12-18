@@ -2,7 +2,7 @@ package __KDEV_APP_ID__.features.home.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import __KDEV_APP_ID__.features.home.domain.TipRepository
+import __KDEV_APP_ID__.features.home.domain.GetTipsUseCase
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -10,9 +10,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/** Holds the home screen state and loads tips through the [TipRepository] interface. */
+/** Holds the home screen state and loads tips through [GetTipsUseCase]. */
 class HomeViewModel(
-    private val tipRepository: TipRepository,
+    private val getTips: GetTipsUseCase,
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(HomeUiState())
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
@@ -21,7 +21,7 @@ class HomeViewModel(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, error = null) }
             try {
-                val tips = tipRepository.getTips()
+                val tips = getTips()
                 _uiState.update { it.copy(isLoading = false, tips = tips) }
             } catch (e: CancellationException) {
                 throw e

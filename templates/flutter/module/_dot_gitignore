@@ -1,0 +1,7 @@
+# Dart tool output
+.dart_tool/
+build/
+.flutter-plugins-dependencies
+
+# A local package resolves its dependencies through the app; the app's pubspec.lock is the one that counts.
+pubspec.lock

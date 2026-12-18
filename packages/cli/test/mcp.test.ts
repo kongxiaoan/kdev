@@ -30,7 +30,7 @@ test("where and listFeatures on a generated project", { skip: !templatesReady &&
 
     const features = listFeatures(project);
     assert.deepEqual(features.map((f) => f.feature), ["home"]);
-    assert.equal(features[0].tier, "T2");
+    assert.equal(features[0].tier, "T3");
     assert.ok(Object.values(features[0].platforms).every(Boolean));
   } finally {
     cleanup();
@@ -52,7 +52,9 @@ test("MCP server lists tools and answers calls", { skip: !templatesReady && "tem
       "kdev_check_names",
       "kdev_conventions",
       "kdev_create_app",
+      "kdev_create_module",
       "kdev_list_features",
+      "kdev_list_modules",
       "kdev_project_info",
       "kdev_validate_plan",
       "kdev_where",

@@ -4,6 +4,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { createApp } from "../commands/create-app";
+import { createModule, listModules } from "../commands/module";
 import { buildBrief, validatePlan } from "../lib/analysis";
 import { checkNames, ROLES, USECASE_VERBS } from "../lib/conventions";
 import { inventory } from "../lib/inventory";
@@ -200,6 +201,47 @@ ${requirement}`,
         },
       ],
     }),
+  );
+
+  server.registerTool(
+    "kdev_list_modules",
+    {
+      title: "List modules",
+      description: "Build-level modules of the project (Gradle module / Swift Package / Dart package / React Native local package) and their folder on each platform.",
+      inputSchema: { projectDir },
+      annotations: { readOnlyHint: true },
+    },
+    async (args) => {
+      try {
+        return json(listModules(args.projectDir ?? process.cwd()));
+      } catch (err) {
+        return fail(err);
+      }
+    },
+  );
+
+  server.registerTool(
+    "kdev_create_module",
+    {
+      title: "Create module",
+      description:
+        "Creates a build-level module on every platform of the project (or the given ones) and wires it into each app: Android Gradle library, iOS Swift Package via XcodeGen, Flutter Dart package, React Native local package. Confirm the name with the user first. Paths resolve from the folder that holds kdev.json.",
+      inputSchema: {
+        name: z.string().describe("Module name: lowercase, e.g. payment or user-profile"),
+        platforms: z.array(z.enum(PLATFORMS)).optional().describe("Default: all platforms of the project"),
+        projectDir,
+      },
+      annotations: { destructiveHint: false },
+    },
+    async (args) => {
+      try {
+        const lines: string[] = [];
+        const r = createModule(args.name, { cwd: args.projectDir ?? process.cwd(), platforms: args.platforms, log: (l) => lines.push(l) });
+        return json({ ...r, log: lines });
+      } catch (err) {
+        return fail(err);
+      }
+    },
   );
 
   server.registerTool(

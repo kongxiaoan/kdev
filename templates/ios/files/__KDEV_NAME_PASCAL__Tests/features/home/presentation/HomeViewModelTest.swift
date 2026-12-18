@@ -8,7 +8,7 @@ final class HomeViewModelTest: XCTestCase {
             Tip(id: "1", title: "First", body: "One"),
             Tip(id: "2", title: "Second", body: "Two"),
         ]
-        let viewModel = HomeViewModel(tipRepository: FakeTipRepository(tips: tips))
+        let viewModel = HomeViewModel(getTips: GetTipsUseCase(tipRepository: FakeTipRepository(tips: tips)))
 
         await viewModel.refresh()
 
@@ -18,7 +18,7 @@ final class HomeViewModelTest: XCTestCase {
 
     func test_shows_error_when_load_fails() async {
         let viewModel = HomeViewModel(
-            tipRepository: FakeTipRepository(error: TestError(message: "Network error"))
+            getTips: GetTipsUseCase(tipRepository: FakeTipRepository(error: TestError(message: "Network error")))
         )
 
         await viewModel.refresh()

@@ -95,6 +95,8 @@ window.KDEV_ZH = {
   "tool.names": "创建文件前检查类名",
   "tool.conventions": "完整的架构约定",
   "tool.info": "从 kdev.json 读取 App ID、平台、模板和记录的版本",
+  "tool.modules": "列出工程级模块和它们在各平台的目录",
+  "tool.createModule": "在每个平台创建模块并接入 App",
   "tool.create": "创建新的多端项目",
   "agents.noagent": "不用 Agent？<code>kdev analyze \"&lt;需求&gt;\"</code> 会打印同一份分析材料，可以贴给任何聊天工具；<code>kdev spec check &lt;文件&gt;</code> 检查方案。",
 
@@ -107,7 +109,8 @@ window.KDEV_ZH = {
   "cmd.analyze": "生成需求分析材料",
   "cmd.spec": "检查功能 spec / 方案",
   "cmd.mcp": "给 AI Agent 用的 MCP server；<code>kdev mcp config &lt;client&gt;</code> 打印接入配置",
-  "cmd.add": "在所有平台上同时添加功能、页面、UseCase、模块",
+  "cmd.module": "在每个平台上创建工程级模块（Gradle library、Swift Package、Dart package、RN 本地包）并接入 App；可以在项目之间共享",
+  "cmd.add": "在所有平台上同时添加功能、页面、UseCase",
   "cmd.related": "查文件的上下游、检查约定、在所有平台上跑同一条测试用例",
   "cmd.run": "查找设备、安装运行、打包发布",
   "cmd.doctor": "检查并修复开发环境",

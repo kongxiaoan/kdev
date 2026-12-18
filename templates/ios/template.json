@@ -5,7 +5,10 @@
   "conventions": 1,
   "outputDir": "apps/ios",
   "post": {
-    "command": ["xcodegen", "generate"],
+    "command": [
+      "xcodegen",
+      "generate"
+    ],
     "tool": "xcodegen"
   },
   "nextSteps": [
@@ -14,6 +17,53 @@
     "open __KDEV_NAME_PASCAL__.xcodeproj",
     "xcodebuild test -scheme __KDEV_NAME_PASCAL__ -destination 'platform=iOS Simulator,name=iPhone 17'"
   ],
+  "module": {
+    "files": "module",
+    "dir": "Modules/__KDEV_MODULE_PASCAL__",
+    "edits": [
+      {
+        "file": "project.yml",
+        "type": "yaml",
+        "set": [
+          "packages",
+          "__KDEV_MODULE_PASCAL__"
+        ],
+        "value": {
+          "path": "Modules/__KDEV_MODULE_PASCAL__"
+        }
+      },
+      {
+        "file": "project.yml",
+        "type": "yaml",
+        "append": [
+          "targets",
+          "__KDEV_NAME_PASCAL__",
+          "dependencies"
+        ],
+        "value": {
+          "package": "__KDEV_MODULE_PASCAL__"
+        }
+      },
+      {
+        "file": "project.yml",
+        "type": "yaml",
+        "append": [
+          "schemes",
+          "__KDEV_NAME_PASCAL__",
+          "test",
+          "targets"
+        ],
+        "value": {
+          "package": "__KDEV_MODULE_PASCAL__/__KDEV_MODULE_PASCAL__Tests"
+        }
+      }
+    ],
+    "nextSteps": [
+      "xcodegen generate",
+      "xcodebuild test -scheme __KDEV_NAME_PASCAL__ -destination 'platform=iOS Simulator,name=iPhone 17'",
+      "cd Modules/__KDEV_MODULE_PASCAL__ && swift test"
+    ]
+  },
   "versions": [
     {
       "name": "Xcode",

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:__KDEV_APP_ID_LAST__/features/home/domain/get_tips_use_case.dart';
 import 'package:__KDEV_APP_ID_LAST__/features/home/domain/tip.dart';
 import 'package:__KDEV_APP_ID_LAST__/features/home/presentation/home_view_model.dart';
 
@@ -9,11 +10,13 @@ void main() {
   group('HomeViewModelTest', () {
     test('shows_tips_after_refresh', () async {
       final viewModel = HomeViewModel(
-        FakeTipRepository(
-          tips: const [
-            Tip(id: 'a', title: 'A', body: 'First'),
-            Tip(id: 'b', title: 'B', body: 'Second'),
-          ],
+        GetTipsUseCase(
+          FakeTipRepository(
+            tips: const [
+              Tip(id: 'a', title: 'A', body: 'First'),
+              Tip(id: 'b', title: 'B', body: 'Second'),
+            ],
+          ),
         ),
       );
 
@@ -25,7 +28,7 @@ void main() {
 
     test('shows_error_when_load_fails', () async {
       final viewModel = HomeViewModel(
-        FakeTipRepository(error: Exception('Network down')),
+        GetTipsUseCase(FakeTipRepository(error: Exception('Network down'))),
       );
 
       await viewModel.refresh();

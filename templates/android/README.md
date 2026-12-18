@@ -25,7 +25,7 @@ apps/android/
     testing/                         MainDispatcherRule
 ```
 
-- **Sample feature `home`** (tier T2): a list of tips read from a local data source, with loading, error (with retry) and list states. The same feature, class names and test case ids exist in every kdev platform template.
+- **Sample feature `home`** (tier T3, all four roles end to end: `HomeScreen` → `HomeViewModel` → `GetTipsUseCase` → `TipRepository` → `TipLocalDataSource`): a list of tips read from a local data source, with loading, error (with retry) and list states. `GetTipsUseCase` holds the business rule (hide tips without a body, sort by title). The same feature, class names and test case ids exist in every kdev platform template.
 - **MVVM with StateFlow**: `HomeViewModel` extends `androidx.lifecycle.ViewModel` and exposes `uiState: StateFlow<HomeUiState>`; `HomeScreen` collects it with `collectAsStateWithLifecycle()`.
 - **Manual dependency injection**: `AppContainer` builds `TipLocalDataSource` → `TipRepositoryImpl` and exposes a `ViewModelProvider.Factory` for `HomeViewModel`. No Hilt.
 - **Tests**: local JVM unit tests with JUnit 4, `kotlinx-coroutines-test` and a hand-written `FakeTipRepository`. No mocking framework.
@@ -47,6 +47,19 @@ Run in `apps/android/`:
 ./gradlew test                 # run unit tests
 ```
 
+## Modules
+
+`kdev module create <name>` renders `module/` into `apps/android/<kebab-name>/`: a Gradle Android library module (namespace `<app id>.<snake_name>`, Compose enabled) with a marker object `<Pascal>Module`, its test `<Pascal>ModuleTest.exposes_module_name`, an empty `features/` folder for features laid out like the app's, and an `AGENTS.md` with the module's commands and dependency rules.
+
+The CLI then wires it in:
+
+- `gradle/libs.versions.toml`: adds the `android-library` plugin (kept when the last module is removed)
+- `build.gradle.kts`: `alias(libs.plugins.android.library) apply false` (kept as well)
+- `settings.gradle.kts`: `include(":<kebab-name>")`
+- `app/build.gradle.kts`: `implementation(project(":<kebab-name>"))`
+
+The module uses only libraries already in the version catalog, so it adds no new versions. Run `./gradlew :<kebab-name>:test` to test it. The app depends on modules, never the other way round; modules may depend only on each other's domain layer.
+
 ## Versions
 
 | Name | Key | Value | Kind | Reason |
@@ -56,7 +69,7 @@ Run in `apps/android/`:
 | Kotlin | `kotlin` | 2.2.10 | toolchain | Kotlin version AGP 9.5.2 compiles with; the Compose compiler plugin must match it. |
 | JDK | `jdk` | 17+ | toolchain | AGP 9 requires at least JDK 17 to run Gradle; the JDK bundled with Android Studio works. |
 | Java bytecode target | `javaTarget` | 11 | toolchain | Android Studio's default for new projects; supported on every device from minSdk up. |
-| compileSdk | `compileSdk` | 37 | platform | Latest stable Android API, required by current AndroidX libraries. |
+| compileSdk | `compileSdk` | 37.2 | platform | Android 17 with minor API level 2 (release(37) { minorApiLevel = 2 }); Compose UI 1.13 from the Compose BOM requires compileSdk 37.1 or newer. |
 | targetSdk | `targetSdk` | 37 | platform | Targets the latest platform behavior, as Google Play requires for new apps. |
 | minSdk | `minSdk` | 24 | platform | Android 7.0 covers nearly all active devices and is Android Studio's default. |
 | Compose BOM | `composeBom` | 2026.12.00 | library | Latest stable BOM; keeps all Compose libraries on mutually tested versions. |

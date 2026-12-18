@@ -51,7 +51,8 @@ kdev 包括四样东西：**一套架构约定、一个生成器、一个检查�
 
 | 命令 | 作用 |
 |---|---|
-| `kdev module create <name>` | 新建一个工程模块（见 2.3），所有平台同时建，并接好依赖注入和导航 |
+| `kdev module create <name>` | 新建一个工程级模块，所有平台同时建，并接入各平台的构建（已实现，见 [TEMPLATES.md 第 8 节](TEMPLATES.md#8-模块kdev-module)） |
+| `kdev module pack <name>` | 把模块打成可共享的模块包（已实现） |
 | `kdev module add <source>` | 引入已有模块：来源可以是 npm 包、git 地址或本地路径 |
 | `kdev module remove <name>` | 移除模块，并清理注册代码 |
 | `kdev module list` | 列出模块和它们之间的依赖 |

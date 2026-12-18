@@ -9,6 +9,14 @@ export interface PlatformConfig {
   versions: VersionEntry[];
 }
 
+export interface ModuleRecord {
+  name: string;
+  /** "created", or where `module add` got it from. */
+  source: string;
+  /** Per platform: module folder (relative to the project root) and the edits that wired it in. */
+  platforms: Record<string, { dir: string; edits: import("./edits").Edit[] }>;
+}
+
 export interface KdevProject {
   root: string;
   name: string;
@@ -16,6 +24,13 @@ export interface KdevProject {
   conventions: number;
   createdWith?: { kdev: string; at: string };
   platforms: Record<string, PlatformConfig>;
+  modules?: ModuleRecord[];
+}
+
+/** Writes kdev.json back, without the in-memory `root`. */
+export function saveProject(project: KdevProject): void {
+  const { root, ...config } = project;
+  fs.writeFileSync(path.join(root, "kdev.json"), `${JSON.stringify(config, null, 2)}\n`);
 }
 
 /** Walks up from `start` to the folder that holds kdev.json. */

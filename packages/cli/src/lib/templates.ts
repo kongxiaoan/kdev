@@ -41,6 +41,13 @@ export interface TemplateManifest {
   executable?: string[];
   nextSteps?: string[];
   versions: VersionEntry[];
+  /** Module skeleton and wiring, docs/TEMPLATES.md §8. */
+  module?: {
+    files: string;
+    dir: string;
+    edits: import("./edits").Edit[];
+    nextSteps?: string[];
+  };
 }
 
 export interface ResolvedTemplate {

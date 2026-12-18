@@ -23,7 +23,7 @@ apps/ios/
       fakes/                       FakeTipRepository
 ```
 
-`<App>` is your app name in PascalCase. The sample `home` feature reads three hard-coded tips from `TipLocalDataSource`, so the app runs without a network or backend. `HomeViewModel` is an `@Observable` class on the main actor; `HomeScreen` shows a loading state, an error state with a Retry button, and the list (pull to refresh).
+`<App>` is your app name in PascalCase. The sample `home` feature reads three hard-coded tips from `TipLocalDataSource`, so the app runs without a network or backend. It shows the full flow `HomeScreen` → `HomeViewModel` → `GetTipsUseCase` → `TipRepository` → `TipLocalDataSource`; `GetTipsUseCase` holds the business rule (hide tips without a body, sort by title). `HomeViewModel` is an `@Observable` class on the main actor; `HomeScreen` shows a loading state, an error state with a Retry button, and the list (pull to refresh).
 
 The project has one app target (bundle ID = your App ID, Info.plist generated from build settings), one unit test target hosted by the app, and one shared scheme that builds, runs and tests. Tests use XCTest and are named after the spec case ids, such as `test_shows_tips_after_refresh`.
 
@@ -44,6 +44,22 @@ xcodebuild test -scheme <App> -destination 'platform=iOS Simulator,name=iPhone 1
 Or press ⌘U in Xcode. If `iPhone 17` isn't installed, pick a simulator from `xcrun simctl list devices available`.
 
 The `.xcodeproj` is in `.gitignore`: `project.yml` is the source of truth, so change build settings there and regenerate.
+
+## Modules
+
+`kdev module create <name>` adds a local Swift Package from `module/` at `apps/ios/Modules/<Module>/` (`<Module>` is the name in PascalCase):
+
+```
+Modules/<Module>/
+  Package.swift                    library <Module>, test target <Module>Tests (iOS 17, macOS 14 for `swift test`)
+  Sources/<Module>/
+    <Module>Module.swift           public marker type with the module name
+    features/                      features, laid out like the app's
+  Tests/<Module>Tests/             <Module>ModuleTest
+  AGENTS.md, CLAUDE.md
+```
+
+It also edits `project.yml`: the package goes under `packages`, the app target depends on it, and the app scheme runs its tests and gathers its coverage. Run `xcodegen generate` afterwards; the app scheme's `xcodebuild test` then runs the module's tests too. The app depends on modules, never the reverse, and modules use only each other's domain types.
 
 ## Versions
 

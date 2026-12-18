@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 import { Command, Option } from "commander";
+import { confirm } from "@inquirer/prompts";
+import * as path from "node:path";
 import { createApp, CreateAppOptions } from "./commands/create-app";
+import { addModule, createModule, listModules, packModule, removeModule } from "./commands/module";
 import * as fs from "node:fs";
 import { buildBrief, validatePlan } from "./lib/analysis";
 import { inventory } from "./lib/inventory";
@@ -69,11 +72,80 @@ create
 projectCommand(program.command("upgrade").description("Migrate the project to newer templates and conventions"));
 
 // Structure
-const mod = program.command("module").description("Manage modules");
-projectCommand(mod.command("create <name>").description("Create a module on every platform"));
-projectCommand(mod.command("add <source>").description("Add an existing module (npm package, git URL or path)"));
-projectCommand(mod.command("remove <name>").description("Remove a module"));
-projectCommand(mod.command("list").description("List modules and their dependencies"));
+const mod = program.command("module").description("Build-level modules on every platform (run from the kdev.json folder or below)");
+const moduleTemplateOptions = (c: Command) =>
+  c
+    .addOption(new Option("--templates <source>", "where module templates come from").choices(["auto", "npm", "local"]).default("auto"))
+    .option("--template-dir <path>", "use templates from this directory")
+    .option("--template-version <version>", "npm version or tag of the template packages", "latest")
+    .option("--platforms <list>", "only these platforms (comma-separated); default: all platforms of the project");
+type ModuleCliOptions = { templates?: "auto" | "npm" | "local"; templateDir?: string; templateVersion?: string; platforms?: string };
+const toModuleOptions = (o: ModuleCliOptions) => ({
+  templates: o.templates,
+  templateDir: o.templateDir,
+  templateVersion: o.templateVersion,
+  platforms: o.platforms?.split(",").map((s) => s.trim()).filter(Boolean),
+});
+const printNext = (r: { root: string; nextSteps: Record<string, string[]> }, project = readProject(r.root)) => {
+  console.log("\nNext steps:");
+  for (const [p, steps] of Object.entries(r.nextSteps)) {
+    console.log(`  ${p}:  cd ${path.relative(process.cwd(), path.join(r.root, project.platforms[p].outputDir)) || "."}`);
+    for (const s of steps) console.log(`    ${s}`);
+  }
+};
+
+moduleTemplateOptions(mod.command("create <name>").description("Create a module on every platform and wire it into the app")).action(
+  (name: string, o: ModuleCliOptions) => {
+    console.log(`Creating module ${name}`);
+    const r = createModule(name, toModuleOptions(o));
+    printNext(r);
+  },
+);
+moduleTemplateOptions(
+  mod.command("add <source>").description("Add a module bundle (from `kdev module pack`): a folder, a git URL or an npm package"),
+).action((source: string, o: ModuleCliOptions) => {
+  console.log(`Adding module from ${source}`);
+  const r = addModule(source, toModuleOptions(o));
+  printNext(r);
+});
+mod
+  .command("remove <name>")
+  .description("Unwire a module and delete its folders on every platform")
+  .option("-y, --yes", "don't ask for confirmation")
+  .action(async (name: string, o: { yes?: boolean }) => {
+    const { root, modules } = listModules();
+    const m = modules.find((x) => x.name === name);
+    if (!m) throw new Error(`No module named "${name}". See \`kdev module list\`.`);
+    console.log(`This deletes:\n${Object.values(m.platforms).map((p) => `  ${path.join(root, p.dir)}`).join("\n")}`);
+    if (!o.yes) {
+      if (!process.stdin.isTTY) throw new Error("Pass --yes to remove a module without a prompt.");
+      const ok = await confirm({ message: `Remove module ${name}?`, default: false });
+      if (!ok) return;
+    }
+    removeModule(name);
+    console.log(`✓ Removed module ${name}`);
+  });
+mod
+  .command("list")
+  .description("List modules and where they live on each platform")
+  .option("--json", "print JSON")
+  .action((o: { json?: boolean }) => {
+    const r = listModules();
+    if (o.json) return console.log(JSON.stringify(r, null, 2));
+    if (!r.modules.length) return console.log("No modules yet. Create one with `kdev module create <name>`.");
+    for (const m of r.modules) {
+      console.log(`${m.name}${m.source === "created" ? "" : `  (from ${m.source})`}`);
+      for (const [p, v] of Object.entries(m.platforms)) console.log(`  ${p.padEnd(8)} ${v.dir}${m.missing.includes(p) ? "  ✗ missing" : ""}`);
+    }
+  });
+mod
+  .command("pack <name>")
+  .description("Copy a module into a shareable bundle folder for `kdev module add`")
+  .option("--out <dir>", "where to write the bundle", ".")
+  .action((name: string, o: { out: string }) => {
+    const out = packModule(name, o.out, process.cwd(), version);
+    console.log(`✓ Packed ${name} → ${out}`);
+  });
 projectCommand(program.command("add <role> <name>").description("Add a feature, screen, usecase or repository"));
 projectCommand(program.command("apply <spec>").description("Generate code on every platform from a feature spec"));
 

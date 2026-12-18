@@ -171,6 +171,25 @@ kdev 会问几个问题，然后生成一个项目，每个平台一个 App：
 - 每个项目自带一个小的 `home` 功能，从头到尾演示这套架构，并带测试。
 - 每个平台生成时用的 SDK、工具链和依赖版本都记录在 `kdev.json` 里。当前选用的版本见 [docs/VERSIONS.md](docs/VERSIONS.md)。
 
+## 拆分模块
+
+项目变大以后，可以拆成工程级模块。一条命令就会在每个平台上创建模块，并接入各自的 App：
+
+```bash
+kdev module create payment     # 在 kdev.json 所在目录或任意子目录运行
+kdev module list
+kdev module remove payment     # 解除接入并删除（会先确认）
+```
+
+| 平台 | 模块形态 | 接入位置 |
+|---|---|---|
+| Android | Gradle library `apps/android/payment/` | `settings.gradle.kts`、`app/build.gradle.kts` |
+| iOS | Swift Package `apps/ios/Modules/Payment/` | `project.yml`（XcodeGen 的 packages、App 依赖、scheme 测试） |
+| Flutter | Dart package `apps/flutter/packages/payment/` | `pubspec.yaml` 的 path 依赖 |
+| React Native | 本地包 `apps/rn/modules/payment/` | `package.json` 的 `file:` 依赖 |
+
+在项目之间共享模块：`kdev module pack payment --out ~/kdev-modules`，然后在另一个项目里 `kdev module add ~/kdev-modules/payment`（也支持 git 地址和 npm 包）。App ID、包路径和 npm scope 会自动换成新项目的。模块都记录在 `kdev.json` 里。
+
 ## 让 AI Agent 直接用
 
 `kdev mcp` 是一个 MCP server。Codex、Claude Code、DeepSeek Harness、WorkBuddy 等 Agent 接上以后，可以结合现有项目分析需求、给出经过检查的方案，还能自己创建项目、查约定、在所有平台上定位一个类、检查命名。各个 Agent 的接入方式见 [安装 → 把 MCP server 加到你的 Agent 里](#把-mcp-server-加到你的-agent-里)。

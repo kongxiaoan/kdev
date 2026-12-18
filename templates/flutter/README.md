@@ -5,7 +5,7 @@ The Flutter template for [kdev](https://github.com/kongxiaoan/kdev). `kdev creat
 ## What it generates
 
 1. **Native folders from the official scaffold.** kdev runs `flutter create apps/flutter --org <org> --project-name <name> --platforms android,ios --no-pub`, so the Android application id and the iOS bundle id are both exactly your app id (`com.example.myshop` → org `com.example`, Dart package `myshop`).
-2. **An overlay** that replaces `pubspec.yaml`, `analysis_options.yaml` and `lib/main.dart`, and adds the sample `home` feature laid out by the kdev mobile conventions (three layers + MVVM, the same class names as on Android, iOS and React Native):
+2. **An overlay** that replaces `pubspec.yaml`, `analysis_options.yaml` and `lib/main.dart`, and adds the sample `home` feature laid out by the kdev mobile conventions (three layers + MVVM, the same class names as on Android, iOS and React Native). The sample shows the full flow `HomeScreen` → `HomeViewModel` → `GetTipsUseCase` → `TipRepository` → `TipLocalDataSource`; `GetTipsUseCase` (`lib/features/home/domain/get_tips_use_case.dart`) holds the business rule (hide tips without a body, sort by title):
 
 ```
 lib/
@@ -50,6 +50,31 @@ cd apps/flutter
 flutter pub get
 flutter run
 flutter test
+```
+
+## Modules
+
+`kdev module create <name>` uses the template's `module/` folder to add a local Dart package at `apps/flutter/packages/<snake>/` (for `user-profile`: `packages/user_profile`, Dart package `user_profile`) and adds it to the app's `pubspec.yaml` as a `path` dependency:
+
+```
+packages/user_profile/
+  pubspec.yaml                    name: user_profile, same SDK and lints as the app
+  lib/
+    user_profile.dart             public API (exports src/)
+    src/
+      user_profile_module.dart    UserProfileModule.name == 'user-profile'
+      features/                   features, same layers and names as the app
+  test/user_profile_module_test.dart   exposes_module_name
+  AGENTS.md, CLAUDE.md
+```
+
+The app imports it as `package:user_profile/user_profile.dart`. The app depends on modules, never the reverse; modules use only each other's domain layer. After creating a module:
+
+```sh
+cd apps/flutter
+flutter pub get
+(cd packages/user_profile && flutter test)
+flutter analyze   # covers the app and its packages
 ```
 
 ## Versions

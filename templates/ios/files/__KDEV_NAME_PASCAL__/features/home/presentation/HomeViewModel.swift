@@ -1,22 +1,22 @@
 import Foundation
 import Observation
 
-/// Presentation layer: holds the home screen state and loads tips through `TipRepository`.
+/// Presentation layer: holds the home screen state and loads tips through `GetTipsUseCase`.
 @MainActor
 @Observable
 final class HomeViewModel {
     private(set) var uiState = HomeUiState()
-    private let tipRepository: any TipRepository
+    private let getTips: GetTipsUseCase
 
-    init(tipRepository: any TipRepository) {
-        self.tipRepository = tipRepository
+    init(getTips: GetTipsUseCase) {
+        self.getTips = getTips
     }
 
     func refresh() async {
         uiState.isLoading = true
         uiState.error = nil
         do {
-            uiState.tips = try await tipRepository.getTips()
+            uiState.tips = try await getTips()
         } catch {
             uiState.tips = []
             uiState.error = error.localizedDescription

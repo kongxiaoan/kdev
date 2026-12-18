@@ -1,5 +1,6 @@
 import 'package:__KDEV_APP_ID_LAST__/features/home/data/tip_local_data_source.dart';
 import 'package:__KDEV_APP_ID_LAST__/features/home/data/tip_repository_impl.dart';
+import 'package:__KDEV_APP_ID_LAST__/features/home/domain/get_tips_use_case.dart';
 import 'package:__KDEV_APP_ID_LAST__/features/home/domain/tip_repository.dart';
 import 'package:__KDEV_APP_ID_LAST__/features/home/presentation/home_view_model.dart';
 
@@ -12,5 +13,7 @@ class AppContainer {
 
   final TipRepository tipRepository;
 
-  HomeViewModel homeViewModel() => HomeViewModel(tipRepository);
+  late final GetTipsUseCase getTipsUseCase = GetTipsUseCase(tipRepository);
+
+  HomeViewModel homeViewModel() => HomeViewModel(getTipsUseCase);
 }
