@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # npm trusted publishing (OIDC)
+  id-token: write # npm trusted publishing and MCP Registry login (OIDC)
 
 concurrency:
   group: release
@@ -39,6 +39,13 @@ jobs:
               exit 1
             fi
           done
+          for f in '.version' '.packages[0].version'; do
+            v="$(jq -r "$f" server.json)"
+            if [ "$v" != "$tag" ]; then
+              echo "::error::server.json $f is $v but the tag is v$tag."
+              exit 1
+            fi
+          done
           if [[ "$tag" == *-* ]]; then echo "dist_tag=next" >> "$GITHUB_OUTPUT"; else echo "dist_tag=latest" >> "$GITHUB_OUTPUT"; fi
 
       - run: pnpm install --frozen-lockfile
@@ -61,3 +68,13 @@ jobs:
         env:
           # Only needed until trusted publishing is configured on npmjs.com; see docs/RELEASING.md.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      # The official MCP Registry (registry.modelcontextprotocol.io) lists the server from server.json.
+      # It checks that the npm package's "mcpName" matches, and GitHub OIDC proves we own io.github.kongxiaoan.
+      - name: Publish to the MCP Registry
+        if: steps.version.outputs.dist_tag == 'latest'
+        run: |
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.41/mcp-publisher_linux_amd64.tar.gz | tar xz mcp-publisher
+          ./mcp-publisher wait-for-npm --timeout 10m server.json
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish --skip-existing server.json

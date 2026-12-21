@@ -104,8 +104,10 @@ test("planBuild: commands, signing and outputs on every platform", { skip: !temp
     assert.match(plist, /<string>app-store-connect<\/string>/);
     assert.match(plist, /<string>ABCDE12345<\/string>/);
 
-    // iOS: the generated project has no .xcodeproj yet, so XcodeGen runs first.
+    // iOS: without an .xcodeproj, XcodeGen runs first. create app generates one when xcodegen
+    // is installed, so remove it to test the same path on every machine.
     const ios = path.join(dir, "apps/ios");
+    fs.rmSync(path.join(ios, "MyShop.xcodeproj"), { recursive: true, force: true });
     const archive = planBuild(project, { platform: "ios", mode: "debug" }, ctx());
     assert.deepEqual(archive.problems, []);
     assert.deepEqual(archive.steps[0].command, ["xcodegen", "generate"]);
