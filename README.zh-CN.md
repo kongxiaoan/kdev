@@ -9,13 +9,14 @@
 [English](README.md) | 简体中文
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-![Status](https://img.shields.io/badge/status-design-orange.svg)
+[![npm](https://img.shields.io/npm/v/@kongpingan/kdev.svg)](https://www.npmjs.com/package/@kongpingan/kdev)
+![Status](https://img.shields.io/badge/status-early%20preview-orange.svg)
 
 </div>
 
 kdev 是一个命令行工具，加上一组 Agent 插件。它让一个团队的移动端项目（iOS、Android、Flutter、React Native）用同一套分层、同一套命名。不管代码是人写的还是 AI 写的，看到一个类名就知道它是做什么的、在哪一层、在哪个文件。
 
-> **状态：设计阶段，还不能用。** 设计见 [docs/DESIGN.md](docs/DESIGN.md)。
+> **状态：早期预览版（0.2）。** `kdev create app`、`kdev module`、`kdev where`、`kdev analyze`、`kdev spec check` 和 MCP 服务已经能用。`kdev --help` 里的其他命令还在计划中，运行时会提示尚未实现。文档站：[kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/)。设计见 [docs/DESIGN.md](docs/DESIGN.md)。
 
 ## 它要解决的问题
 
@@ -52,7 +53,7 @@ kdev 建立在「三层架构 + MVVM」之上。没接触过也没关系，先�
 
 ## 安装
 
-> kdev 还在设计阶段：`kdev --help` 能看到所有命令，但都还没有实现，npm 包也还没发布。
+> kdev 是早期预览版：`create app`、`module`、`where`、`analyze`、`spec check` 和 `mcp` 已经能用，`kdev --help` 里的其他命令还没有实现。
 
 需要 **Node.js 22 或更高版本**。
 

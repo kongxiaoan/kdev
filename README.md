@@ -9,13 +9,14 @@
 English | [简体中文](README.zh-CN.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-![Status](https://img.shields.io/badge/status-design-orange.svg)
+[![npm](https://img.shields.io/npm/v/@kongpingan/kdev.svg)](https://www.npmjs.com/package/@kongpingan/kdev)
+![Status](https://img.shields.io/badge/status-early%20preview-orange.svg)
 
 </div>
 
 kdev is a CLI and a set of agent plugins. It gives a team's mobile projects (iOS, Android, Flutter, React Native) the same layers and the same names, so you can tell what a class does, which layer it belongs to and which file it lives in from its name alone, whether a person or an AI wrote it.
 
-> **Status: design stage. Nothing is usable yet.** See [docs/DESIGN.md](docs/DESIGN.md) (Chinese).
+> **Status: early preview (0.2).** `kdev create app`, `kdev module`, `kdev where`, `kdev analyze`, `kdev spec check` and the MCP server work today. The other commands in `kdev --help` are planned and say so when you run them. Documentation: [kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/). Design: [docs/DESIGN.md](docs/DESIGN.md) (Chinese).
 
 ## Why
 
@@ -52,7 +53,7 @@ A user action travels `Screen → ViewModel → (UseCase) → Repository → Dat
 
 ## Install
 
-> kdev is in the design stage: every command is listed in `kdev --help`, but none is implemented yet. The npm package has not been published.
+> kdev is an early preview. `create app`, `module`, `where`, `analyze`, `spec check` and `mcp` work; the other commands in `kdev --help` are planned and not implemented yet.
 
 Requires **Node.js 22 or later**.
 
