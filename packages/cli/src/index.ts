@@ -2,6 +2,7 @@
 import { Command, Option } from "commander";
 import { confirm } from "@inquirer/prompts";
 import * as path from "node:path";
+import { build } from "./commands/build";
 import { createApp, CreateAppOptions } from "./commands/create-app";
 import { addModule, createModule, listModules, packModule, removeModule } from "./commands/module";
 import * as fs from "node:fs";
@@ -150,6 +151,16 @@ projectCommand(program.command("add <role> <name>").description("Add a feature, 
 projectCommand(program.command("apply <spec>").description("Generate code on every platform from a feature spec"));
 
 // Run & publish
+type BuildCliOptions = {
+  platform?: string;
+  type?: string;
+  debug?: boolean;
+  release?: boolean;
+  allowProvisioningUpdates?: boolean;
+  exportOptions?: string;
+  dryRun?: boolean;
+  json?: boolean;
+};
 planned(program.command("devices").description("List connected devices and simulators"));
 planned(
   program
@@ -159,7 +170,33 @@ planned(
     .option("--platform <platform>", "ios or android"),
 );
 planned(program.command("install <file>").description("Install an apk, aab or ipa on a device"));
-planned(program.command("build").description("Build the app").option("--release", "release build"));
+program
+  .command("build")
+  .description("Package the apps: Android apk/aab, iOS archive/ipa, Flutter apk/appbundle/ipa, React Native apk/aab/ipa")
+  .option("--platform <list>", "android, ios, flutter, rn, a comma-separated list, or all (asked if omitted)")
+  .option("--type <type>", "apk, aab (appbundle), archive or ipa; or per platform, e.g. android=aab,ios=ipa (default: apk on Android-first platforms, archive on iOS)")
+  .option("--debug", "debug build (default)")
+  .option("--release", "release build, signed with your own key")
+  .option("--allow-provisioning-updates", "let xcodebuild fetch provisioning profiles with your Apple account")
+  .option("--export-options <plist>", "your own ExportOptions.plist for ipa exports")
+  .option("--dry-run", "print the commands without running them")
+  .option("--json", "print the result as JSON")
+  .action(async (o: BuildCliOptions) => {
+    const r = await build({
+      platforms: o.platform,
+      type: o.type,
+      debug: o.debug,
+      release: o.release,
+      allowProvisioningUpdates: o.allowProvisioningUpdates,
+      exportOptions: o.exportOptions,
+      dryRun: o.dryRun,
+      interactive: process.stdin.isTTY === true && process.stdout.isTTY === true && !o.json,
+      log: o.json ? (l) => console.error(l) : undefined,
+      toolOutputToStderr: o.json === true,
+    });
+    if (o.json) console.log(JSON.stringify(r, null, 2));
+    if (r.builds.some((b) => !b.ok)) process.exitCode = 1;
+  });
 planned(program.command("publish").description("Publish a build").option("--channel <channel>", "e.g. testflight, play-internal"));
 
 // Conventions & AI

@@ -16,7 +16,7 @@ English | [简体中文](README.zh-CN.md)
 
 kdev is a CLI and a set of agent plugins. It gives a team's mobile projects (iOS, Android, Flutter, React Native) the same layers and the same names, so you can tell what a class does, which layer it belongs to and which file it lives in from its name alone, whether a person or an AI wrote it.
 
-> **Status: early preview (0.2).** `kdev create app`, `kdev module`, `kdev where`, `kdev analyze`, `kdev spec check` and the MCP server work today. The other commands in `kdev --help` are planned and say so when you run them. Documentation: [kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/). Design: [docs/DESIGN.md](docs/DESIGN.md) (Chinese).
+> **Status: early preview (0.3).** `kdev create app`, `kdev module`, `kdev build`, `kdev where`, `kdev analyze`, `kdev spec check` and the MCP server work today. The other commands in `kdev --help` are planned and say so when you run them. Documentation: [kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/). Design: [docs/DESIGN.md](docs/DESIGN.md) (Chinese).
 
 ## Why
 
@@ -53,7 +53,7 @@ A user action travels `Screen → ViewModel → (UseCase) → Repository → Dat
 
 ## Install
 
-> kdev is an early preview. `create app`, `module`, `where`, `analyze`, `spec check` and `mcp` work; the other commands in `kdev --help` are planned and not implemented yet.
+> kdev is an early preview. `create app`, `module`, `build`, `where`, `analyze`, `spec check` and `mcp` work; the other commands in `kdev --help` are planned and not implemented yet.
 
 Requires **Node.js 22 or later**.
 
@@ -191,6 +191,34 @@ kdev module remove payment     # unwires and deletes (asks first)
 
 Share a module between projects: `kdev module pack payment --out ~/kdev-modules`, then `kdev module add ~/kdev-modules/payment` in another project (a git URL or npm package works too). The app id, package paths and npm scope are adapted to the new project. Modules are recorded in `kdev.json`.
 
+## Build packages
+
+`kdev build` packages the apps with each platform's own tool (Gradle, `xcodebuild`, `flutter build`) and copies the results to `build/kdev/<platform>/<debug|release>/`:
+
+```bash
+kdev build --platform android                  # debug apk
+kdev build --platform all --release            # every platform in kdev.json
+kdev build --platform android,rn --release --type aab
+kdev build --platform all --release --type android=aab,ios=ipa,flutter=aab,rn=aab
+kdev build --platform ios --dry-run            # print the commands only
+```
+
+| Platform | Types (first is the default) |
+|---|---|
+| Android | `apk`, `aab` |
+| iOS | `archive`, `ipa` |
+| Flutter | `apk`, `appbundle` (`aab`), `ipa` |
+| React Native | `apk`, `aab` (Android), `ipa` (iOS) |
+
+Without `--platform`, kdev asks (one, several or all). Debug is the default.
+
+**Release builds only use your own signing.** kdev never creates, downloads or stores signing keys, and never falls back to the debug key:
+
+- **Android, and the Android side of Flutter and React Native:** put a `keystore.properties` next to the Gradle project (`apps/android/`, `apps/flutter/android/`, where Flutter's `key.properties` also works, or `apps/rn/android/`) with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`, or set `KDEV_ANDROID_KEYSTORE`, `KDEV_ANDROID_KEYSTORE_PASSWORD`, `KDEV_ANDROID_KEY_ALIAS` and `KDEV_ANDROID_KEY_PASSWORD`. kdev hands the key to Gradle the way Android Studio's "Generate Signed Bundle / APK" does, through environment variables rather than the command line, so it works without editing any build script and overrides the debug key that the Flutter and React Native scaffolds use for release.
+- **iOS:** kdev uses the certificates and profiles in your Keychain / Xcode. Set your team as `DEVELOPMENT_TEAM` in `project.yml` (or in Xcode for Flutter and React Native), or with `KDEV_IOS_TEAM_ID`. `ipa` exports use `app-store-connect` for release and `debugging` for debug; pass `--export-options <plist>` for anything else, and `--allow-provisioning-updates` to let Xcode fetch profiles with your Apple account.
+
+If something is missing (a tool, signing, `npm install` for React Native), kdev lists every problem before it builds anything. Generated projects keep `*.jks`, `*.keystore`, `keystore.properties`, `key.properties`, `*.p12`, `*.mobileprovision` and `build/` out of git.
+
 ## Use it from AI agents
 
 `kdev mcp` is an MCP server, so Codex, Claude Code, DeepSeek Harness, WorkBuddy and other agents can analyze a requirement against your project and propose a checked plan, create projects, read the conventions, find a class on every platform and check names themselves. Setup for each agent is under [Install → Add the MCP server to your agent](#add-the-mcp-server-to-your-agent).
@@ -210,7 +238,8 @@ kdev module add @acme/kdev-module-login
 # Describe a feature; the agent decides how many layers it needs, proposes names, and asks before generating
 kdev plan "Order list with pull-to-refresh and a status filter"
 
-# Build and install on a connected phone; publish a build
+# Package every platform; install on a connected phone; publish a build
+kdev build --platform all --release
 kdev run --device
 kdev publish --channel testflight
 

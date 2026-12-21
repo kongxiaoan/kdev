@@ -49,6 +49,7 @@ test("MCP server lists tools and answers calls", { skip: !templatesReady && "tem
     const { tools } = await client.listTools();
     assert.deepEqual(tools.map((t) => t.name).sort(), [
       "kdev_analyze_requirement",
+      "kdev_build",
       "kdev_check_names",
       "kdev_conventions",
       "kdev_create_app",

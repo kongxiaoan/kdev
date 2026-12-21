@@ -15,3 +15,11 @@
 .cxx
 local.properties
 .kotlin
+
+# Release signing: your own keys, never committed
+*.jks
+*.keystore
+keystore.properties
+key.properties
+*.p12
+*.mobileprovision

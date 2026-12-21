@@ -74,6 +74,7 @@ args = ["mcp"]
 | `kdev_check_names` | Checks class names before you create files: suffix vs. layer, UseCase verbs, no vague Manager / Helper names | No |
 | `kdev_list_modules` | Build-level modules and their folder on each platform | No |
 | `kdev_create_module` | Creates a build-level module on every platform and wires it in, like `kdev module create` | Creates folders, edits build files |
+| `kdev_build` | Packages the app (apk / aab / archive / ipa) with each platform's tool, like `kdev build`; release and ipa builds use only the user's own signing | Writes build output to `build/kdev/` |
 | `kdev_create_app` | Creates a new multi-platform project, like `kdev create app --yes` | Creates a new folder |
 
 Tools that read a project take `projectDir` (any folder inside it); the default is the server's working directory, i.e. where you started the agent.

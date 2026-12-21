@@ -97,6 +97,7 @@ window.KDEV_ZH = {
   "tool.info": "从 kdev.json 读取 App ID、平台、模板和记录的版本",
   "tool.modules": "列出工程级模块和它们在各平台的目录",
   "tool.createModule": "在每个平台创建模块并接入 App",
+  "tool.build": "用各平台自己的工具打包，用你自己的密钥签名",
   "tool.create": "创建新的多端项目",
   "agents.noagent": "不用 Agent？<code>kdev analyze \"&lt;需求&gt;\"</code> 会打印同一份分析材料，可以贴给任何聊天工具；<code>kdev spec check &lt;文件&gt;</code> 检查方案。",
 
@@ -112,7 +113,8 @@ window.KDEV_ZH = {
   "cmd.module": "在每个平台上创建工程级模块（Gradle library、Swift Package、Dart package、RN 本地包）并接入 App；可以在项目之间共享",
   "cmd.add": "在所有平台上同时添加功能、页面、UseCase",
   "cmd.related": "查文件的上下游、检查约定、在所有平台上跑同一条测试用例",
-  "cmd.run": "查找设备、安装运行、打包发布",
+  "cmd.build": "打包：Android apk/aab、iOS archive/ipa、Flutter apk/appbundle/ipa、React Native apk/aab/ipa；release 包用你自己的签名",
+  "cmd.run": "查找设备、安装运行、发布测试包",
   "cmd.doctor": "检查并修复开发环境",
 
   "ver.title": "模板与版本",

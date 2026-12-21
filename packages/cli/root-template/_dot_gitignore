@@ -4,3 +4,14 @@
 .env.*
 .idea/
 .vscode/
+
+# Release signing: your own keys, never committed
+*.jks
+*.keystore
+keystore.properties
+key.properties
+*.p12
+*.mobileprovision
+
+# kdev build output
+/build/

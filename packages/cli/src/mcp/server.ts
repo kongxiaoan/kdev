@@ -3,6 +3,7 @@ import * as path from "node:path";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
+import { build } from "../commands/build";
 import { createApp } from "../commands/create-app";
 import { createModule, listModules } from "../commands/module";
 import { buildBrief, validatePlan } from "../lib/analysis";
@@ -279,6 +280,41 @@ ${requirement}`,
         return json(result);
       } catch (e) {
         return fail(e);
+      }
+    },
+  );
+
+  server.registerTool(
+    "kdev_build",
+    {
+      title: "Build packages",
+      description:
+        "Packages the app with each platform's official tool (Gradle, xcodebuild, flutter build) and copies the results to build/kdev/<platform>/<mode>/. Types: android apk|aab, ios archive|ipa, flutter apk|aab|ipa, rn apk|aab|ipa. Release and ipa builds use only the user's own signing (Android keystore via keystore.properties or KDEV_ANDROID_* env vars, Apple team via the project or KDEV_IOS_TEAM_ID); if it isn't set up the tool returns what the user has to provide. Ask the user which platforms, debug or release, and which type before calling. Builds can take several minutes. Use dryRun to see the commands first.",
+      inputSchema: {
+        platforms: z.array(z.enum(PLATFORMS)).min(1).describe("Platforms to build; must be in kdev.json"),
+        release: z.boolean().optional().describe("Release build (default: debug)"),
+        type: z.string().optional().describe("One type for every platform (apk, aab, archive, ipa) or pairs like android=aab,ios=ipa. Default: apk, archive for ios"),
+        allowProvisioningUpdates: z.boolean().optional().describe("Let xcodebuild fetch provisioning profiles with the user's Apple account. Only if the user agrees."),
+        dryRun: z.boolean().optional().describe("Return the commands and any missing setup without building"),
+        projectDir,
+      },
+      annotations: { destructiveHint: false, openWorldHint: true },
+    },
+    async (args) => {
+      try {
+        const lines: string[] = [];
+        const r = await build({
+          cwd: args.projectDir ?? process.cwd(),
+          platforms: args.platforms.join(","),
+          type: args.type,
+          release: args.release,
+          allowProvisioningUpdates: args.allowProvisioningUpdates,
+          dryRun: args.dryRun,
+          log: (l) => lines.push(l),
+        });
+        return { ...json({ ...r, log: lines }), isError: r.builds.some((b) => !b.ok) };
+      } catch (err) {
+        return fail(err);
       }
     },
   );

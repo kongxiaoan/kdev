@@ -84,6 +84,7 @@ args = ["mcp"]
 | `kdev_check_names` | 创建文件前检查类名：后缀和层是否对应、UseCase 动词、禁止 Manager / Helper 这类含糊的名字 | 否 |
 | `kdev_list_modules` | 列出工程级模块和它们在各平台的目录 | 否 |
 | `kdev_create_module` | 在每个平台创建一个工程级模块并接入 App，等同于 `kdev module create` | 会创建目录、修改构建文件 |
+| `kdev_build` | 用各平台自己的工具打包（apk / aab / archive / ipa），等同于 `kdev build`；release 和 ipa 只用用户自己的签名 | 构建产物写到 `build/kdev/` |
 | `kdev_create_app` | 创建新项目，可以只要一个平台，也可以要全部平台，等同于 `kdev create app --yes` | 会创建新目录 |
 
 读项目的工具都接受 `projectDir`（项目里的任意目录），默认是 MCP server 的工作目录，也就是你启动 Agent 的位置。

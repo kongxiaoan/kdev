@@ -4,7 +4,7 @@ This file is for AI agents and people working in the kdev repository.
 
 ## Status
 
-Early preview (0.2). Implemented: `create app`, `module`, `where`, `analyze`, `spec check` and `mcp`. Every other command is registered in `packages/cli` but still a placeholder that reports "not implemented yet". Read `docs/DESIGN.md` first, then `docs/conventions/`.
+Early preview (0.3). Implemented: `create app`, `module`, `build`, `where`, `analyze`, `spec check` and `mcp`. Every other command is registered in `packages/cli` but still a placeholder that reports "not implemented yet". Read `docs/DESIGN.md` first, then `docs/conventions/`.
 
 Build: `pnpm install && pnpm build`; run: `pnpm kdev --help`. Releasing: `docs/RELEASING.md`.
 
