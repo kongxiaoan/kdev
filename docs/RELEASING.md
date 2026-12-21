@@ -16,7 +16,7 @@
 
 ## 每次发布
 
-1. 开 PR 把五个包的 `version` 改成同一个新版本，合进 `main`。
+1. 开 PR 把五个包的 `version` 和根目录 `server.json` 里的两处 `version` 改成同一个新版本，合进 `main`。
 2. 在 `main` 上打对应的 tag 并推送：
 
    ```bash
@@ -27,7 +27,7 @@
 
 3. Release workflow 会检查 tag 和五个包的版本号是否一致，然后类型检查、构建、跑测试、发布。
    - 版本号带 `-`（如 `0.2.0-beta.1`）会发到 `next` 标签，不影响 `npm install` 默认装到的版本。
-4. 发布后用 `npx @kongpingan/kdev@<版本> --version` 验证。
+4. 发布后用 `npx @kongpingan/kdev@<版本> --version` 验证。正式版（不带 `-`）还会把 `server.json` 发布到 [官方 MCP Registry](https://registry.modelcontextprotocol.io)，用 GitHub OIDC 登录 `io.github.kongxiaoan` 命名空间；Registry 会核对 CLI 包 `package.json` 里的 `mcpName`。
 5. 在同一个 tag 上建 GitHub Release，附中英文发布说明（见下一节）。不要为发布说明另打 tag：Release workflow 只由推 tag 触发，建 Release 不会重新发包。
 
 ## 发布说明
