@@ -53,7 +53,7 @@
     "zod": "^4.6.6"
   },
   "devDependencies": {
-    "@types/node": "^22.20.8",
+    "@types/node": "^26.6.12",
     "typescript": "^7.0.2"
   },
   "author": "kongxiaoan (https://github.com/kongxiaoan)"
