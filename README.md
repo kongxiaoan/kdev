@@ -16,6 +16,15 @@ English | [简体中文](README.zh-CN.md)
 
 kdev is a CLI and a set of agent plugins. It gives a team's mobile projects (iOS, Android, Flutter, React Native) the same layers and the same names, so you can tell what a class does, which layer it belongs to and which file it lives in from its name alone, whether a person or an AI wrote it.
 
+<p align="center"><img src="https://raw.githubusercontent.com/kongxiaoan/kdev/main/docs/media/demo.gif" width="900" alt="Terminal demo: kdev create app makes Android, iOS, Flutter and React Native apps; kdev where finds HomeViewModel and GetTipsUseCase on all four; kdev module create payment adds a module on every platform; kdev build packages the Android app"></p>
+
+Try it (Node.js 22+):
+
+```bash
+npm install -g @kongpingan/kdev
+kdev create app
+```
+
 > **Status: early preview (0.3).** `kdev create app`, `kdev module`, `kdev build`, `kdev where`, `kdev analyze`, `kdev spec check` and the MCP server work today. The other commands in `kdev --help` are planned and say so when you run them. Documentation: [kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/). Design: [docs/DESIGN.md](docs/DESIGN.md) (Chinese).
 
 ## Why
@@ -218,6 +227,8 @@ Without `--platform`, kdev asks (one, several or all). Debug is the default.
 - **iOS:** kdev uses the certificates and profiles in your Keychain / Xcode. Set your team as `DEVELOPMENT_TEAM` in `project.yml` (or in Xcode for Flutter and React Native), or with `KDEV_IOS_TEAM_ID`. `ipa` exports use `app-store-connect` for release and `debugging` for debug; pass `--export-options <plist>` for anything else, and `--allow-provisioning-updates` to let Xcode fetch profiles with your Apple account.
 
 If something is missing (a tool, signing, `npm install` for React Native), kdev lists every problem before it builds anything. Generated projects keep `*.jks`, `*.keystore`, `keystore.properties`, `key.properties`, `*.p12`, `*.mobileprovision` and `build/` out of git.
+
+> **Not yet verified on a real Mac:** iOS packaging (native iOS, Flutter `ipa`, React Native `ipa`) is covered by tests of the generated `xcodebuild` / `flutter` commands but hasn't been run end to end with Xcode. If you try it, please report what happens in [Discussions](https://github.com/kongxiaoan/kdev/discussions) or an issue.
 
 ## Use it from AI agents
 

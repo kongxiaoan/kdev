@@ -16,6 +16,15 @@
 
 kdev 是一个命令行工具，加上一组 Agent 插件。它让一个团队的移动端项目（iOS、Android、Flutter、React Native）用同一套分层、同一套命名。不管代码是人写的还是 AI 写的，看到一个类名就知道它是做什么的、在哪一层、在哪个文件。
 
+<p align="center"><img src="https://raw.githubusercontent.com/kongxiaoan/kdev/main/docs/media/demo.gif" width="900" alt="终端演示：kdev create app 生成 Android、iOS、Flutter、React Native 四端应用；kdev where 在四端找到 HomeViewModel 和 GetTipsUseCase；kdev module create payment 在每个平台加模块；kdev build 打包 Android 应用"></p>
+
+试一下（需要 Node.js 22+）：
+
+```bash
+npm install -g @kongpingan/kdev
+kdev create app
+```
+
 > **状态：早期预览版（0.3）。** `kdev create app`、`kdev module`、`kdev build`、`kdev where`、`kdev analyze`、`kdev spec check` 和 MCP 服务已经能用。`kdev --help` 里的其他命令还在计划中，运行时会提示尚未实现。文档站：[kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/)。设计见 [docs/DESIGN.md](docs/DESIGN.md)。
 
 ## 它要解决的问题
@@ -218,6 +227,8 @@ kdev build --platform ios --dry-run            # 只打印要执行的命令
 - **iOS**：用你 Keychain 和 Xcode 里已有的证书和描述文件。在 `project.yml` 里设置 `DEVELOPMENT_TEAM`（Flutter 和 React Native 在 Xcode 里设置），或者用环境变量 `KDEV_IOS_TEAM_ID`。导出 `ipa` 时，release 用 `app-store-connect`，debug 用 `debugging`；其他方式用 `--export-options <plist>` 传自己的配置；加 `--allow-provisioning-updates` 可以让 Xcode 用你的 Apple 账号获取描述文件。
 
 缺东西时（工具、签名、React Native 没有 `npm install`），kdev 会在开始构建之前一次列出所有问题。生成的项目已经把 `*.jks`、`*.keystore`、`keystore.properties`、`key.properties`、`*.p12`、`*.mobileprovision` 和 `build/` 排除在 git 之外。
+
+> **还没在真机 Mac 上验证：** iOS 打包（原生 iOS、Flutter `ipa`、React Native `ipa`）目前只有测试检查生成的 `xcodebuild` / `flutter` 命令，还没有在装了 Xcode 的 Mac 上完整跑过。如果你试了，欢迎在 [Discussions](https://github.com/kongxiaoan/kdev/discussions) 或 issue 里反馈结果。
 
 ## 让 AI Agent 直接用
 
