@@ -236,6 +236,12 @@ If something is missing (a tool, signing, `npm install` for React Native), kdev 
 
 Every generated project also ships `AGENTS.md` (root and per platform), `CLAUDE.md` and `.mcp.json`, so an agent opened in it knows the rules and the commands. See [docs/MCP.en.md](docs/MCP.en.md).
 
+### Glama
+
+kdev is listed on Glama, where you can browse its tools and quality score and try it online with the MCP Inspector:
+
+[![kongxiaoan/kdev MCP server](https://glama.ai/mcp/servers/kongxiaoan/kdev/badges/card.svg)](https://glama.ai/mcp/servers/kongxiaoan/kdev)
+
 ## What it will look like
 
 ```bash
