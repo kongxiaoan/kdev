@@ -1,6 +1,6 @@
 {
   "name": "@kongpingan/kdev",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "mcpName": "io.github.kongxiaoan/kdev",
   "description": "One architecture for every mobile project: scaffolding, checks and agent tools for iOS, Android, Flutter and React Native.",
   "license": "Apache-2.0",

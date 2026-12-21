@@ -58,7 +58,8 @@ export function where(project: KdevProject, query: string): WhereHit[] {
       if (isCaseId) {
         if (!/test/i.test(rel)) continue;
         const lines = fs.readFileSync(file, "utf8").split("\n");
-        const idx = lines.findIndex((l) => new RegExp(`\\b(test_)?${query}\\b`).test(l));
+        const pattern = new RegExp(`\\b(test_)?${escapeRegExp(query)}\\b`);
+        const idx = lines.findIndex((l) => pattern.test(l));
         if (idx >= 0) hits.push({ platform, path: rel, kind: "test-case", line: idx + 1, ...placement(file) });
       } else if (wanted.has(stem)) {
         const c = classify(query);
@@ -67,4 +68,9 @@ export function where(project: KdevProject, query: string): WhereHit[] {
     }
   }
   return hits;
+}
+
+/** Escapes text for use inside a RegExp. */
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
