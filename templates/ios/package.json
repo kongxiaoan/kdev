@@ -1,6 +1,6 @@
 {
   "name": "@kongpingan/kdev-template-ios",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "iOS app template for kdev: an XcodeGen SwiftUI project with three-layer MVVM and a sample home feature.",
   "license": "Apache-2.0",
   "files": [

@@ -16,7 +16,7 @@
 
 kdev 是一个命令行工具，加上一组 Agent 插件。它让一个团队的移动端项目（iOS、Android、Flutter、React Native）用同一套分层、同一套命名。不管代码是人写的还是 AI 写的，看到一个类名就知道它是做什么的、在哪一层、在哪个文件。
 
-> **状态：早期预览版（0.2）。** `kdev create app`、`kdev module`、`kdev where`、`kdev analyze`、`kdev spec check` 和 MCP 服务已经能用。`kdev --help` 里的其他命令还在计划中，运行时会提示尚未实现。文档站：[kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/)。设计见 [docs/DESIGN.md](docs/DESIGN.md)。
+> **状态：早期预览版（0.3）。** `kdev create app`、`kdev module`、`kdev build`、`kdev where`、`kdev analyze`、`kdev spec check` 和 MCP 服务已经能用。`kdev --help` 里的其他命令还在计划中，运行时会提示尚未实现。文档站：[kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/)。设计见 [docs/DESIGN.md](docs/DESIGN.md)。
 
 ## 它要解决的问题
 
@@ -53,7 +53,7 @@ kdev 建立在「三层架构 + MVVM」之上。没接触过也没关系，先�
 
 ## 安装
 
-> kdev 是早期预览版：`create app`、`module`、`where`、`analyze`、`spec check` 和 `mcp` 已经能用，`kdev --help` 里的其他命令还没有实现。
+> kdev 是早期预览版：`create app`、`module`、`build`、`where`、`analyze`、`spec check` 和 `mcp` 已经能用，`kdev --help` 里的其他命令还没有实现。
 
 需要 **Node.js 22 或更高版本**。
 
@@ -191,6 +191,34 @@ kdev module remove payment     # 解除接入并删除（会先确认）
 
 在项目之间共享模块：`kdev module pack payment --out ~/kdev-modules`，然后在另一个项目里 `kdev module add ~/kdev-modules/payment`（也支持 git 地址和 npm 包）。App ID、包路径和 npm scope 会自动换成新项目的。模块都记录在 `kdev.json` 里。
 
+## 打包
+
+`kdev build` 用各平台自己的工具（Gradle、`xcodebuild`、`flutter build`）打包，并把产物复制到 `build/kdev/<平台>/<debug|release>/`：
+
+```bash
+kdev build --platform android                  # debug apk
+kdev build --platform all --release            # 所有平台
+kdev build --platform android,rn --release --type aab
+kdev build --platform all --release --type android=aab,ios=ipa,flutter=aab,rn=aab
+kdev build --platform ios --dry-run            # 只打印要执行的命令
+```
+
+| 平台 | 包类型（第一个是默认） |
+|---|---|
+| Android | `apk`、`aab` |
+| iOS | `archive`、`ipa` |
+| Flutter | `apk`、`appbundle`（`aab`）、`ipa` |
+| React Native | `apk`、`aab`（Android），`ipa`（iOS） |
+
+不传 `--platform` 时，kdev 会问你打哪个平台（一个、几个或全部）。默认打 debug 包。
+
+**release 包只用你自己的签名。** kdev 不生成、不下载、不保存签名密钥，也不会退回去用 debug 密钥：
+
+- **Android，以及 Flutter、React Native 的 Android 部分**：在 Gradle 工程旁边放一个 `keystore.properties`（`apps/android/`、`apps/flutter/android/`，Flutter 习惯的 `key.properties` 也认，或 `apps/rn/android/`），写上 `storeFile`、`storePassword`、`keyAlias`、`keyPassword`；或者设置环境变量 `KDEV_ANDROID_KEYSTORE`、`KDEV_ANDROID_KEYSTORE_PASSWORD`、`KDEV_ANDROID_KEY_ALIAS`、`KDEV_ANDROID_KEY_PASSWORD`。kdev 用 Android Studio「Generate Signed Bundle / APK」同样的方式把密钥交给 Gradle，走环境变量、不进命令行，所以不用改任何构建脚本，也能覆盖 Flutter 和 React Native 脚手架里 release 默认用的 debug 密钥。
+- **iOS**：用你 Keychain 和 Xcode 里已有的证书和描述文件。在 `project.yml` 里设置 `DEVELOPMENT_TEAM`（Flutter 和 React Native 在 Xcode 里设置），或者用环境变量 `KDEV_IOS_TEAM_ID`。导出 `ipa` 时，release 用 `app-store-connect`，debug 用 `debugging`；其他方式用 `--export-options <plist>` 传自己的配置；加 `--allow-provisioning-updates` 可以让 Xcode 用你的 Apple 账号获取描述文件。
+
+缺东西时（工具、签名、React Native 没有 `npm install`），kdev 会在开始构建之前一次列出所有问题。生成的项目已经把 `*.jks`、`*.keystore`、`keystore.properties`、`key.properties`、`*.p12`、`*.mobileprovision` 和 `build/` 排除在 git 之外。
+
 ## 让 AI Agent 直接用
 
 `kdev mcp` 是一个 MCP server。Codex、Claude Code、DeepSeek Harness、WorkBuddy 等 Agent 接上以后，可以结合现有项目分析需求、给出经过检查的方案，还能自己创建项目、查约定、在所有平台上定位一个类、检查命名。各个 Agent 的接入方式见 [安装 → 把 MCP server 加到你的 Agent 里](#把-mcp-server-加到你的-agent-里)。
@@ -210,7 +238,8 @@ kdev module add @acme/kdev-module-login
 # 用一句话描述需求：Agent 判断要用几层，给出结构和命名，确认后生成
 kdev plan "订单列表页，支持下拉刷新和按状态筛选"
 
-# 编译并装到连着的手机上；发布一个测试包
+# 打包所有平台；装到连着的手机上；发布一个测试包
+kdev build --platform all --release
 kdev run --device
 kdev publish --channel testflight
 

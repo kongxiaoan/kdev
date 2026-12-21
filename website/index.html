@@ -335,6 +335,7 @@ kdev mcp config claude      <span class="c"># also: codex, deepseek, workbuddy</
               <tr><td><code>kdev_project_info</code></td><td data-i18n="tool.info">App id, platforms, templates and recorded versions from kdev.json</td></tr>
               <tr><td><code>kdev_list_modules</code></td><td data-i18n="tool.modules">Build-level modules and their folder on each platform</td></tr>
               <tr><td><code>kdev_create_module</code></td><td data-i18n="tool.createModule">Creates a module on every platform and wires it in</td></tr>
+              <tr><td><code>kdev_build</code></td><td data-i18n="tool.build">Packages the app with each platform's tool, signed with your own keys</td></tr>
               <tr><td><code>kdev_create_app</code></td><td data-i18n="tool.create">Creates a new multi-platform project</td></tr>
             </tbody>
           </table>
@@ -357,9 +358,10 @@ kdev mcp config claude      <span class="c"># also: codex, deepseek, workbuddy</
               <tr><td><code>kdev spec check &lt;file&gt;</code></td><td data-i18n="cmd.spec">Validate a feature spec / plan</td><td><span class="badge ready" data-i18n="ui.ready">Ready</span></td></tr>
               <tr><td><code>kdev mcp</code></td><td data-i18n="cmd.mcp">MCP server for AI agents; <code>kdev mcp config &lt;client&gt;</code> prints setup</td><td><span class="badge ready" data-i18n="ui.ready">Ready</span></td></tr>
               <tr><td><code>kdev module create · list · remove · pack · add</code></td><td data-i18n="cmd.module">Build-level modules on every platform (Gradle library, Swift Package, Dart package, RN local package), wired into each app; share them between projects</td><td><span class="badge ready" data-i18n="ui.ready">Ready</span></td></tr>
+              <tr><td><code>kdev build</code></td><td data-i18n="cmd.build">Package the apps: Android apk/aab, iOS archive/ipa, Flutter apk/appbundle/ipa, React Native apk/aab/ipa; release builds use your own signing</td><td><span class="badge ready" data-i18n="ui.ready">Ready</span></td></tr>
               <tr><td><code>kdev add · apply</code></td><td data-i18n="cmd.add">Add features, screens and use cases on every platform at once</td><td><span class="badge planned" data-i18n="ui.planned">Planned</span></td></tr>
               <tr><td><code>kdev related · check · test</code></td><td data-i18n="cmd.related">Upstream/downstream of a file, convention checks, run one test case on every platform</td><td><span class="badge planned" data-i18n="ui.planned">Planned</span></td></tr>
-              <tr><td><code>kdev devices · run · build · publish</code></td><td data-i18n="cmd.run">Find devices, install and run, build and publish</td><td><span class="badge planned" data-i18n="ui.planned">Planned</span></td></tr>
+              <tr><td><code>kdev devices · run · publish</code></td><td data-i18n="cmd.run">Find devices, install and run, publish a build</td><td><span class="badge planned" data-i18n="ui.planned">Planned</span></td></tr>
               <tr><td><code>kdev doctor</code></td><td data-i18n="cmd.doctor">Check and fix the development environment</td><td><span class="badge planned" data-i18n="ui.planned">Planned</span></td></tr>
             </tbody>
           </table>

@@ -21,13 +21,16 @@ export function which(tool: string): string | undefined {
   return undefined;
 }
 
-/** Runs a command with inherited stdio. Resolves with the exit code. */
-export function run(command: string[], cwd: string): Promise<number> {
+/**
+ * Runs a command with inherited stdio. Resolves with the exit code. `env` is added to process.env.
+ * `stdoutToStderr` keeps stdout free for machine-readable output (e.g. `--json`).
+ */
+export function run(command: string[], cwd: string, env?: Record<string, string>, stdoutToStderr = false): Promise<number> {
   return new Promise((resolve, reject) => {
     const [bin, ...args] = command;
     // In MCP mode stdin/stdout carry the protocol: children must not read stdin or write to stdout.
-    const stdio = process.env.KDEV_MCP === "1" ? (["ignore", 2, 2] as const) : "inherit";
-    const child = spawn(bin, args, { cwd, stdio: stdio as never, shell: isWindows });
+    const stdio = process.env.KDEV_MCP === "1" ? (["ignore", 2, 2] as const) : stdoutToStderr ? (["inherit", 2, 2] as const) : "inherit";
+    const child = spawn(bin, args, { cwd, stdio: stdio as never, shell: isWindows, env: env ? { ...process.env, ...env } : process.env });
     child.on("error", reject);
     child.on("close", (code) => resolve(code ?? 1));
   });

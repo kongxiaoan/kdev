@@ -1,6 +1,6 @@
 {
   "name": "@kongpingan/kdev-template-android",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "kdev Android template: a Jetpack Compose app with the kdev three-layer MVVM layout and a sample home feature.",
   "license": "Apache-2.0",
   "files": [
