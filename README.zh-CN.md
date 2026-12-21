@@ -236,6 +236,12 @@ kdev build --platform ios --dry-run            # 只打印要执行的命令
 
 每个生成的项目也自带 `AGENTS.md`（根目录和每个平台各一份）、`CLAUDE.md` 和 `.mcp.json`，Agent 一打开项目就知道规则和命令。详见 [docs/MCP.md](docs/MCP.md)。
 
+### Glama
+
+kdev 已收录在 Glama：可以在那里查看它提供的工具和质量评分，也可以用 MCP Inspector 在线试用。
+
+[![kongxiaoan/kdev MCP server](https://glama.ai/mcp/servers/kongxiaoan/kdev/badges/card.svg)](https://glama.ai/mcp/servers/kongxiaoan/kdev)
+
 ## 设想中的用法
 
 ```bash
