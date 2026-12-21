@@ -28,6 +28,22 @@
 3. Release workflow 会检查 tag 和五个包的版本号是否一致，然后类型检查、构建、跑测试、发布。
    - 版本号带 `-`（如 `0.2.0-beta.1`）会发到 `next` 标签，不影响 `npm install` 默认装到的版本。
 4. 发布后用 `npx @kongpingan/kdev@<版本> --version` 验证。
+5. 在同一个 tag 上建 GitHub Release，附中英文发布说明（见下一节）。不要为发布说明另打 tag：Release workflow 只由推 tag 触发，建 Release 不会重新发包。
+
+## 发布说明
+
+每个版本都在 GitHub Releases 上有一份发布说明，英文在前、中文在后：
+
+- 标题：`v<版本> · <一句话概括>`，例如 `v0.3.0 · kdev build`。
+- 正文开头放 `**English** · [中文](#中文)`，英文写完后用 `---` 分隔，再写 `## 中文`。两种语言内容一致。
+- 写用户能感知的变化：新命令和 MCP 工具、行为变化、模板变化、已知限制，附 issue / PR 链接。不写内部重构。
+- 结尾放安装命令和完整变更链接 `https://github.com/kongxiaoan/kdev/compare/v<上一版>...v<这一版>`。
+
+```bash
+gh release create v0.3.0 --verify-tag --title "v0.3.0 · kdev build" --notes-file notes.md
+```
+
+补发旧版本的说明时加 `--latest=false`，免得旧版本被标成 Latest。
 
 npm 上发布过的版本号不能复用。发错了用 `npm deprecate` 标记，不要依赖 `npm unpublish`。
 
