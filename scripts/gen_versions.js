@@ -7,7 +7,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const order = ["android", "ios", "flutter", "rn"];
 const kinds = { platform: "系统版本", toolchain: "语言 / 工具链", build: "构建工具", library: "运行时依赖", test: "测试" };
-const cell = (s) => String(s).replace(/\|/g, "\\|");
+const cell = (s) => String(s).replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
 
 let md = `# 模板版本清单
 
