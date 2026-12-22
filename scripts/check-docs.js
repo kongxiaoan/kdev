@@ -44,7 +44,6 @@ function anchors(file) {
   const ids = headings(file).map(({ text }) => {
     const slug = text
       .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
-      .replace(/<[^>]+>/g, "")
       .toLowerCase()
       .replace(/[^\p{L}\p{M}\p{N}\p{Pc}\- ]/gu, "")
       .replace(/ /g, "-");
@@ -69,7 +68,6 @@ for (const file of files) {
   }
   const text = read(file)
     .replace(/^( *)(```|~~~)[\s\S]*?^\1\2 *$/gm, "")
-    .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/`[^`\n]*`/g, "");
   const links = [...text.matchAll(/\]\(\s*([^)\s]+)[^)]*\)/g), ...text.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
   let linksPair = false;
