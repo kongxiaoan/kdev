@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>四个移动平台，一套架构 — kdev</title>
-  <meta name="description" content="用同一套分层和类名，让 AI 写的 Android、iOS、Flutter、React Native 代码保持可读；并通过 MCP 服务让编码 Agent 先出方案再写代码。">
+  <title>会一端，就能带着 AI 做完所有移动端 — kdev</title>
+  <meta name="description" content="Agent 能写完所有移动端。只熟悉一端的一个人，怎样仍然看得懂、找得到、定得住。">
   <link rel="canonical" href="https://kongxiaoan.github.io/kdev/blog/one-architecture.zh-CN.html">
   <link rel="alternate" hreflang="en" href="https://kongxiaoan.github.io/kdev/blog/one-architecture.html">
   <link rel="alternate" hreflang="zh-CN" href="https://kongxiaoan.github.io/kdev/blog/one-architecture.zh-CN.html">
-  <meta property="og:title" content="四个移动平台，一套架构">
-  <meta property="og:description" content="用同一套分层和类名，让 AI 写的 Android、iOS、Flutter、React Native 代码保持可读。">
+  <meta property="og:title" content="会一端，就能带着 AI 做完所有移动端">
+  <meta property="og:description" content="Agent 能写完所有移动端，一个人怎样仍然 hold 住代码。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://kongxiaoan.github.io/kdev/blog/one-architecture.zh-CN.html">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -44,21 +44,19 @@
   <main>
     <article class="article">
       <a class="back" href="../">← kdev 文档</a>
-      <h1>四个移动平台，一套架构</h1>
-      <p class="byline">让 AI 写的 Android、iOS、Flutter、React Native 代码保持可读 · 2026 年 12 月</p>
-<p>有了 AI 编码 Agent，在 Android、iOS、Flutter 和 React Native 上做同一个功能已经很便宜。语言不再是门槛，看懂写出来的代码仍然是。</p>
-<p>让 Agent 在每个平台各写一个「订单列表」，往往会得到四种样子：Android 上是 <code>OrderPresenter</code>，iOS 上是 <code>OrdersManager</code>，Flutter 里是 <code>OrderListBloc</code>，React Native 里则是一个自己请求数据、自己管状态的组件。Agent 写错的时候，人得先弄懂每一套结构才能动手修。改一行代码，要找四遍。</p>
-<p><a href="https://github.com/kongxiaoan/kdev">kdev</a> 是一个开源（Apache-2.0）的命令行工具，围绕一个想法：<strong>每个平台用同一套分层、同一套类名</strong>，看懂一个平台就能看懂所有平台。</p>
-<h2>一套分层</h2>
+      <h1>会一端，就能带着 AI 做完所有移动端</h1>
+      <p class="byline">Agent 能写完全部代码，你还 hold 得住吗？ · 2026 年 12 月</p>
+<p>你熟悉一个移动平台，编码 Agent 能帮你写完另外三个。这一步已经行得通了。</p>
+<p>难的是后面。PR 一个接一个，用的是你不写的语言，结构也从没见过。你打开一个，往下翻一会儿，点了「同意」。这样过上几个月，你已经说不清自己的业务逻辑在哪里了。</p>
+<p>写代码不再是瓶颈，<strong>人能不能 hold 住</strong>才是。</p>
+<p><a href="https://github.com/kongxiaoan/kdev">kdev</a> 是一个开源项目（Apache-2.0），目标只有一个：让熟悉一端的一个人，带着 AI 做完所有移动端，并且始终掌握业务和代码的走向。</p>
+<p>它给 Agent 一个 MCP 服务，给你一个命令行工具，两者出自同一个想法：Agent 在每个平台上，都按<strong>你</strong>已经熟悉的架构来写。</p>
+<h2>看得懂：用你熟悉的架构来 review</h2>
+<p>你可能读不顺 Swift，但你知道 ViewModel 是做什么的。kdev 让 Agent 在 Android、iOS、Flutter 和 React Native 上用同一套分层：</p>
 <pre><code>Screen → ViewModel →（UseCase）→ Repository → DataSource
 </code></pre>
-<ul>
-<li><strong>presentation</strong>：Screen 和它的 ViewModel（状态）</li>
-<li><strong>domain</strong>：实体、UseCase（业务规则，可选）和 Repository 接口。它不依赖任何东西。</li>
-<li><strong>data</strong>：Repository 的实现、远程和本地 DataSource、DTO 和 Mapper</li>
-</ul>
-<p>类名后缀就是层。<code>GetTipsUseCase</code> 在 Android、iOS、Flutter 和 React Native 上都在 <code>domain</code> 里。</p>
-<p>功能需要时才加层：</p>
+<p>你在 Android 上熟悉它，在其他平台看到的也是它。类名后缀就说明了它在哪一层，所以你知道业务规则应该在哪，不在那里时也能一眼发现。你 review 的是决定，不是语法。</p>
+<p>每个平台保留自己的惯用写法：Jetpack Compose、SwiftUI、Flutter widget、React 组件。简单的页面也依然简单，因为功能需要时才加层：</p>
 <table>
 <thead>
 <tr>
@@ -88,71 +86,33 @@
 <td>+ UseCase</td>
 </tr>
 </tbody></table>
-<p>规则只有一条：层可以省，但不能乱序，也不能跳过。没有业务规则的列表页就没有 UseCase，ViewModel 直接调 Repository。这样简单的页面依然简单，而「到处都套整洁架构」最常被诟病的正是把简单页面写复杂。</p>
-<h2>每个平台都是同一张地图</h2>
-<p>同一个功能，kdev 在各平台生成的结果：</p>
-<table>
-<thead>
-<tr>
-<th>层</th>
-<th>Android</th>
-<th>iOS</th>
-<th>Flutter</th>
-<th>React Native</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>presentation</td>
-<td><code>OrderListScreen.kt</code>、<code>OrderListViewModel.kt</code></td>
-<td><code>OrderListScreen.swift</code>、<code>OrderListViewModel.swift</code></td>
-<td><code>order_list_screen.dart</code>、<code>order_list_view_model.dart</code></td>
-<td><code>OrderListScreen.tsx</code>、<code>OrderListViewModel.ts</code></td>
-</tr>
-<tr>
-<td>domain</td>
-<td><code>OrderRepository.kt</code></td>
-<td><code>OrderRepository.swift</code></td>
-<td><code>order_repository.dart</code></td>
-<td><code>OrderRepository.ts</code></td>
-</tr>
-<tr>
-<td>data</td>
-<td><code>OrderRepositoryImpl.kt</code>、<code>OrderRemoteDataSource.kt</code></td>
-<td><code>OrderRepositoryImpl.swift</code>、<code>OrderRemoteDataSource.swift</code></td>
-<td><code>order_repository_impl.dart</code>、<code>order_remote_data_source.dart</code></td>
-<td><code>OrderRepositoryImpl.ts</code>、<code>OrderRemoteDataSource.ts</code></td>
-</tr>
-</tbody></table>
-<p>Dart 文件名按 Dart 的习惯用 snake_case，类名完全一致。测试目录和源码目录一一对应，连 <code>FakeOrderRepository</code> 都同名。</p>
-<p>kdev 不会把 Kotlin 写得像 Swift。每个平台保留自己的惯用写法（Jetpack Compose、SwiftUI、Flutter widget、React 组件），统一的只有命名、分层和依赖方向。</p>
-<h2>命令行现在能做什么</h2>
-<pre><code class="language-bash">npm install -g @kongpingan/kdev   # Node.js 22+
-kdev create app
+<h2>找得到：一条命令，定位到所有端</h2>
+<p>订单列表出了问题。在你不熟悉的那个平台上，这段代码在哪？</p>
+<pre><code>$ kdev where OrderListViewModel
 </code></pre>
-<ul>
-<li><strong><code>kdev create app</code></strong>：问几个问题，生成一个平台或全部四个平台：Kotlin + Jetpack Compose、Swift + SwiftUI（通过 XcodeGen）、Flutter（基于 <code>flutter create</code>）和 React Native（基于社区 CLI）。每个项目都自带一个贯穿所有层的小功能和测试。用到的 SDK 和依赖版本记录在 <code>kdev.json</code> 里。</li>
-<li><strong><code>kdev module create payment</code></strong>：在每个平台添加一个工程级模块并接好：Gradle library、Swift Package、Dart package 和本地 npm 包。模块可以打包，加到别的项目里。</li>
-<li><strong><code>kdev where GetTipsUseCase</code></strong>：列出一个类或一条测试用例在各平台的位置。</li>
-<li><strong><code>kdev build --platform all --release</code></strong>：用各平台自己的工具打包（apk / aab / archive / ipa）。release 包只用你自己的签名。Android 密钥用 Android Studio 打签名包的同一种方式交给 Gradle，这也替换掉了 Flutter 和 React Native 脚手架里 release 默认用的 debug 密钥。</li>
-</ul>
-<h2>让 Agent 先出方案，再写代码</h2>
-<p>kdev 自带 MCP 服务（<code>kdev mcp</code>），供 Claude Code、Codex 等 Agent 使用。它最有用的地方不是搭脚手架，而是在合适的时候让 Agent 慢下来：</p>
+<p>它列出这个类在每个平台的位置。测试用例也能这样找，哪些平台覆盖了某个行为、哪些没有，一看便知。你的 Agent 也可以通过 MCP 问同样的问题。</p>
+<h2>定得住：你批准的是方案，不是一堆代码</h2>
+<p>改方向最便宜的时候，是代码还没写出来的时候。用 kdev 的 MCP 服务，一个需求是这样走的：</p>
 <ol>
-<li>Agent 带着你的原话调用 <code>kdev_analyze_requirement</code>。</li>
-<li>它拿到一份分析材料：架构说明、这个项目在各平台已有的功能和类、需求可能涉及的代码，以及一份检查清单（是不是在扩展已有功能？属于哪一级？以后会不会有多种实现？）。</li>
-<li>它按固定格式写出方案，由 <code>kdev_validate_plan</code> 检查：级别和层是否对应、UseCase 是否有必要、命名、是否和已有的类重名、跨功能依赖、测试用例，并返回每个平台要新建的文件。</li>
-<li>你确认方案。在这之后 Agent 才写代码，一次一层，各平台的测试名保持一致。</li>
+<li>Agent 结合现有项目分析你的需求：涉及哪些功能和类、需要几层、以后会不会有多种实现。</li>
+<li>它写出方案：复用什么、每个平台新建什么、有哪些测试用例。</li>
+<li>kdev 对照架构检查方案：分层、命名、是否和已有的类冲突、功能之间的依赖。</li>
+<li>你批准，或者打回。在这之后 Agent 才写代码，一次一层。</li>
 </ol>
-<p>方案不对，就在第 4 步改，这时还没有写任何代码。实现不对，失败的测试会直接指向某一层。</p>
-<pre><code class="language-bash">claude mcp add --scope user kdev -- kdev mcp
+<p>方案短到你能认真读完，这正是关键：把注意力放在方向上，那里最值得。</p>
+<h2>试一试</h2>
+<pre><code class="language-bash">npm install -g @kongpingan/kdev   # Node.js 22+
+kdev create app                   # 可以只选一端，也可以四端
+
+claude mcp add --scope user kdev -- kdev mcp   # Claude Code；Codex 等其他 MCP 客户端也支持
 </code></pre>
-<p>kdev 已收录在<a href="https://registry.modelcontextprotocol.io">官方 MCP Registry</a>（<code>io.github.kongxiaoan/kdev</code>）和 <a href="https://glama.ai/mcp/servers/kongxiaoan/kdev">Glama</a>，在 Glama 上可以直接用浏览器试用这些工具。</p>
+<p>生成的项目自带给 Agent 的说明，Agent 打开项目就知道规矩。<code>kdev module</code> 在每个平台添加模块，<code>kdev build</code> 用你自己的签名打包。也可以在 Glama 上<a href="https://glama.ai/mcp/servers/kongxiaoan/kdev">直接用浏览器试用这些 MCP 工具</a>。</p>
 <h2>现状</h2>
-<p>kdev 还是早期预览版（0.3）。<code>create app</code>、<code>module</code>、<code>build</code>、<code>where</code>、<code>analyze</code>、<code>spec check</code> 和 MCP 服务已经能用；<code>check</code>、<code>related</code>、<code>run</code> 等命令还在计划中。iOS 打包目前只有测试检查生成的命令，还没有在装了 Xcode 的 Mac 上完整跑过。</p>
-<p>现在最有用的是反馈，尤其是这两个问题：</p>
+<p>kdev 还是早期预览版（0.3）。创建应用、模块、打包、定位代码、需求分析和方案检查已经能用。检查写完的代码是否仍然符合架构（<code>kdev check</code>）还在计划中，所以这部分 review 目前要靠你自己。iOS 打包还没有在装了 Xcode 的 Mac 上完整跑过。</p>
+<p>我想知道大家是怎么处理的：</p>
 <ul>
-<li>跨平台统一命名对你的团队有帮助吗，还是会妨碍各平台的惯用写法？</li>
-<li>同一个功能存在于多个平台时，你怎么让 AI 写的代码保持可读？</li>
+<li>Agent 在你不熟悉的平台上写了代码，你怎么 review？</li>
+<li>你是什么时候发现，自己在批准没有真正读过的东西？</li>
 </ul>
 <p>GitHub：<a href="https://github.com/kongxiaoan/kdev">https://github.com/kongxiaoan/kdev</a> · 文档：<a href="https://kongxiaoan.github.io/kdev/">https://kongxiaoan.github.io/kdev/</a></p>
     </article>

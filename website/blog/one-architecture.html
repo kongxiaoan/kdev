@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>One architecture for four mobile platforms — kdev</title>
-  <meta name="description" content="Keeping AI-written Android, iOS, Flutter and React Native code readable with one set of layers and identical class names, and an MCP server that makes coding agents plan before they write code.">
+  <title>Know one platform. Build them all with AI. Stay in charge. — kdev</title>
+  <meta name="description" content="Your agent can write every mobile platform. How one person who knows one platform can still review the code, find anything in it and decide where it goes.">
   <link rel="canonical" href="https://kongxiaoan.github.io/kdev/blog/one-architecture.html">
   <link rel="alternate" hreflang="en" href="https://kongxiaoan.github.io/kdev/blog/one-architecture.html">
   <link rel="alternate" hreflang="zh-CN" href="https://kongxiaoan.github.io/kdev/blog/one-architecture.zh-CN.html">
-  <meta property="og:title" content="One architecture for four mobile platforms">
-  <meta property="og:description" content="Keeping AI-written Android, iOS, Flutter and React Native code readable with one set of layers and identical class names.">
+  <meta property="og:title" content="Know one platform. Build them all with AI. Stay in charge.">
+  <meta property="og:description" content="Your agent can write every mobile platform. How one person can still stay in charge of the code.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://kongxiaoan.github.io/kdev/blog/one-architecture.html">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -44,21 +44,19 @@
   <main>
     <article class="article">
       <a class="back" href="../">← kdev documentation</a>
-      <h1>One architecture for four mobile platforms</h1>
-      <p class="byline">Keeping AI-written Android, iOS, Flutter and React Native code readable · December 2026</p>
-<p>AI coding agents made it cheap to ship the same feature on Android, iOS, Flutter and React Native. Language is no longer the barrier. Reading the result still is.</p>
-<p>Ask an agent for an &quot;order list&quot; on each platform and you tend to get four different shapes: an <code>OrderPresenter</code> on Android, an <code>OrdersManager</code> on iOS, an <code>OrderListBloc</code> in Flutter, and a component that fetches and holds state on its own in React Native. When the agent gets something wrong, a person has to learn each structure before fixing anything. A one-line change turns into four searches.</p>
-<p><a href="https://github.com/kongxiaoan/kdev">kdev</a> is an open source CLI (Apache-2.0) built around one idea: <strong>every platform gets the same layers and the same class names</strong>, so understanding one platform means you can read all of them.</p>
-<h2>One set of layers</h2>
+      <h1>Know one platform. Build them all with AI. Stay in charge.</h1>
+      <p class="byline">Your agent can write all of it. Can you still stay in charge? · December 2026</p>
+<p>You know one mobile platform well. A coding agent can write the other three for you. That part works.</p>
+<p>The hard part comes after. The pull requests keep arriving, in languages you don&#39;t write, with structures you&#39;ve never seen. You open one, scroll for a while, and approve it. Do that for a few months and you no longer know where your own business logic lives.</p>
+<p>Writing code is no longer the bottleneck. <strong>Staying in control of it is.</strong></p>
+<p><a href="https://github.com/kongxiaoan/kdev">kdev</a> is an open source project (Apache-2.0) with one goal: one person who knows one platform, working with AI, builds every mobile platform and stays in charge of where the business logic and the code are going.</p>
+<p>It gives your agent an MCP server and gives you a command line. Both follow the same idea: the agent writes every platform in the architecture <strong>you</strong> already know.</p>
+<h2>Understand it: review through what you know</h2>
+<p>You may not read Swift fluently, but you know what a ViewModel is for. kdev has agents use the same layers on Android, iOS, Flutter and React Native:</p>
 <pre><code>Screen → ViewModel → (UseCase) → Repository → DataSource
 </code></pre>
-<ul>
-<li><strong>presentation</strong>: the Screen and its ViewModel (state)</li>
-<li><strong>domain</strong>: entities, UseCases (business rules, optional) and Repository interfaces. It depends on nothing.</li>
-<li><strong>data</strong>: the Repository implementation, remote and local DataSources, DTOs and mappers</li>
-</ul>
-<p>The class suffix is the layer. <code>GetTipsUseCase</code> lives in <code>domain</code> on Android, iOS, Flutter and React Native alike.</p>
-<p>Layers are added only when a feature needs them:</p>
+<p>If you know this on Android, it&#39;s what you find everywhere else. The suffix of a class tells you its layer, so you know where a business rule should be, and you notice when it isn&#39;t there. You review the decisions, not the syntax.</p>
+<p>Each platform keeps its own idioms: Jetpack Compose, SwiftUI, Flutter widgets, React components. Simple screens stay simple too, because layers are added only when a feature needs them:</p>
 <table>
 <thead>
 <tr>
@@ -88,74 +86,35 @@
 <td>+ UseCase</td>
 </tr>
 </tbody></table>
-<p>One rule: layers can be left out, but never reordered or skipped over. A list page with no business rules has no UseCase; its ViewModel talks to the Repository directly. That keeps simple screens simple, which is the usual objection to &quot;clean architecture everywhere&quot;.</p>
-<h2>The same map on every platform</h2>
-<p>The same feature, generated by kdev on each platform:</p>
-<table>
-<thead>
-<tr>
-<th>Layer</th>
-<th>Android</th>
-<th>iOS</th>
-<th>Flutter</th>
-<th>React Native</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>presentation</td>
-<td><code>OrderListScreen.kt</code>, <code>OrderListViewModel.kt</code></td>
-<td><code>OrderListScreen.swift</code>, <code>OrderListViewModel.swift</code></td>
-<td><code>order_list_screen.dart</code>, <code>order_list_view_model.dart</code></td>
-<td><code>OrderListScreen.tsx</code>, <code>OrderListViewModel.ts</code></td>
-</tr>
-<tr>
-<td>domain</td>
-<td><code>OrderRepository.kt</code></td>
-<td><code>OrderRepository.swift</code></td>
-<td><code>order_repository.dart</code></td>
-<td><code>OrderRepository.ts</code></td>
-</tr>
-<tr>
-<td>data</td>
-<td><code>OrderRepositoryImpl.kt</code>, <code>OrderRemoteDataSource.kt</code></td>
-<td><code>OrderRepositoryImpl.swift</code>, <code>OrderRemoteDataSource.swift</code></td>
-<td><code>order_repository_impl.dart</code>, <code>order_remote_data_source.dart</code></td>
-<td><code>OrderRepositoryImpl.ts</code>, <code>OrderRemoteDataSource.ts</code></td>
-</tr>
-</tbody></table>
-<p>Dart files follow Dart&#39;s snake_case convention; the class names are identical. Tests mirror the source folders, down to <code>FakeOrderRepository</code>.</p>
-<p>kdev doesn&#39;t make Kotlin look like Swift. Each platform keeps its own idioms (Jetpack Compose, SwiftUI, Flutter widgets, React components). What&#39;s shared is the names, the layers and the direction of dependencies.</p>
-<h2>What the CLI does today</h2>
-<pre><code class="language-bash">npm install -g @kongpingan/kdev   # Node.js 22+
-kdev create app
+<h2>Find it: one command, every platform</h2>
+<p>Something is wrong with the order list. Where is that code on the platform you don&#39;t know?</p>
+<pre><code>$ kdev where OrderListViewModel
 </code></pre>
-<ul>
-<li><strong><code>kdev create app</code></strong> asks a few questions and generates one platform or all four: Kotlin + Jetpack Compose, Swift + SwiftUI (via XcodeGen), Flutter (on top of <code>flutter create</code>) and React Native (on top of the community CLI). Every project starts with a small feature that runs through all layers, with tests. The SDK and library versions used are recorded in <code>kdev.json</code>.</li>
-<li><strong><code>kdev module create payment</code></strong> adds a build-level module on every platform and wires it in: a Gradle library, a Swift Package, a Dart package and a local npm package. Modules can be packed and added to another project.</li>
-<li><strong><code>kdev where GetTipsUseCase</code></strong> lists where a class or test case lives on each platform.</li>
-<li><strong><code>kdev build --platform all --release</code></strong> packages the apps with each platform&#39;s own tool (apk / aab / archive / ipa). Release builds use only your own signing. Android keys are passed to Gradle the way Android Studio does for signed builds, which also replaces the debug key that the Flutter and React Native scaffolds use for release builds by default.</li>
-</ul>
-<h2>Letting agents plan before they code</h2>
-<p>kdev ships an MCP server (<code>kdev mcp</code>) for Claude Code, Codex and other agents. The most useful part isn&#39;t scaffolding, it&#39;s slowing the agent down at the right moment:</p>
+<p>It lists where the class lives on each platform. It works for test cases as well, so you can see which platforms cover a behavior and which don&#39;t. Your agent can ask the same question through MCP.</p>
+<h2>Steer it: approve the plan, not the pile</h2>
+<p>The cheapest moment to change direction is before any code exists. With kdev&#39;s MCP server, a feature request goes like this:</p>
 <ol>
-<li>The agent calls <code>kdev_analyze_requirement</code> with the request, in your words.</li>
-<li>It gets back a brief: the architecture, this project&#39;s existing features and classes on every platform, code the request may touch, and a checklist (does this extend an existing feature? which tier? will there be more than one implementation later?).</li>
-<li>It writes a plan in a fixed format, and <code>kdev_validate_plan</code> checks it: tier vs. layers, UseCase justification, names, collisions with existing classes, cross-feature dependencies, test cases. It also returns the files to create on each platform.</li>
-<li>You approve the plan. Only then does the agent write code, one layer at a time, with test names that match across platforms.</li>
+<li>The agent analyzes your request against the existing project: which features and classes it touches, how many layers it needs, whether there will be more than one implementation later.</li>
+<li>It writes a plan: what to reuse, what to create on each platform, and the test cases.</li>
+<li>kdev checks the plan against the architecture: layers, names, collisions with existing classes, dependencies between features.</li>
+<li>You approve it, or send it back. Only then does the agent write code, one layer at a time.</li>
 </ol>
-<p>If the plan is wrong, you fix it at step 4, before any code exists. If the implementation is wrong, the failing test points at one layer.</p>
-<pre><code class="language-bash">claude mcp add --scope user kdev -- kdev mcp
+<p>A plan is short enough to read properly. That&#39;s the point: your attention goes to the direction, where it matters most.</p>
+<h2>Try it</h2>
+<pre><code class="language-bash">npm install -g @kongpingan/kdev   # Node.js 22+
+kdev create app                   # one platform, or all four
+
+claude mcp add --scope user kdev -- kdev mcp   # Claude Code; Codex and other MCP clients work too
 </code></pre>
-<p>kdev is listed on the <a href="https://registry.modelcontextprotocol.io">official MCP Registry</a> as <code>io.github.kongxiaoan/kdev</code> and on <a href="https://glama.ai/mcp/servers/kongxiaoan/kdev">Glama</a>, where you can try the tools in the browser.</p>
-<h2>Status</h2>
-<p>kdev is an early preview (0.3). <code>create app</code>, <code>module</code>, <code>build</code>, <code>where</code>, <code>analyze</code>, <code>spec check</code> and the MCP server work; commands like <code>check</code>, <code>related</code> and <code>run</code> are planned. iOS packaging is covered by tests of the generated commands but hasn&#39;t been run end to end on a Mac with Xcode yet.</p>
-<p>Feedback is the most useful thing right now, especially on two questions:</p>
+<p>Generated projects come with instructions for agents, so an agent that opens one knows the rules. <code>kdev module</code> adds a module on every platform, and <code>kdev build</code> packages the apps with your own signing. You can also <a href="https://glama.ai/mcp/servers/kongxiaoan/kdev">try the MCP tools in the browser</a> on Glama.</p>
+<h2>Where it stands</h2>
+<p>kdev is an early preview (0.3). Creating apps, modules, packaging, locating code, requirement analysis and plan validation work today. Checking that finished code still follows the architecture (<code>kdev check</code>) is planned, so for now that part of the review is yours. iOS packaging hasn&#39;t been run end to end on a Mac with Xcode yet.</p>
+<p>I&#39;d like to know how others handle this:</p>
 <ul>
-<li>Does a shared naming scheme across platforms help your team, or does it get in the way of platform idioms?</li>
-<li>How do you keep AI-written code readable when the same feature exists on more than one platform?</li>
+<li>How do you review code your agent wrote on a platform you don&#39;t know well?</li>
+<li>At what point did you notice you were approving things you hadn&#39;t really read?</li>
 </ul>
 <p>GitHub: <a href="https://github.com/kongxiaoan/kdev">https://github.com/kongxiaoan/kdev</a> · Docs: <a href="https://kongxiaoan.github.io/kdev/">https://kongxiaoan.github.io/kdev/</a></p>
-
     </article>
   </main>
   <footer class="footer">
