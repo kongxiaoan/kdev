@@ -11,6 +11,8 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![npm](https://img.shields.io/npm/v/@kongpingan/kdev.svg)](https://www.npmjs.com/package/@kongpingan/kdev)
 ![Status](https://img.shields.io/badge/status-early%20preview-orange.svg)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-kongxiaoan-kdev-87d78be0/badge.svg)](https://www.tensorblock.co/mcp/servers/github-kongxiaoan-kdev-87d78be0)
+
 
 </div>
 
