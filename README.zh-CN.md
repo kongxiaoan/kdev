@@ -4,7 +4,7 @@
 
 # kdev
 
-**让所有移动端项目用同一套架构，并有工具把它一直维持下去。**
+**一个人 + AI，搞定所有移动端，业务和代码走向始终在你手里。**
 
 [English](README.md) | 简体中文
 
@@ -14,7 +14,9 @@
 
 </div>
 
-kdev 是一个命令行工具，加上一组 Agent 插件。它让一个团队的移动端项目（iOS、Android、Flutter、React Native）用同一套分层、同一套命名。不管代码是人写的还是 AI 写的，看到一个类名就知道它是做什么的、在哪一层、在哪个文件。
+你只熟悉一端，Agent 能帮你写完其他端。难的是写完以后：代码越来越多，你还看得懂、管得住吗？
+
+kdev 让 Agent 在 Android、iOS、Flutter、React Native 上都按同一套架构写代码，这样你就能用自己最熟悉的那套架构，review 所有平台、定位任何一处代码、决定下一步往哪走。它包含一个 MCP server（给 Claude Code、Codex 等 Agent 用）和一个命令行工具（给你用）。
 
 <p align="center"><img src="https://raw.githubusercontent.com/kongxiaoan/kdev/main/docs/media/demo.gif" width="900" alt="终端演示：kdev create app 生成 Android、iOS、Flutter、React Native 四端应用；kdev where 在四端找到 HomeViewModel 和 GetTipsUseCase；kdev module create payment 在每个平台加模块；kdev build 打包 Android 应用"></p>
 
@@ -29,16 +31,18 @@ kdev create app
 
 ## 它要解决的问题
 
-1. **语言不再是门槛，但人还是很难及时接手另一端的代码。**
-   有了 AI，开发者不用逐一掌握每种语言，Android 开发者也能交付 iOS 功能。可是 AI 写出问题、需要人介入时，面对的是一套陌生的结构，不知道从哪看起。
-   kdev 让所有端用同样的分层和类名，看懂一端，就能看懂所有端。
+Agent 时代，写代码不再是瓶颈，**人能不能 hold 住**才是。一个 Android 开发者今天就能让 Agent 交付 iOS 功能，却很难 review 它：语言陌生，结构也陌生，不知道从哪个文件看起，最后只能点「同意」。代码写得越多，人离业务和代码就越远。
 
-2. **同一个需求，AI 在不同端用两种风格写了两遍。**
-   要做一处很小的人工修改时，得在每一端分别找、分别猜，没法快速、准确地定位。
-   kdev 让同一个需求在每一端都落到同名的类和同一层，`kdev where` 一条命令列出所有端的位置。
+kdev 只解决这一个问题：**让熟悉一端的一个人，带着 AI 做完所有移动端，并且始终掌握业务和代码的走向。**
 
-3. **节奏应该由开发者掌控，而不是被 AI 牵着走。**
-   开发者先定结构、先设计好测试用例，再让 AI 一层一层实现。哪一步不满意，就直接去看那一步的代码；看到一个文件，立刻知道上下游和测试在哪里（`kdev related`），读代码的阻力降到最低。
+1. **看得懂：用你熟悉的架构，review 所有平台。**
+   每一端都是同样的分层、同样的类名。你熟悉 Android 的 `ViewModel → UseCase → Repository`，在其他端看到的也是它们。语言可以不熟，但你知道每个类负责什么、业务规则在哪一层。
+
+2. **找得到：一条命令，定位到所有端。**
+   `kdev where OrderListViewModel` 列出这个类在每个平台的位置，测试用例也能这样找。要改一处，不用在每一端分别找、分别猜。
+
+3. **定得住：方向由你定，Agent 照着做。**
+   Agent 先结合现有项目写出方案：复用什么、新建什么、需要哪几层、有哪些测试用例。kdev 检查方案是否符合架构，你确认之后才写代码。
 
 <p align="center"><img src="assets/diagrams/compare.zh-CN.svg" width="860" alt="没有 kdev 时，同一个需求在 iOS 和 Android 上类名各不相同；用了 kdev，每个类一一对应"></p>
 

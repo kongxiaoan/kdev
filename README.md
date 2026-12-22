@@ -4,7 +4,7 @@
 
 # kdev
 
-**One architecture for every mobile project — and the tools that keep it that way.**
+**One developer + AI, every mobile platform. You stay in charge of the business logic and the code.**
 
 English | [简体中文](README.zh-CN.md)
 
@@ -14,7 +14,9 @@ English | [简体中文](README.zh-CN.md)
 
 </div>
 
-kdev is a CLI and a set of agent plugins. It gives a team's mobile projects (iOS, Android, Flutter, React Native) the same layers and the same names, so you can tell what a class does, which layer it belongs to and which file it lives in from its name alone, whether a person or an AI wrote it.
+You know one platform well, and an agent can write the others for you. The hard part comes after: as the code piles up, can you still understand it and steer it?
+
+kdev has agents follow one architecture on Android, iOS, Flutter and React Native, so you can use the architecture you already know to review every platform, find any piece of code and decide where it goes next. It is an MCP server for agents such as Claude Code and Codex, and a CLI for you.
 
 <p align="center"><img src="https://raw.githubusercontent.com/kongxiaoan/kdev/main/docs/media/demo.gif" width="900" alt="Terminal demo: kdev create app makes Android, iOS, Flutter and React Native apps; kdev where finds HomeViewModel and GetTipsUseCase on all four; kdev module create payment adds a module on every platform; kdev build packages the Android app"></p>
 
@@ -29,16 +31,18 @@ kdev create app
 
 ## Why
 
-1. **Language is no longer the barrier, but stepping into another platform's code still is.**
-   With AI, developers no longer need to master every language: an Android developer can ship an iOS feature. But when the AI gets something wrong and a person has to step in, they face an unfamiliar structure and don't know where to start.
-   kdev gives every platform the same layers and class names. Understand one platform and you can read them all.
+In the age of agents, writing code is no longer the bottleneck. **Staying in control of it is.** An Android developer can have an agent ship an iOS feature today, but can hardly review it: the language is unfamiliar, the structure is unfamiliar, and it isn't clear which file to open first. So they click approve. The more code gets written, the further people drift from their own business logic and code.
 
-2. **The same feature, written twice by AI, in two different styles.**
-   When a small manual fix is needed, you have to hunt for it separately on each platform. There is no fast, precise way to find it.
-   kdev puts the same feature into identically named classes in the same layer on every platform. `kdev where` lists them all with one command.
+kdev solves this one problem: **one person who knows one platform, working with AI, builds every mobile platform and stays in charge of where the business logic and the code are going.**
 
-3. **Developers should set the pace, not the AI.**
-   Decide the structure and design the test cases first, then let the AI implement one layer at a time. If a step isn't right, go straight to that step's code. From any file, you can see right away where its upstream, downstream and tests live (`kdev related`), so reading code takes as little effort as possible.
+1. **Understand it: review every platform through the architecture you know.**
+   Every platform has the same layers and the same class names. If you know `ViewModel → UseCase → Repository` on Android, that is what you find everywhere else. You may not know the language, but you know what each class is for and which layer holds the business rules.
+
+2. **Find it: one command, every platform.**
+   `kdev where OrderListViewModel` lists where that class lives on each platform. It finds test cases the same way. A small change no longer means hunting through each codebase.
+
+3. **Steer it: you set the direction, the agent follows.**
+   The agent first writes a plan against the existing project: what to reuse, what to create, which layers it needs, which test cases it has. kdev checks the plan against the architecture, and you approve it before any code is written.
 
 <p align="center"><img src="assets/diagrams/compare.en.svg" width="860" alt="Without kdev, the same feature has different class names on iOS and Android; with kdev, every class matches one to one"></p>
 
