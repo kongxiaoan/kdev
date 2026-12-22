@@ -2,11 +2,11 @@
 
 English | [简体中文](CONTRIBUTING.zh-CN.md)
 
-Thanks for your interest. kdev is in the design stage, so the most useful contributions right now are comments on the design and the conventions.
+Thanks for your interest. kdev is an early preview. The most useful contributions right now are trying it on a real project, reporting what breaks, and comments on the design and the conventions. Issues labeled [good first issue](https://github.com/kongxiaoan/kdev/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are a good place to start.
 
 ## Before you start
 
-- Read [docs/DESIGN.md](docs/DESIGN.md) and [docs/conventions/](docs/conventions/).
+- Read [docs/DESIGN.en.md](docs/DESIGN.en.md) and the [mobile conventions](docs/conventions/mobile.en.md).
 - For anything bigger than a typo, open an issue first and agree on the approach.
 - Changes to `docs/conventions/` change the rules for every kdev project. Explain why and what it affects.
 
@@ -48,8 +48,7 @@ Commits, pull requests, issues and comments must not carry AI or agent attributi
 ## Language
 
 - Code, identifiers and commit messages: English.
-- `README.md` and `README.zh-CN.md` must stay in sync. If you change one, change the other in the same pull request.
-- Design and convention docs are in Chinese for now. English versions are welcome.
+- Every document exists in English and Chinese. If you change one, change the other in the same pull request, and link to documents in the same language. `node scripts/check-docs.js` checks this, in CI too.
 
 ## Code of Conduct
 

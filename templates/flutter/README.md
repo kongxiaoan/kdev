@@ -1,5 +1,7 @@
 # @kongpingan/kdev-template-flutter
 
+English | [简体中文](https://github.com/kongxiaoan/kdev/blob/main/templates/flutter/README.zh-CN.md)
+
 The Flutter template for [kdev](https://github.com/kongxiaoan/kdev). `kdev create app` uses it to generate `apps/flutter`.
 
 ## What it generates
@@ -20,6 +22,7 @@ lib/
       home_ui_state.dart          HomeUiState
     domain/
       tip.dart                    Tip
+      get_tips_use_case.dart      GetTipsUseCase
       tip_repository.dart         TipRepository
     data/
       tip_dto.dart                TipDto
@@ -29,6 +32,7 @@ lib/
 test/
   features/home/
     presentation/home_view_model_test.dart   shows_tips_after_refresh, shows_error_when_load_fails
+    domain/get_tips_use_case_test.dart       hides_tips_without_body, sorts_tips_by_title
     data/tip_mapper_test.dart                maps_text_to_trimmed_body
     fakes/fake_tip_repository.dart           FakeTipRepository
 ```

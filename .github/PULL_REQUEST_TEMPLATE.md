@@ -13,5 +13,5 @@
 
 - [ ] The PR title follows Conventional Commits (it becomes the squash commit message)
 - [ ] If conventions changed: templates, checks and the generated AGENTS.md are updated in the same PR
-- [ ] If one README changed: the other language is updated too
+- [ ] If a document changed: the other language is updated too (`node scripts/check-docs.js` passes)
 - [ ] No AI / agent attribution in commits or this description

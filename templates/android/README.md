@@ -1,6 +1,8 @@
 # @kongpingan/kdev-template-android
 
-The Android template for [kdev](https://github.com/kongxiaoan/kdev). `kdev create app` renders it into `apps/android/`: a single-module Gradle project with Jetpack Compose, laid out by the [kdev mobile conventions](https://github.com/kongxiaoan/kdev/blob/main/docs/conventions/mobile.md).
+English | [简体中文](https://github.com/kongxiaoan/kdev/blob/main/templates/android/README.zh-CN.md)
+
+The Android template for [kdev](https://github.com/kongxiaoan/kdev). `kdev create app` renders it into `apps/android/`: a single-module Gradle project with Jetpack Compose, laid out by the [kdev mobile conventions](https://github.com/kongxiaoan/kdev/blob/main/docs/conventions/mobile.en.md).
 
 You normally don't install this package yourself; the kdev CLI downloads it.
 
@@ -16,10 +18,11 @@ apps/android/
     app/                             <Name>Application, MainActivity, AppContainer
     features/home/
       presentation/                  HomeScreen, HomeViewModel, HomeUiState
-      domain/                        Tip, TipRepository
+      domain/                        Tip, GetTipsUseCase, TipRepository
       data/                          TipDto, TipMapper, TipLocalDataSource, TipRepositoryImpl
   app/src/test/java/<app id path>/
     features/home/presentation/      HomeViewModelTest
+    features/home/domain/            GetTipsUseCaseTest
     features/home/data/              TipMapperTest
     features/home/fakes/             FakeTipRepository
     testing/                         MainDispatcherRule
@@ -27,7 +30,7 @@ apps/android/
 
 - **Sample feature `home`** (tier T3, all four roles end to end: `HomeScreen` → `HomeViewModel` → `GetTipsUseCase` → `TipRepository` → `TipLocalDataSource`): a list of tips read from a local data source, with loading, error (with retry) and list states. `GetTipsUseCase` holds the business rule (hide tips without a body, sort by title). The same feature, class names and test case ids exist in every kdev platform template.
 - **MVVM with StateFlow**: `HomeViewModel` extends `androidx.lifecycle.ViewModel` and exposes `uiState: StateFlow<HomeUiState>`; `HomeScreen` collects it with `collectAsStateWithLifecycle()`.
-- **Manual dependency injection**: `AppContainer` builds `TipLocalDataSource` → `TipRepositoryImpl` and exposes a `ViewModelProvider.Factory` for `HomeViewModel`. No Hilt.
+- **Manual dependency injection**: `AppContainer` builds `TipLocalDataSource` → `TipRepositoryImpl` → `GetTipsUseCase` and exposes a `ViewModelProvider.Factory` for `HomeViewModel`. No Hilt.
 - **Tests**: local JVM unit tests with JUnit 4, `kotlinx-coroutines-test` and a hand-written `FakeTipRepository`. No mocking framework.
 
 ## Requirements

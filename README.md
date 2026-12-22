@@ -25,7 +25,7 @@ npm install -g @kongpingan/kdev
 kdev create app
 ```
 
-> **Status: early preview (0.3).** `kdev create app`, `kdev module`, `kdev build`, `kdev where`, `kdev analyze`, `kdev spec check` and the MCP server work today. The other commands in `kdev --help` are planned and say so when you run them. Documentation: [kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/). Design: [docs/DESIGN.md](docs/DESIGN.md) (Chinese).
+> **Status: early preview (0.3).** `kdev create app`, `kdev module`, `kdev build`, `kdev where`, `kdev analyze`, `kdev spec check` and the MCP server work today. The other commands in `kdev --help` are planned and say so when you run them. Documentation: [kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/). Design: [docs/DESIGN.en.md](docs/DESIGN.en.md).
 
 ## Why
 
@@ -179,7 +179,7 @@ Skip the questions by passing flags: `kdev create app --name "My Shop" --app-id 
 - Platform code comes from template packages on npm (`@kongpingan/kdev-template-android`, `-ios`, `-flutter`, `-rn`), like Capacitor's native platform packages. From a source checkout, kdev uses the repo's `templates/` instead.
 - Flutter and React Native start from their official scaffolds (`flutter create`, React Native Community CLI), so those tools must be installed; iOS uses [XcodeGen](https://github.com/yonaskolb/XcodeGen) to generate the Xcode project.
 - Every project starts with a small `home` feature that shows the architecture end to end, with tests.
-- The SDK, toolchain and library versions each platform was created with are recorded in `kdev.json`. See [docs/VERSIONS.md](docs/VERSIONS.md) for the current choices.
+- The SDK, toolchain and library versions each platform was created with are recorded in `kdev.json`. See [docs/VERSIONS.en.md](docs/VERSIONS.en.md) for the current choices.
 
 ## Split into modules
 
@@ -278,7 +278,7 @@ Running `kdev` with no arguments starts a guided mode, so you don't need to reme
 - **Mobile:** three layers (presentation / domain / data) plus MVVM, folders split by feature, identical class names on every platform.
 - **Only the layers a feature needs:** tiers T0–T3. Layers can be left out, but never reordered or skipped over.
 
-Details: [architecture guide](docs/guide/architecture.md) · [mobile conventions](docs/conventions/mobile.md) (Chinese for now).
+Details: [architecture guide](docs/guide/architecture.md) · [mobile conventions](docs/conventions/mobile.en.md).
 
 ## Agent plugins
 

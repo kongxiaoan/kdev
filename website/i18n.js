@@ -131,5 +131,5 @@ window.KDEV_ZH = {
   "ver.kind.test": "测试",
 
   "foot.guide": "架构指南",
-  "foot.article": "长文（英文）：四端一套架构",
+  "foot.article": "长文：四端一套架构",
 };

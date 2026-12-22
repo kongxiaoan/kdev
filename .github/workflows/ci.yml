@@ -26,6 +26,8 @@ jobs:
         run: node scripts/build-site.js _site
       - name: Check docs/VERSIONS.md matches the templates
         run: node scripts/gen_versions.js --check
+      - name: Check docs are bilingual and links work
+        run: node scripts/check-docs.js
       - name: Smoke test
         run: node packages/cli/dist/index.js --version
       - name: Check package contents

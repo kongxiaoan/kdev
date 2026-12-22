@@ -1,6 +1,8 @@
 # 模板包约定
 
-`kdev create app` 生成项目时，各平台的代码来自 npm 上的模板包，做法和 Capacitor 的 `@capacitor/android`、`@capacitor/ios` 一样：模板单独发包、单独升级，CLI 只负责询问参数、下载模板、替换占位符、写到项目里。
+[English](TEMPLATES.en.md) | 简体中文
+
+`kdev create app` 生成项目时，各平台的代码来自 npm 上的模板包，做法和 Capacitor 的 `@capacitor/android`、`@capacitor/ios` 一样：模板单独发包，CLI 只负责询问参数、下载模板、替换占位符、写到项目里。
 
 | 平台 | npm 包 | 仓库目录 | 生成到 |
 |---|---|---|---|
@@ -13,10 +15,11 @@
 
 ```
 templates/<platform>/
-  package.json      name、version（和 CLI 同版本）、files: ["template.json", "files", "README.md"]
+  package.json      name、version（和 CLI 同版本）、files: ["template.json", "files", "module", "README.md"]
   template.json     模板描述，见第 2 节
-  README.md         这个模板生成了什么、需要什么工具
+  README.md         这个模板生成了什么、需要什么工具（README.zh-CN.md 是中文版）
   files/            要写进 apps/<platform>/ 的文件（覆盖层）
+  module/           模块骨架，见第 8 节
 ```
 
 ## 2. template.json
@@ -147,7 +150,7 @@ App ID 的规则（CLI 会校验）：至少两段，用 `.` 分隔，每段以�
 
 ## 7. 版本记录
 
-每个模板选定的 SDK、工具链、主要依赖的版本都要记下来，供以后在 admin 后台展示和说明。记录放在两个地方，内容必须一致：
+每个模板选定的 SDK、工具链、主要依赖的版本都要记下来，供以后展示和说明。记录放在两个地方，内容必须一致：
 
 1. **`template.json` 的 `versions` 数组**（机器读）。每一项：
 

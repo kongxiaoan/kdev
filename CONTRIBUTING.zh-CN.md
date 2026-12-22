@@ -2,11 +2,11 @@
 
 [English](CONTRIBUTING.md) | 简体中文
 
-感谢关注。kdev 目前处于设计阶段，现在最有用的贡献是对设计和约定提意见。
+感谢关注。kdev 是早期预览版。现在最有用的贡献是在真实项目里试用、反馈哪里出了问题，以及对设计和约定提意见。想动手的话，可以从标了 [good first issue](https://github.com/kongxiaoan/kdev/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) 的 issue 开始。
 
 ## 开始之前
 
-- 先读 [docs/DESIGN.md](docs/DESIGN.md) 和 [docs/conventions/](docs/conventions/)。
+- 先读 [docs/DESIGN.md](docs/DESIGN.md) 和[移动端约定](docs/conventions/mobile.md)。
 - 除了改错别字，都请先开 issue，对齐做法后再动手。
 - 改 `docs/conventions/` 就是改所有 kdev 项目的规则，请写清楚理由和影响。
 
@@ -48,9 +48,8 @@ commit、PR、issue 和评论里都不能带 AI 或 Agent 署名：不加 AI 工
 ## 语言
 
 - 代码、标识符、提交信息：英文。
-- `README.md` 和 `README.zh-CN.md` 要保持同步，改一份就在同一个 PR 里改另一份。
-- 设计和约定文档目前用中文，欢迎补英文版。
+- 所有文档都有中英文两份。改一份就在同一个 PR 里改另一份，链接也指向同一种语言的文档。`node scripts/check-docs.js` 会检查，CI 里也会跑。
 
 ## 行为准则
 
-本项目遵循[行为准则](CODE_OF_CONDUCT.md)。
+本项目遵循[行为准则](CODE_OF_CONDUCT.zh-CN.md)。
