@@ -10,6 +10,7 @@ kdev 的使用说明网站，源码在 `website/`，用 GitHub Pages 部署。
 | `website/i18n.js` | 中文文案。每个带 `data-i18n="key"` 的元素都要在这里有对应的 key |
 | `website/app.js` | 语言切换、主题切换、复制按钮、标签页、版本表 |
 | `website/styles.css` | 样式，浅色 / 深色两套 |
+| `website/blog/*.html` | 英文长文（可作为外部分享的落地页），复用 `styles.css`，只有英文 |
 | `scripts/build-site.js` | 构建到 `_site/`：复制 `website/`、`assets/` 里用到的图，并根据 `templates/*/template.json` 生成 `versions.json` |
 
 页面上的图都来自 `assets/`，版本表来自模板的 `template.json`，所以改图、改模板版本以后不用再手动改网站。

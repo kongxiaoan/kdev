@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One architecture for four mobile platforms — kdev</title>
+  <meta name="description" content="Keeping AI-written Android, iOS, Flutter and React Native code readable with one set of layers and identical class names, and an MCP server that makes coding agents plan before they write code.">
+  <link rel="canonical" href="https://kongxiaoan.github.io/kdev/blog/one-architecture.html">
+  <meta property="og:title" content="One architecture for four mobile platforms">
+  <meta property="og:description" content="Keeping AI-written Android, iOS, Flutter and React Native code readable with one set of layers and identical class names.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kongxiaoan.github.io/kdev/blog/one-architecture.html">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    try { const t = localStorage.getItem("kdev-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <style>
+    .article { max-width: 760px; margin: 0 auto; padding: 40px 16px 72px; line-height: 1.7; }
+    .article h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.2; margin: 0 0 8px; }
+    .article .byline { color: var(--muted); margin: 0 0 32px; }
+    .article h2 { margin-top: 40px; }
+    .article pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; }
+    .article code { font-family: var(--mono); font-size: 0.92em; }
+    .article :not(pre) > code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+    .article table { border-collapse: collapse; display: block; overflow-x: auto; margin: 16px 0; font-size: 14px; }
+    .article th, .article td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+    .article th { background: var(--bg-alt); }
+    .article .back { display: inline-block; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>kdev</span></a>
+      <div class="topbar-actions" style="margin-left: auto">
+        <a class="chip" href="https://github.com/kongxiaoan/kdev">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <article class="article">
+      <a class="back" href="../">← kdev documentation</a>
+      <h1>One architecture for four mobile platforms</h1>
+      <p class="byline">Keeping AI-written Android, iOS, Flutter and React Native code readable · December 2026</p>
+<p>AI coding agents made it cheap to ship the same feature on Android, iOS, Flutter and React Native. Language is no longer the barrier. Reading the result still is.</p>
+<p>Ask an agent for an &quot;order list&quot; on each platform and you tend to get four different shapes: an <code>OrderPresenter</code> on Android, an <code>OrdersManager</code> on iOS, an <code>OrderListBloc</code> in Flutter, and a component that fetches and holds state on its own in React Native. When the agent gets something wrong, a person has to learn each structure before fixing anything. A one-line change turns into four searches.</p>
+<p><a href="https://github.com/kongxiaoan/kdev">kdev</a> is an open source CLI (Apache-2.0) built around one idea: <strong>every platform gets the same layers and the same class names</strong>, so understanding one platform means you can read all of them.</p>
+<h2>One set of layers</h2>
+<pre><code>Screen → ViewModel → (UseCase) → Repository → DataSource
+</code></pre>
+<ul>
+<li><strong>presentation</strong>: the Screen and its ViewModel (state)</li>
+<li><strong>domain</strong>: entities, UseCases (business rules, optional) and Repository interfaces. It depends on nothing.</li>
+<li><strong>data</strong>: the Repository implementation, remote and local DataSources, DTOs and mappers</li>
+</ul>
+<p>The class suffix is the layer. <code>GetTipsUseCase</code> lives in <code>domain</code> on Android, iOS, Flutter and React Native alike.</p>
+<p>Layers are added only when a feature needs them:</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>When</th>
+<th>Layers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T0</td>
+<td>static screen</td>
+<td>Screen</td>
+</tr>
+<tr>
+<td>T1</td>
+<td>has state</td>
+<td>+ ViewModel</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>loads data</td>
+<td>+ Repository</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>has business rules</td>
+<td>+ UseCase</td>
+</tr>
+</tbody></table>
+<p>One rule: layers can be left out, but never reordered or skipped over. A list page with no business rules has no UseCase; its ViewModel talks to the Repository directly. That keeps simple screens simple, which is the usual objection to &quot;clean architecture everywhere&quot;.</p>
+<h2>The same map on every platform</h2>
+<p>The same feature, generated by kdev on each platform:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Android</th>
+<th>iOS</th>
+<th>Flutter</th>
+<th>React Native</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>presentation</td>
+<td><code>OrderListScreen.kt</code>, <code>OrderListViewModel.kt</code></td>
+<td><code>OrderListScreen.swift</code>, <code>OrderListViewModel.swift</code></td>
+<td><code>order_list_screen.dart</code>, <code>order_list_view_model.dart</code></td>
+<td><code>OrderListScreen.tsx</code>, <code>OrderListViewModel.ts</code></td>
+</tr>
+<tr>
+<td>domain</td>
+<td><code>OrderRepository.kt</code></td>
+<td><code>OrderRepository.swift</code></td>
+<td><code>order_repository.dart</code></td>
+<td><code>OrderRepository.ts</code></td>
+</tr>
+<tr>
+<td>data</td>
+<td><code>OrderRepositoryImpl.kt</code>, <code>OrderRemoteDataSource.kt</code></td>
+<td><code>OrderRepositoryImpl.swift</code>, <code>OrderRemoteDataSource.swift</code></td>
+<td><code>order_repository_impl.dart</code>, <code>order_remote_data_source.dart</code></td>
+<td><code>OrderRepositoryImpl.ts</code>, <code>OrderRemoteDataSource.ts</code></td>
+</tr>
+</tbody></table>
+<p>Dart files follow Dart&#39;s snake_case convention; the class names are identical. Tests mirror the source folders, down to <code>FakeOrderRepository</code>.</p>
+<p>kdev doesn&#39;t make Kotlin look like Swift. Each platform keeps its own idioms (Jetpack Compose, SwiftUI, Flutter widgets, React components). What&#39;s shared is the names, the layers and the direction of dependencies.</p>
+<h2>What the CLI does today</h2>
+<pre><code class="language-bash">npm install -g @kongpingan/kdev   # Node.js 22+
+kdev create app
+</code></pre>
+<ul>
+<li><strong><code>kdev create app</code></strong> asks a few questions and generates one platform or all four: Kotlin + Jetpack Compose, Swift + SwiftUI (via XcodeGen), Flutter (on top of <code>flutter create</code>) and React Native (on top of the community CLI). Every project starts with a small feature that runs through all layers, with tests. The SDK and library versions used are recorded in <code>kdev.json</code>.</li>
+<li><strong><code>kdev module create payment</code></strong> adds a build-level module on every platform and wires it in: a Gradle library, a Swift Package, a Dart package and a local npm package. Modules can be packed and added to another project.</li>
+<li><strong><code>kdev where GetTipsUseCase</code></strong> lists where a class or test case lives on each platform.</li>
+<li><strong><code>kdev build --platform all --release</code></strong> packages the apps with each platform&#39;s own tool (apk / aab / archive / ipa). Release builds use only your own signing. Android keys are passed to Gradle the way Android Studio does for signed builds, which also replaces the debug key that the Flutter and React Native scaffolds use for release builds by default.</li>
+</ul>
+<h2>Letting agents plan before they code</h2>
+<p>kdev ships an MCP server (<code>kdev mcp</code>) for Claude Code, Codex and other agents. The most useful part isn&#39;t scaffolding, it&#39;s slowing the agent down at the right moment:</p>
+<ol>
+<li>The agent calls <code>kdev_analyze_requirement</code> with the request, in your words.</li>
+<li>It gets back a brief: the architecture, this project&#39;s existing features and classes on every platform, code the request may touch, and a checklist (does this extend an existing feature? which tier? will there be more than one implementation later?).</li>
+<li>It writes a plan in a fixed format, and <code>kdev_validate_plan</code> checks it: tier vs. layers, UseCase justification, names, collisions with existing classes, cross-feature dependencies, test cases. It also returns the files to create on each platform.</li>
+<li>You approve the plan. Only then does the agent write code, one layer at a time, with test names that match across platforms.</li>
+</ol>
+<p>If the plan is wrong, you fix it at step 4, before any code exists. If the implementation is wrong, the failing test points at one layer.</p>
+<pre><code class="language-bash">claude mcp add --scope user kdev -- kdev mcp
+</code></pre>
+<p>kdev is listed on the <a href="https://registry.modelcontextprotocol.io">official MCP Registry</a> as <code>io.github.kongxiaoan/kdev</code> and on <a href="https://glama.ai/mcp/servers/kongxiaoan/kdev">Glama</a>, where you can try the tools in the browser.</p>
+<h2>Status</h2>
+<p>kdev is an early preview (0.3). <code>create app</code>, <code>module</code>, <code>build</code>, <code>where</code>, <code>analyze</code>, <code>spec check</code> and the MCP server work; commands like <code>check</code>, <code>related</code> and <code>run</code> are planned. iOS packaging is covered by tests of the generated commands but hasn&#39;t been run end to end on a Mac with Xcode yet.</p>
+<p>Feedback is the most useful thing right now, especially on two questions:</p>
+<ul>
+<li>Does a shared naming scheme across platforms help your team, or does it get in the way of platform idioms?</li>
+<li>How do you keep AI-written code readable when the same feature exists on more than one platform?</li>
+</ul>
+<p>GitHub: <a href="https://github.com/kongxiaoan/kdev">https://github.com/kongxiaoan/kdev</a> · Docs: <a href="https://kongxiaoan.github.io/kdev/">https://kongxiaoan.github.io/kdev/</a></p>
+
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>kdev · Apache-2.0</span>
+      <span class="footer-links">
+        <a href="https://github.com/kongxiaoan/kdev">GitHub</a>
+        <a href="https://www.npmjs.com/package/@kongpingan/kdev">npm</a>
+        <a href="../">Docs</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
