@@ -1,10 +1,12 @@
 # @kongpingan/kdev-template-ios
 
+English | [简体中文](https://github.com/kongxiaoan/kdev/blob/main/templates/ios/README.zh-CN.md)
+
 The iOS template for [kdev](https://github.com/kongxiaoan/kdev). `kdev create app` writes it to `apps/ios/` and then runs `xcodegen generate` to create the Xcode project.
 
 ## What it generates
 
-A SwiftUI app laid out by the [kdev mobile conventions](https://github.com/kongxiaoan/kdev/blob/main/docs/conventions/mobile.md): three layers (presentation, domain, data) with MVVM, and the same class names as the Android, Flutter and React Native templates.
+A SwiftUI app laid out by the [kdev mobile conventions](https://github.com/kongxiaoan/kdev/blob/main/docs/conventions/mobile.en.md): three layers (presentation, domain, data) with MVVM, and the same class names as the Android, Flutter and React Native templates.
 
 ```
 apps/ios/
@@ -13,12 +15,13 @@ apps/ios/
     app/                           <App>App (@main), AppContainer (hand-written DI)
     features/home/
       presentation/                HomeScreen, HomeViewModel, HomeUiState
-      domain/                      Tip, TipRepository
+      domain/                      Tip, GetTipsUseCase, TipRepository
       data/                        TipDto, TipMapper, TipLocalDataSource, TipRepositoryImpl
     Assets.xcassets/               AppIcon, AccentColor
   <App>Tests/
     features/home/
       presentation/                HomeViewModelTest
+      domain/                      GetTipsUseCaseTest
       data/                        TipMapperTest
       fakes/                       FakeTipRepository
 ```

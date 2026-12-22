@@ -414,7 +414,7 @@ class OrderListViewModelTest {
 
 Fakes aren't only for tests: while the backend isn't ready, turn on `useFake` in `AppContainer` and the UI runs anyway.
 
-The test name `shows_orders_after_refresh` is the case id from the spec, and every platform's test uses the same name. That's why `kdev test shows_orders_after_refresh` can run just this case on all platforms. See the naming rules in [mobile conventions, section 8](../conventions/mobile.md#8-测试) (Chinese).
+The test name `shows_orders_after_refresh` is the case id from the spec, and every platform's test uses the same name. That's why `kdev test shows_orders_after_refresh` can run just this case on all platforms. See the naming rules in [mobile conventions, section 8](../conventions/mobile.en.md#8-tests).
 
 ## 9. The design principles behind it
 
@@ -493,5 +493,5 @@ Yes. The Mapper insulates you from API changes; see section 6.
 
 Read next:
 
-- [Mobile conventions](../conventions/mobile.md) (Chinese): the full naming table, folder structure and per-platform defaults.
-- [kdev design](../DESIGN.md) (Chinese): how the commands, templates, agent and checker work around this architecture.
+- [Mobile conventions](../conventions/mobile.en.md): the full naming table, folder structure and per-platform defaults.
+- [kdev design](../DESIGN.en.md): how the commands, templates, agent and checker work around this architecture.

@@ -16,7 +16,7 @@ Without a global install, replace `kdev mcp` below with `npx -y @kongpingan/kdev
 
 `kdev mcp config <client>` prints the setup for `claude`, `codex`, `deepseek`, `workbuddy` or `generic`. kdev never edits those tools' config files itself.
 
-**Claude Code**
+### Claude Code
 
 ```bash
 claude mcp add --scope user kdev -- kdev mcp
@@ -24,7 +24,7 @@ claude mcp add --scope user kdev -- kdev mcp
 
 Projects created by kdev ship a `.mcp.json`, so Claude Code offers to enable kdev when you open them.
 
-**Codex**
+### Codex
 
 ```bash
 codex mcp add kdev -- kdev mcp
@@ -38,7 +38,9 @@ command = "kdev"
 args = ["mcp"]
 ```
 
-**DeepSeek Harness (dsh)**: save as `kdev.cordis.yml` and run `dsh web --patch "$PWD/kdev.cordis.yml"`. To keep it, merge the `insert` into `$DSH_HOME/cordis.patch.yml` (don't overwrite that file).
+### DeepSeek Harness (dsh)
+
+Save this as `kdev.cordis.yml` and run `dsh web --patch "$PWD/kdev.cordis.yml"`. To keep it, merge the `insert` into `$DSH_HOME/cordis.patch.yml` (don't overwrite that file).
 
 ```yaml
 - insert:
@@ -53,13 +55,17 @@ args = ["mcp"]
         cwd: !!js process.cwd()
 ```
 
-**WorkBuddy**: add an entry under `mcpServers` in `~/.workbuddy/.mcp.json` (keep the existing ones) and restart WorkBuddy:
+### WorkBuddy
+
+Add an entry under `mcpServers` in `~/.workbuddy/.mcp.json` (keep the existing ones) and restart WorkBuddy:
 
 ```json
 { "mcpServers": { "kdev": { "command": "kdev", "args": ["mcp"] } } }
 ```
 
-**Anything else**: most clients take the same `command` + `args`; see `kdev mcp config generic`.
+### Other MCP clients
+
+Most clients take the same `command` + `args`; see `kdev mcp config generic`.
 
 ## Tools
 

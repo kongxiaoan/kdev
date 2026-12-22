@@ -1,8 +1,10 @@
 # 模板版本清单
 
+[English](VERSIONS.en.md) | 简体中文
+
 <!-- 由 scripts/gen_versions.js 根据 templates/*/template.json 生成，不要手改。 -->
 
-kdev 每个平台模板选定的 SDK、工具链和依赖版本。生成项目时，这些记录会原样写进项目的 `kdev.json`。字段含义见 [TEMPLATES.md 第 7 节](TEMPLATES.md#7-版本记录)。
+kdev 每个平台模板选定的 SDK、工具链和依赖版本。生成项目时，这些记录会原样写进项目的 `kdev.json`。字段含义见 [TEMPLATES.md 第 7 节](TEMPLATES.md#7-版本记录)。选择理由直接取自 `template.json`，统一用英文。
 
 ## Android
 

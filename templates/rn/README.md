@@ -1,5 +1,7 @@
 # @kongpingan/kdev-template-rn
 
+English | [简体中文](https://github.com/kongxiaoan/kdev/blob/main/templates/rn/README.zh-CN.md)
+
 The React Native template for `kdev create app`. It generates `apps/rn`: an app created by the official React Native Community CLI, with kdev's three-layer MVVM structure and the `home` sample feature on top. The sample shows the full flow `HomeScreen` → `useHomeViewModel` → `GetTipsUseCase` → `TipRepository` → `TipLocalDataSource`; `GetTipsUseCase` holds the business rule (hide tips without a body, sort by title).
 
 ## What it generates
@@ -22,10 +24,11 @@ The React Native template for `kdev create app`. It generates `apps/rn`: an app 
    src/app/AppContainer.ts         hand-written dependency injection
    src/features/home/
      presentation/  HomeScreen.tsx, HomeViewModel.ts (useHomeViewModel), HomeUiState.ts
-     domain/        Tip.ts, TipRepository.ts
+     domain/        Tip.ts, GetTipsUseCase.ts, TipRepository.ts
      data/          TipDto.ts, TipMapper.ts, TipLocalDataSource.ts, TipRepositoryImpl.ts
    __tests__/features/home/
      presentation/  HomeViewModel.test.ts   shows_tips_after_refresh, shows_error_when_load_fails
+     domain/        GetTipsUseCase.test.ts  hides_tips_without_body, sorts_tips_by_title
      data/          TipMapper.test.ts       maps_text_to_trimmed_body
      fakes/         FakeTipRepository.ts
    ```
@@ -34,7 +37,7 @@ The React Native template for `kdev create app`. It generates `apps/rn`: an app 
 
 4. **`package.json` merge:** adds `@testing-library/react-native` and its peer `test-renderer` as dev dependencies, used to test the `useHomeViewModel` hook.
 
-In React Native the ViewModel is a hook, so it is named `useHomeViewModel`; the file is still `HomeViewModel.ts`. A hook can only run inside a component, so `AppContainer` provides the ViewModel's dependency (`tipRepository`) and `App.tsx` calls `useHomeViewModel(container.tipRepository)` and passes the result to `HomeScreen`.
+In React Native the ViewModel is a hook, so it is named `useHomeViewModel`; the file is still `HomeViewModel.ts`. A hook can only run inside a component, so `AppContainer` provides the ViewModel's dependency (`getTipsUseCase`) and `App.tsx` calls `useHomeViewModel(container.getTipsUseCase)` and passes the result to `HomeScreen`.
 
 The default Jest `testMatch` treats every file under `__tests__/` as a test, which would run `fakes/FakeTipRepository.ts`. The overlay's `jest.config.js` limits tests to `__tests__/**/*.test.[jt]s(x)`.
 

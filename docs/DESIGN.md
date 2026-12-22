@@ -1,5 +1,9 @@
 # kdev 设计
 
+[English](DESIGN.en.md) | 简体中文
+
+> 本文写的是目标设计。现在哪些能用，看 [README](../README.zh-CN.md) 开头的状态说明。和 [TEMPLATES.md](TEMPLATES.md)、[MCP.md](MCP.md) 不一致的地方，以那两份为准，它们写的是实际实现。
+
 ## 0. 要解决的问题
 
 | 痛点 | 现状 | kdev 的做法 |
@@ -44,7 +48,7 @@ kdev 包括四样东西：**一套架构约定、一个生成器、一个检查�
 
 | 命令 | 作用 |
 |---|---|
-| `kdev create app` | 创建多端移动项目：输入项目名、包名，选平台 |
+| `kdev create app` | 创建多端移动项目：输入项目名、包名，选平台（已实现） |
 | `kdev upgrade` | 把项目迁移到新版本的模板和约定 |
 
 **结构**
@@ -53,9 +57,9 @@ kdev 包括四样东西：**一套架构约定、一个生成器、一个检查�
 |---|---|
 | `kdev module create <name>` | 新建一个工程级模块，所有平台同时建，并接入各平台的构建（已实现，见 [TEMPLATES.md 第 8 节](TEMPLATES.md#8-模块kdev-module)） |
 | `kdev module pack <name>` | 把模块打成可共享的模块包（已实现） |
-| `kdev module add <source>` | 引入已有模块：来源可以是 npm 包、git 地址或本地路径 |
-| `kdev module remove <name>` | 移除模块，并清理注册代码 |
-| `kdev module list` | 列出模块和它们之间的依赖 |
+| `kdev module add <source>` | 引入已有模块：来源可以是 npm 包、git 地址或本地路径（已实现） |
+| `kdev module remove <name>` | 移除模块，并清理注册代码（已实现） |
+| `kdev module list` | 列出模块和它们在各平台的位置（已实现） |
 | `kdev add feature <name>` | 在模块里新增功能目录和 spec |
 | `kdev add screen\|usecase\|repository <name>` | 在已有功能里加一个角色，所有平台同时加 |
 | `kdev apply <spec>` | 按 spec 在每个平台生成骨架（只增不删，冲突时停下） |
@@ -67,7 +71,7 @@ kdev 包括四样东西：**一套架构约定、一个生成器、一个检查�
 | `kdev devices` | 列出连着的真机和可用的模拟器（iOS、Android 都列） |
 | `kdev run [--device <id>] [--platform ios\|android]` | 编译、安装到手机或模拟器上并启动 |
 | `kdev install <包文件>` | 把已有的 apk / aab / ipa 装到手机上 |
-| `kdev build [--release]` | 打包 |
+| `kdev build [--release]` | 打包（已实现） |
 | `kdev publish --channel <渠道>` | 发布：TestFlight、App Store、Google Play 内测轨道、Firebase App Distribution、蒲公英等 |
 
 **约定与 AI**
@@ -77,12 +81,12 @@ kdev 包括四样东西：**一套架构约定、一个生成器、一个检查�
 | `kdev plan "<需求>"` | Agent 根据需求输出级别、结构和命名，确认后生成 |
 | `kdev analyze "<需求>"` | 打印需求分析材料（架构简介、现有项目、相关代码、分析步骤、方案格式），MCP 里是 `kdev_analyze_requirement`（已实现） |
 | `kdev spec check <文件>` | 检查功能 spec / 分析方案，并按平台列出要新建和修改的文件，MCP 里是 `kdev_validate_plan`（已实现） |
-| `kdev where <类名或测试用例 id>` | 列出它在各平台的文件位置和所在层 |
+| `kdev where <类名或测试用例 id>` | 列出它在各平台的文件位置和所在层（已实现） |
 | `kdev related <文件或类名>` | 列出它的调用链（Screen → ViewModel → UseCase → Repository → DataSource）中的上下游，以及对应的测试 |
 | `kdev test [<类名>\|<用例 id>] [--platform]` | 只跑某个类或某条用例在各平台的测试 |
 | `kdev check` | 检查分层、命名、依赖方向，以及代码和 spec 是否一致 |
 | `kdev mcp` | 启动 MCP server，把以上能力提供给任意 Agent（已实现第一批工具，见 [MCP.md](MCP.md)） |
-| `kdev mcp config <client>` | 打印 Claude Code、Codex、DeepSeek Harness、WorkBuddy 等客户端的接入配置 |
+| `kdev mcp config <client>` | 打印 Claude Code、Codex、DeepSeek Harness、WorkBuddy 等客户端的接入配置（已实现） |
 
 **环境**
 
@@ -93,14 +97,14 @@ kdev 包括四样东西：**一套架构约定、一个生成器、一个检查�
 
 ### 2.3 在项目的哪一级运行
 
-所有针对已有项目的命令（`module`、`add`、`apply`、`where`、`related`、`check`、`test`、`analyze`、`spec check`、`upgrade`、MCP 工具），都可以在 `kdev.json` 所在目录或它下面的任意子目录里运行。kdev 会向上找到 `kdev.json`，所有路径都以那一级为准，和当前所在的目录无关。在项目之外运行时，会提示需要进入项目。
+所有针对已有项目的命令（`module`、`build`、`add`、`apply`、`where`、`related`、`check`、`test`、`analyze`、`spec check`、`upgrade`、MCP 工具），都可以在 `kdev.json` 所在目录或它下面的任意子目录里运行。kdev 会向上找到 `kdev.json`，所有路径都以那一级为准，和当前所在的目录无关。在项目之外运行时，会提示需要进入项目。
 
 不管选了几个平台，生成的项目根目录结构都一样：`AGENTS.md`、`CLAUDE.md`、`README.md`、`.gitignore`、`.mcp.json`、`kdev.json`、`spec/`、`apps/<platform>/`。
 
 ### 2.4 功能（feature）和模块（module）的区别
 
 - **feature** 是目录级的：`features/order/`，同一个工程里按功能分目录。
-- **module** 是工程级的：Android 的 Gradle module、iOS 的 Swift Package、Flutter 的 Dart package、RN 的 workspace package。一个 module 可以包含多个 feature。
+- **module** 是工程级的：Android 的 Gradle module、iOS 的 Swift Package、Flutter 的 Dart package、RN 的本地包。一个 module 可以包含多个 feature。
 
 小项目只有一个 app module，按 feature 分目录就够了。项目变大、需要多人并行或复用时，再拆出 module。分级的思路和分层一样：按需拆，不预先拆。
 
@@ -127,13 +131,9 @@ shop/
 
 ### 4.1 分发
 
-每个模板是一个 npm 包，比如 `@kdev/template-android`。包里有：
+每个模板是一个 npm 包，比如 `@kongpingan/kdev-template-android`。包里有 `template.json`（模板描述和版本记录）和 `files/`（要写入的文件，带占位符），具体格式见 [TEMPLATES.md](TEMPLATES.md)。给 `kdev upgrade` 用的迁移脚本在计划中。
 
-- `template.json`：参数（项目名、包名……）、模板版本、对应的约定版本；
-- `files/`：模板文件，变量用 `{{ name | pascal }}` 这种写法，可用的转换有 `pascal`、`camel`、`snake`、`kebab`，以及包名转路径的 `pkgpath`；
-- `migrations/`：给 `kdev upgrade` 用的迁移脚本。
-
-公司可以发布自己的模板（`kdev create app --template @acme/kdev-template-android`），只要通过约定检查就行。这是开源后让各公司按自己的需要改的主要方式。
+以后公司可以发布自己的模板（`kdev create app --template @acme/kdev-template-android`，计划中），只要通过约定检查就行。这是让各公司按自己的需要改的主要方式。
 
 ### 4.2 各平台生成策略
 
@@ -148,7 +148,7 @@ shop/
 
 ### 4.3 质量保证
 
-每天在 CI 里用每个模板生成一个项目，在各平台编译并跑测试。模板编译不过就不发布。
+目标：每天在 CI 里用每个模板生成一个项目，在各平台编译并跑测试。模板编译不过就不发布。
 
 ## 5. Agent
 
@@ -182,9 +182,9 @@ spec 写入 spec/features/order.yaml
 
 ### 5.3 提供方式
 
-1. **`kdev mcp`（核心）**：提供 `kdev_conventions`、`kdev_plan_validate`、`kdev_apply`、`kdev_where`、`kdev_check`、`kdev_module`、`kdev_run` 等工具。用户已有的 Agent 直接调，不用另配 API key。
+1. **`kdev mcp`（核心）**：用户已有的 Agent 直接调这些工具，不用另配 API key。现有工具见 [MCP.md](MCP.md)。
 2. **各 Agent 的插件**（见 5.4）：把 MCP、命令和技能打包成各家的插件格式，装上就能用。
-3. **生成到项目里的 `AGENTS.md`**：从约定文档派生，告诉任何 AI 分层规则、分级规则、命名表，以及「新增功能前先跑 `kdev plan` 或调 MCP」。没装插件的 Agent 也能看懂。
+3. **生成到项目里的 `AGENTS.md`**：从约定文档派生，告诉任何 AI 分层规则、分级规则、命名表，以及新增功能前要先做需求分析。没装插件的 Agent 也能看懂。
 4. **`kdev plan` 内置**：给不用编码 Agent 的人。用户在配置里填自己的模型和 key，模型提供方不写死。
 
 ### 5.4 Agent 插件
@@ -242,7 +242,7 @@ spec 写入 spec/features/order.yaml
 - TypeScript，编译成 CommonJS；命令行框架用 [Commander.js](https://github.com/tj/commander.js) 14（CommonJS 版本。Commander 15 起只提供 ESM）。
 - Node.js 22 以上，pnpm monorepo。
 - npm 包名 `@kongpingan/kdev`，命令名 `kdev`。发布流程见 [RELEASING.md](RELEASING.md)。
-- 目前只有 `packages/cli` 一个包，所有命令都已注册但还没实现。下面其他包等到需要时再拆出来。
+- 目前只有 `packages/cli` 一个包，下面其他包等到需要时再拆出来。
 - 计划中的包划分：
   - `packages/cli`：命令入口
   - `packages/core`：约定模型、spec、命名转换、模板渲染
@@ -252,29 +252,26 @@ spec 写入 spec/features/order.yaml
   - `packages/device`：设备发现、安装、启动（封装 adb、devicectl、模拟器）
   - `packages/publish`：打包和各发布渠道
   - `plugins/*`：各 Agent 的插件（claude-code、codex、cursor……）
-  - `templates/*`：各平台的项目模板和模块模板
-- 版本发布：用 changesets 管理版本和 CHANGELOG；CLI、插件、模板分别有自己的版本号。
-- 约定本身（层、角色、后缀、动词表、分级规则）写成一份机器可读的定义，放在 `packages/core/conventions`。生成器、检查器、AGENTS.md 都从这份定义派生，保证三者说的是同一套规则。
+- `templates/*` 放各平台的项目模板和模块模板。CLI 和四个模板用同一个版本号，一起发布。
+- 约定本身（层、角色、后缀、动词表、分级规则）也有一份机器可读的定义，现在在 `packages/cli/src/lib/conventions.ts`。生成器、检查器、AGENTS.md 都应从它派生，保证三者说的是同一套规则。
 
 ## 9. 路线图
 
 | 阶段 | 内容 |
 |---|---|
-| M0 | 约定文档定稿（当前） |
+| M0 | 约定文档定稿 |
 | M1 | core + Android、iOS 模板 + `create app`、`add`、`where`、`related`、`doctor`、`devices`、`run` |
 | M2 | Flutter、RN 模板 + `module` + spec（含测试用例）+ `apply` + `check` + `test` |
 | M3 | `plan` + `kdev mcp` + 生成 AGENTS.md + Claude Code 插件 |
 | M4 | 其他 Agent 插件 + `build`、`publish` |
 | M5 | `upgrade` |
 
-`doctor`、`devices`、`run` 放在 M1：普通用户第一次就要用到它们，而且这几个命令最容易让人感觉到 kdev 好用。
-
-先做两个平台，把约定在真实代码里验证一遍，再推到四个平台。约定改起来比模板便宜，越早用真实代码检验越好。
+实际推进没有严格按阶段走。截至 0.3 已完成：`create app` 和四个平台的模板、`module`、`build`、`where`、`analyze`、`spec check`、`kdev mcp`、生成 AGENTS.md。
 
 ## 10. 待定事项
 
 1. ~~**npm 包名。**~~ 已定：`kdev` 被别人占用，改用 `@kongpingan/kdev`，命令名仍然是 `kdev`。
 2. **生成代码的许可。** kdev 本身用 Apache-2.0。按 Apache-2.0，从模板生成的代码严格来说也带着这个协议。建议把 `templates/` 单独声明为 0BSD 或 MIT-0，让生成的代码归用户、不带任何义务。
 3. **Flutter 状态管理。** 默认用 `ChangeNotifier` 最贴近 MVVM；Riverpod 或 Bloc 社区更常用，可以作为备选模板。
-4. **仓库归属。** 目前建在个人账号下（私有）。以后要不要转到组织下，以什么名义开源，需要决定。
-5. **设计文档的语言。** README 和 CONTRIBUTING 已经是中英双语；设计和约定文档目前只有中文。公开发布前要补英文版，或者改成英文为主、中文为辅。
+4. **仓库归属。** 目前公开在个人账号下。以后要不要转到组织下，还没定。
+5. ~~**设计文档的语言。**~~ 已定：所有文档都有中英文两份，由 CI 检查。

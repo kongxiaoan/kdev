@@ -4,7 +4,7 @@ This file is for AI agents and people working in the kdev repository.
 
 ## Status
 
-Early preview (0.3). Implemented: `create app`, `module`, `build`, `where`, `analyze`, `spec check` and `mcp`. Every other command is registered in `packages/cli` but still a placeholder that reports "not implemented yet". Read `docs/DESIGN.md` first, then `docs/conventions/`.
+Early preview (0.3). Implemented: `create app`, `module`, `build`, `where`, `analyze`, `spec check` and `mcp`. Every other command is registered in `packages/cli` but still a placeholder that reports "not implemented yet". Read `docs/DESIGN.en.md` first, then `docs/conventions/mobile.en.md`.
 
 Build: `pnpm install && pnpm build`; run: `pnpm kdev --help`. Releasing: `docs/RELEASING.md`.
 
@@ -28,7 +28,7 @@ Never add AI or agent attribution anywhere: no `Co-Authored-By` lines for AI too
 
 - Code, identifiers and commit messages: English.
 - `README.md` / `README.zh-CN.md` and `CONTRIBUTING.md` / `CONTRIBUTING.zh-CN.md` must stay in sync; change both in the same PR.
-- Design and convention docs are in Chinese for now. The architecture guide (`docs/guide/`) is bilingual and must stay in sync, like the READMEs.
+- Every document exists in English and Chinese: `X.md` + `X.zh-CN.md`, or `X.en.md` + `X.md` in `docs/`. Change both in the same PR, and link to the same language. `node scripts/check-docs.js` (run in CI) fails on a missing translation, different section structure, a broken link or a link to the wrong language. Exceptions, English only: AGENTS.md / CLAUDE.md files and files copied into generated projects.
 
 ## Templates and versions
 

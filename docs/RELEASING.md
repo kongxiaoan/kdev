@@ -1,5 +1,7 @@
 # 发布到 npm
 
+[English](RELEASING.en.md) | 简体中文
+
 本文写给维护者。发布由 GitHub Actions 完成（`.github/workflows/release.yml`），本机不需要登录 npm。
 
 ## 包
@@ -68,7 +70,7 @@ token 不能写进仓库、`.npmrc`、日志或任何提交里。
 打包时（`prepack`）`scripts/prepare-package.js` 会把仓库根目录的英文 `README.md`、`LICENSE` 和 `assets/` 下的图片复制进包里，并改写 README 里的相对链接：
 
 - 图片改成 jsDelivr 地址，从同一版本的 npm 包里取，所以 GitHub 仓库是否公开都能显示。
-- 其他链接改成 GitHub 上对应版本 tag 的地址。仓库公开之前，别人点这些链接会看到 404。
+- 其他链接改成 GitHub 上对应版本 tag 的地址。
 
 不要手动编辑 `packages/cli/README.md`，它每次打包都会重新生成，也不进 git。
 
