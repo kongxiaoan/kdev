@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.kongxiaoan/kdev",
   "title": "kdev",
-  "description": "One architecture for Android, iOS, Flutter and React Native, with tools for coding agents.",
+  "description": "Know one mobile platform, build them all with AI, and stay in charge of the code.",
   "websiteUrl": "https://kongxiaoan.github.io/kdev/",
   "repository": {
     "url": "https://github.com/kongxiaoan/kdev",

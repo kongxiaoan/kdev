@@ -2,6 +2,15 @@
 
 This file is for AI agents and people working in the kdev repository.
 
+## Mission
+
+kdev solves one problem: **in the age of agents, one person who knows one platform, working with AI, builds every mobile platform and stays in charge of where the business logic and the code are going.**
+
+The line to use: "Know one platform. Build them all with AI. Stay in charge." In Chinese: 「会一端，就能带着 AI 做完所有移动端。业务和代码往哪走，始终你说了算。」
+
+- Everything written for the outside (READMEs, website, release notes, package descriptions, articles, posts) starts from this problem: agents write more code than a person can review. One architecture is how people keep understanding, finding and steering it. Identical class names are a means, never the headline.
+- Features are measured against it too. If something doesn't help one person understand, find or steer the code, leave it out for now.
+
 ## Status
 
 Early preview (0.3). Implemented: `create app`, `module`, `build`, `where`, `analyze`, `spec check` and `mcp`. Every other command is registered in `packages/cli` but still a placeholder that reports "not implemented yet". Read `docs/DESIGN.en.md` first, then `docs/conventions/mobile.en.md`.

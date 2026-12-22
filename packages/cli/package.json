@@ -2,7 +2,7 @@
   "name": "@kongpingan/kdev",
   "version": "0.3.2",
   "mcpName": "io.github.kongxiaoan/kdev",
-  "description": "One architecture for every mobile project: scaffolding, checks and agent tools for iOS, Android, Flutter and React Native.",
+  "description": "Know one platform. Build them all with AI. Stay in charge. One architecture for Android, iOS, Flutter and React Native: a CLI for you, an MCP server for your agent.",
   "license": "Apache-2.0",
   "type": "commonjs",
   "bin": {

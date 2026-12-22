@@ -4,7 +4,9 @@ English | [简体中文](DESIGN.md)
 
 > This document describes the target design. For what works today, see the status at the top of the [README](../README.md). Where it differs from [TEMPLATES.en.md](TEMPLATES.en.md) or [MCP.en.md](MCP.en.md), those two describe the actual implementation.
 
-## 0. The problems to solve
+## 0. The problem to solve
+
+One person who knows one platform, working with AI, builds every mobile platform and stays in charge of where the business logic and the code are going. Agents write more code than people can review, so this is broken down into three things: understand it, find it, steer it.
 
 | Pain point | Today | What kdev does |
 |---|---|---|
@@ -12,7 +14,7 @@ English | [简体中文](DESIGN.md)
 | 2. The same feature is written in a different style on each platform | A small manual fix means searching and guessing on each platform separately | The same feature lands in classes with the same names, in the same layer, on every platform; `kdev where` lists all the locations |
 | 3. The AI sets the pace | The AI writes a large chunk at once; nobody knows which step went wrong or where to start reading | Decide the structure and write the test cases first, then implement layer by layer (see section 6); `kdev related` finds upstream, downstream and tests from any file |
 
-Every design decision has to trace back to one of these three. Features that don't are left out for now.
+Shared layers and names are the means, not the goal. Every design decision has to trace back to one of these three. Features that don't are left out for now.
 
 ## 1. Positioning
 

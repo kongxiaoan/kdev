@@ -10,19 +10,19 @@ window.KDEV_ZH = {
   "ui.ready": "可用",
   "ui.planned": "规划中",
 
-  "hero.title": "让每一个移动端 App 用同一套架构",
-  "hero.lead": "kdev 生成 Android、iOS、Flutter、React Native 项目，各平台分层一致、类名一致，并把规则、项目上下文和工具交给 AI Agent，让代码一直保持这个样子。",
+  "hero.title": "会一端，就能带着 AI 做完所有移动端",
+  "hero.lead": "业务和代码往哪走，始终你说了算。Agent 能帮你写完其他端，kdev 让它在每一端都按你熟悉的架构来写，这样你就能 review 所有平台、定位任何一处代码、决定下一步往哪走。",
   "hero.cta": "创建第一个 App",
   "hero.cta2": "安装 MCP server",
-  "hero.status": "早期阶段：<code>create app</code>、<code>where</code>、<code>analyze</code> 和 MCP server 已经可用，其他命令在规划中。",
+  "hero.status": "早期预览：<code>create app</code>、<code>module</code>、<code>build</code>、<code>where</code>、<code>analyze</code> 和 MCP server 已经可用，其他命令在规划中。",
 
-  "why.title": "为什么需要 kdev",
-  "why.1.title": "语言不再是门槛，但人还是很难及时接手另一端",
-  "why.1.body": "有了 AI，Android 开发者也能交付 iOS 功能。可一旦 AI 写错、需要人介入，面对的是一套陌生的结构。kdev 让所有平台分层一致、命名一致：看懂一端，就能看懂所有端。",
-  "why.2.title": "同一个需求，AI 在不同端写成两种风格",
-  "why.2.body": "做一处小的人工修改，就得在每一端分别找。kdev 让同一个需求在每一端都落到同名的类、同一层，<code>kdev where</code> 一条命令全部找到。",
-  "why.3.title": "节奏由你掌控，而不是被 AI 牵着走",
-  "why.3.body": "先分析需求、定结构、设计测试用例，再一层一层实现。哪一步不满意，你清楚该打开哪个文件。",
+  "why.title": "代码越来越多，你还 hold 得住吗？",
+  "why.1.title": "看得懂：用你熟悉的架构来 review",
+  "why.1.body": "Agent 能替 Android 开发者交付 iOS 功能，但开发者很难 review 它。用 kdev，每一端都是你已经熟悉的分层：语言可以不熟，你仍然知道每个类负责什么、业务规则在哪。",
+  "why.2.title": "找得到：一条命令，定位到所有端",
+  "why.2.body": "<code>kdev where OrderListViewModel</code> 列出这个类在每个平台的位置，测试用例也能这样找。你和 Agent 都清楚该打开哪个文件。",
+  "why.3.title": "定得住：方向由你定，Agent 照着做",
+  "why.3.body": "Agent 先结合现有项目写出方案，kdev 对照架构检查，你确认之后才写代码。",
 
   "start.title": "快速开始",
   "start.sub": "需要 Node.js 22 或更高版本。Android 需要 JDK 和 Android SDK；iOS 需要 Xcode 和 XcodeGen；Flutter 和 React Native 需要各自的命令行工具。",
@@ -131,5 +131,5 @@ window.KDEV_ZH = {
   "ver.kind.test": "测试",
 
   "foot.guide": "架构指南",
-  "foot.article": "长文：四端一套架构",
+  "foot.article": "长文：会一端，就能带着 AI 做完所有移动端",
 };

@@ -4,7 +4,7 @@
 
 # kdev
 
-**One developer + AI, every mobile platform. You stay in charge of the business logic and the code.**
+**Know one platform. Build them all with AI. Stay in charge.**
 
 English | [简体中文](README.zh-CN.md)
 
