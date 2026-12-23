@@ -17,9 +17,11 @@ English | [简体中文](README.zh-CN.md)
 
 </div>
 
-You know one platform well, and an agent can write the others for you. The hard part comes after: as the code piles up, can you still understand it and steer it?
+You know one platform, and an agent can write the rest. But once it's done, you can barely read anything outside your own platform. Even your own gets hard to follow when the agent writes a lot of code with no structure. The code keeps growing. Can you still read it, and still control it?
 
-kdev has agents follow one architecture on Android, iOS, Flutter and React Native, so you can use the architecture you already know to review every platform, find any piece of code and decide where it goes next. It is an MCP server for agents such as Claude Code and Codex, and a CLI for you.
+kdev gives the agent a structure to follow. Android, iOS, Flutter and React Native all use the same layers: the three layers + MVVM you probably use already. On any platform, you know what each class does and where to look. For a new feature, the agent shows you its plan first and writes code only after you say yes.
+
+Agents use the MCP server (Claude Code, Codex, Cursor and others). You use the command line.
 
 <p align="center"><img src="https://raw.githubusercontent.com/kongxiaoan/kdev/main/docs/media/demo.gif" width="900" alt="Terminal demo: kdev create app makes Android, iOS, Flutter and React Native apps; kdev where finds HomeViewModel and GetTipsUseCase on all four; kdev module create payment adds a module on every platform; kdev build packages the Android app"></p>
 

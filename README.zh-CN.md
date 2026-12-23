@@ -17,9 +17,11 @@
 
 </div>
 
-你只熟悉一端，Agent 能帮你写完其他端。难的是写完以后：代码越来越多，你还看得懂、管得住吗？
+你只熟悉一端，Agent 能帮你写完其他端。但写完之后，除了自己那一端，其他的基本看不懂。就连自己那一端，Agent 写多了、没了章法，也一样看不明白。代码还在越来越多，你还看得懂、管得住吗？
 
-kdev 让 Agent 在 Android、iOS、Flutter、React Native 上都按同一套架构写代码，这样你就能用自己最熟悉的那套架构，review 所有平台、定位任何一处代码、决定下一步往哪走。它包含一个 MCP server（给 Claude Code、Codex 等 Agent 用）和一个命令行工具（给你用）。
+kdev 给 Agent 立了章法：Android、iOS、Flutter、React Native 都按同一套分层来写，就是你平时用的三层 + MVVM。换一端，你照样知道哪个类管什么、代码该去哪找。要做新功能，Agent 得先把方案给你看，你点头了它再写。
+
+给 Agent 用的是 MCP server，Claude Code、Codex、Cursor 都能接；给你自己用的是命令行工具。
 
 <p align="center"><img src="https://raw.githubusercontent.com/kongxiaoan/kdev/main/docs/media/demo.gif" width="900" alt="终端演示：kdev create app 生成 Android、iOS、Flutter、React Native 四端应用；kdev where 在四端找到 HomeViewModel 和 GetTipsUseCase；kdev module create payment 在每个平台加模块；kdev build 打包 Android 应用"></p>
 
