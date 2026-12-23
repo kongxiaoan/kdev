@@ -1,0 +1,14 @@
+{
+  "name": "kdev",
+  "displayName": "kdev",
+  "description": "Know one mobile platform, build them all with AI, and stay in charge. Agents write Android, iOS, Flutter and React Native in one architecture: they analyze a request against your project, get the plan checked and approved before coding, and find any class or test case on every platform.",
+  "author": {
+    "name": "kongxiaoan"
+  },
+  "homepage": "https://kongxiaoan.github.io/kdev/",
+  "repository": "https://github.com/kongxiaoan/kdev",
+  "license": "Apache-2.0",
+  "logo": "assets/logo.svg",
+  "keywords": ["mobile", "android", "ios", "flutter", "react-native", "architecture", "mcp"],
+  "mcpServers": "./mcp.json"
+}

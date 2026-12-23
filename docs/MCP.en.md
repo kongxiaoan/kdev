@@ -38,6 +38,20 @@ command = "kdev"
 args = ["mcp"]
 ```
 
+### Cursor (Grok Build)
+
+Install the plugin in this repository. It starts the server with `npx`, so a global install isn't needed:
+
+```bash
+grok plugin install kongxiaoan/kdev
+```
+
+or add an entry under `mcpServers` in `~/.cursor/mcp.json` (keep the existing ones):
+
+```json
+{ "mcpServers": { "kdev": { "command": "kdev", "args": ["mcp"] } } }
+```
+
 ### DeepSeek Harness (dsh)
 
 Save this as `kdev.cordis.yml` and run `dsh web --patch "$PWD/kdev.cordis.yml"`. To keep it, merge the `insert` into `$DSH_HOME/cordis.patch.yml` (don't overwrite that file).

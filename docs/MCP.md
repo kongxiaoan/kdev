@@ -38,6 +38,20 @@ command = "kdev"
 args = ["mcp"]
 ```
 
+### Cursor（Grok Build）
+
+安装这个仓库里的插件。插件用 `npx` 启动服务，不需要全局安装：
+
+```bash
+grok plugin install kongxiaoan/kdev
+```
+
+或者在 `~/.cursor/mcp.json` 的 `mcpServers` 里加一项（保留原有的条目）：
+
+```json
+{ "mcpServers": { "kdev": { "command": "kdev", "args": ["mcp"] } } }
+```
+
 ### DeepSeek Harness（dsh）
 
 把下面内容存成 `kdev.cordis.yml`，然后 `dsh web --patch "$PWD/kdev.cordis.yml"`。想一直生效，就把这段 `insert` 合并进 `$DSH_HOME/cordis.patch.yml`（不要直接覆盖那个文件）。

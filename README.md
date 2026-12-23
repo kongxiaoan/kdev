@@ -133,6 +133,22 @@ command = "kdev"
 args = ["mcp"]
 ```
 
+**Cursor (Grok Build)**: install this repository as a plugin. It starts the MCP server with `npx`, so kdev doesn't have to be installed globally.
+
+```bash
+grok plugin install kongxiaoan/kdev
+```
+
+or add the `kdev` entry to `~/.cursor/mcp.json` (keep the existing entries):
+
+```json
+{
+  "mcpServers": {
+    "kdev": { "command": "kdev", "args": ["mcp"] }
+  }
+}
+```
+
 **DeepSeek Harness (dsh)**: save as `kdev.cordis.yml`, then run `dsh web --patch "$PWD/kdev.cordis.yml"`. To keep it, merge the `insert` into `$DSH_HOME/cordis.patch.yml` (don't overwrite that file).
 
 ```yaml
@@ -288,7 +304,7 @@ Details: [architecture guide](docs/guide/architecture.md) · [mobile conventions
 
 ## Agent plugins
 
-kdev will ship plugins for coding agents (Claude Code, Codex, Cursor and others) built on one MCP server, so whatever agent you use plans and generates code the same way.
+This repository is a plugin for Cursor (Grok Build): `.cursor-plugin/plugin.json` describes it and `mcp.json` starts the MCP server. Plugins for Claude Code, Codex and other agents are planned. They all use the same MCP server, so whatever agent you use plans and generates code the same way.
 
 ## Contributing
 
