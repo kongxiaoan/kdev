@@ -36,18 +36,16 @@ kdev create app
 
 ## Why
 
-In the age of agents, writing code is no longer the bottleneck. **Staying in control of it is.** An Android developer can have an agent ship an iOS feature today, but can hardly review it: the language is unfamiliar, the structure is unfamiliar, and it isn't clear which file to open first. So they click approve. The more code gets written, the further people drift from their own business logic and code.
+Say you write Android and had an agent add an iOS feature. It runs fine. Two weeks later there's a bug, you open the iOS project, and you don't know which file to start with. You usually get stuck on one of three things, and those are what kdev takes care of:
 
-kdev solves this one problem: **one person who knows one platform, working with AI, builds every mobile platform and stays in charge of where the business logic and the code are going.**
+1. **You can't read the code.**
+   Every platform has the same layers and class names. You read `ViewModel → UseCase → Repository` on iOS the way you read it on Android. You don't need to be fluent in Swift: the business rules are in the UseCase, so look there.
 
-1. **Understand it: review every platform through the architecture you know.**
-   Every platform has the same layers and the same class names. If you know `ViewModel → UseCase → Repository` on Android, that is what you find everywhere else. You may not know the language, but you know what each class is for and which layer holds the business rules.
+2. **You can't find the place.**
+   Run `kdev where OrderListViewModel` and it lists the file for that class on every platform. It finds test cases too.
 
-2. **Find it: one command, every platform.**
-   `kdev where OrderListViewModel` lists where that class lives on each platform. It finds test cases the same way. A small change no longer means hunting through each codebase.
-
-3. **Steer it: you set the direction, the agent follows.**
-   The agent first writes a plan against the existing project: what to reuse, what to create, which layers it needs, which test cases it has. kdev checks the plan against the architecture, and you approve it before any code is written.
+3. **You find out too late that it went the wrong way.**
+   The agent has to hand in a plan before it writes anything: what to reuse, what to create, which layers, what to test. kdev checks it against the architecture, then you read it. If it's wrong, have it changed. No code exists yet, so changing it is cheap.
 
 <p align="center"><img src="assets/diagrams/compare.en.svg" width="860" alt="Without kdev, the same feature has different class names on iOS and Android; with kdev, every class matches one to one"></p>
 
