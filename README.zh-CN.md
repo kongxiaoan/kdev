@@ -19,7 +19,7 @@
 
 你只熟悉一端，Agent 能帮你写完其他端。但写完之后，除了自己那一端，其他的基本看不懂。就连自己那一端，Agent 写多了、没了章法，也一样看不明白。代码还在越来越多，你还看得懂、管得住吗？
 
-kdev 给 Agent 立了章法：Android、iOS、Flutter、React Native 都按同一套分层来写，就是你平时用的三层 + MVVM。换一端，你照样知道哪个类管什么、代码该去哪找。要做新功能，Agent 得先把方案给你看，你点头了它再写。
+kdev 给 Agent 立了章法：Android、iOS、Flutter、React Native 都用同一套架构，就是你平时用的三层 + MVVM，Agent 得照着它写。换一端，你照样知道哪个类管什么、代码该去哪找。要做新功能，Agent 得先把方案给你看，你点头了它再写。
 
 给 Agent 用的是 MCP server，Claude Code、Codex、Cursor 都能接；给你自己用的是命令行工具。
 

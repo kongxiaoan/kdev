@@ -19,7 +19,7 @@ English | [简体中文](README.zh-CN.md)
 
 You know one platform, and an agent can write the rest. But once it's done, you can barely read anything outside your own platform. Even your own gets hard to follow when the agent writes a lot of code with no structure. The code keeps growing. Can you still read it, and still control it?
 
-kdev gives the agent a structure to follow. Android, iOS, Flutter and React Native all use the same layers: the three layers + MVVM you probably use already. On any platform, you know what each class does and where to look. For a new feature, the agent shows you its plan first and writes code only after you say yes.
+kdev gives the agent rules to follow. Android, iOS, Flutter and React Native all use one architecture, the three layers + MVVM you probably use already, and the agent has to write to it. On any platform, you know what each class does and where to look. For a new feature, the agent shows you its plan first and writes code only after you say yes.
 
 Agents use the MCP server (Claude Code, Codex, Cursor and others). You use the command line.
 
