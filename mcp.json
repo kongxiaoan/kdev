@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kdev": {
+      "command": "npx",
+      "args": ["-y", "@kongpingan/kdev@latest", "mcp"]
+    }
+  }
+}

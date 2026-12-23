@@ -133,6 +133,22 @@ command = "kdev"
 args = ["mcp"]
 ```
 
+**Cursor（Grok Build）**：把这个仓库作为插件安装。插件用 `npx` 启动 MCP 服务，不需要全局安装 kdev。
+
+```bash
+grok plugin install kongxiaoan/kdev
+```
+
+或者在 `~/.cursor/mcp.json` 里加上 `kdev`（保留原有的条目）：
+
+```json
+{
+  "mcpServers": {
+    "kdev": { "command": "kdev", "args": ["mcp"] }
+  }
+}
+```
+
 **DeepSeek Harness（dsh）**：存成 `kdev.cordis.yml`，然后运行 `dsh web --patch "$PWD/kdev.cordis.yml"`。想一直生效，就把这段 `insert` 合并进 `$DSH_HOME/cordis.patch.yml`（不要直接覆盖那个文件）。
 
 ```yaml
@@ -288,7 +304,7 @@ kdev check
 
 ## Agent 插件
 
-kdev 会给常用的编码 Agent（Claude Code、Codex、Cursor 等）提供插件。这些插件都基于同一个 MCP server，所以不管你用哪个 Agent，规划和生成代码的方式都一样。
+这个仓库本身就是 Cursor（Grok Build）的插件：`.cursor-plugin/plugin.json` 是插件清单，`mcp.json` 负责启动 MCP 服务。Claude Code、Codex 等 Agent 的插件在计划中。它们都用同一个 MCP server，所以不管你用哪个 Agent，规划和生成代码的方式都一样。
 
 ## 参与贡献
 
