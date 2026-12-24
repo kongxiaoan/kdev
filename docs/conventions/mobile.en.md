@@ -4,7 +4,7 @@ English | [简体中文](mobile.md)
 
 This is the single source of kdev's mobile conventions. The templates, `kdev check` and the AGENTS.md generated into projects all derive from it, so changing this file changes the rules.
 
-> `kdev check`, `kdev add`, `kdev apply` and `kdev test`, mentioned below, are planned and not implemented yet.
+> `kdev add`, `kdev apply` and `kdev test`, mentioned below, are planned and not implemented yet.
 
 ## 1. Principles
 

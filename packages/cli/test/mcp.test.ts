@@ -50,6 +50,7 @@ test("MCP server lists tools and answers calls", { skip: !templatesReady && "tem
     assert.deepEqual(tools.map((t) => t.name).sort(), [
       "kdev_analyze_requirement",
       "kdev_build",
+      "kdev_check",
       "kdev_check_names",
       "kdev_conventions",
       "kdev_create_app",
@@ -81,6 +82,9 @@ test("MCP server lists tools and answers calls", { skip: !templatesReady && "tem
     const hits = parse(await client.callTool({ name: "kdev_where", arguments: { name: "TipMapper", projectDir: dir } }));
     assert.equal(hits.hits.length, 4);
     assert.deepEqual(hits.missingOn, []);
+
+    const check = parse(await client.callTool({ name: "kdev_check", arguments: { projectDir: dir } }));
+    assert.equal(check.ok, true);
 
     const info = parse(await client.callTool({ name: "kdev_project_info", arguments: { projectDir: dir } }));
     assert.equal(info.appId, "com.example.myshop");

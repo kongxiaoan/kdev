@@ -86,7 +86,7 @@ Commands are grouped as "noun verb". A few common ones also have a top-level sho
 | `kdev where <class name or test case id>` | List its file and layer on every platform (implemented) |
 | `kdev related <file or class name>` | List what is upstream and downstream in its call chain (Screen → ViewModel → UseCase → Repository → DataSource), and the matching tests |
 | `kdev test [<class name>\|<case id>] [--platform]` | Run only the tests of one class or one case on every platform |
-| `kdev check` | Check layers, names, the direction of dependencies, and whether code and spec match |
+| `kdev check` | Check layers, names, the direction of dependencies, and whether code and spec match. In MCP it is `kdev_check` (implemented) |
 | `kdev mcp` | Start the MCP server that offers these abilities to any agent (first set of tools implemented, see [MCP.en.md](MCP.en.md)) |
 | `kdev mcp config <client>` | Print the setup for Claude Code, Codex, DeepSeek Harness, WorkBuddy and other clients (implemented) |
 
@@ -231,13 +231,15 @@ Naming and location rules for tests are in [mobile conventions, section 8](conve
 | Rule | Example |
 |---|---|
 | Suffix matches the layer | `*ViewModel` only in `presentation/` |
-| Direction of dependencies | domain imports a network library; a ViewModel references a DataSource directly |
+| Direction of dependencies | domain uses a Dto; a ViewModel references a DataSource directly |
 | Naming | A UseCase verb that isn't in the verb list |
 | Platforms match | The spec has `GetOrderListUseCase` but Android doesn't |
 | Tier matches | The spec says T2 but the code has a UseCase: raise the tier or delete it |
-| Module boundaries | Module A references module B's `data/` directly |
+| Feature boundaries | Feature A references feature B's `data/` directly |
 
-It will parse Swift, Kotlin, Dart and TypeScript with tree-sitter and look only at declarations and imports, without a full build. Each rule's level can be set in `kdev.json` (error / warn / off).
+Class names are the same on every platform, so one implementation covers Swift, Kotlin, Dart and TypeScript: it blanks out comments and strings, then looks at which of the project's own classes each file mentions and which layer they are in. There is no parser and no build.
+
+Not implemented yet: third-party imports in domain (a network or UI library), module boundaries beyond features, and rule levels in `kdev.json`.
 
 ## 8. How the CLI itself is built
 
@@ -268,7 +270,7 @@ It will parse Swift, Kotlin, Dart and TypeScript with tree-sitter and look only 
 | M4 | Other agent plugins + `build`, `publish` |
 | M5 | `upgrade` |
 
-Work hasn't followed the stages strictly. Done as of 0.3: `create app` and templates for all four platforms, `module`, `build`, `where`, `analyze`, `spec check`, `kdev mcp` and the generated AGENTS.md.
+Work hasn't followed the stages strictly. Done as of 0.3: `create app` and templates for all four platforms, `module`, `build`, `where`, `analyze`, `spec check`, `check`, `kdev mcp` and the generated AGENTS.md.
 
 ## 10. Open questions
 

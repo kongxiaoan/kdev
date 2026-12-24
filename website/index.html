@@ -46,7 +46,7 @@
           <a class="btn primary" href="#start" data-i18n="hero.cta">Create your first app</a>
           <a class="btn" href="#mcp-install" data-i18n="hero.cta2">Install the MCP server</a>
         </div>
-        <p class="note" data-i18n="hero.status">Early preview: <code>create app</code>, <code>module</code>, <code>build</code>, <code>where</code>, <code>analyze</code> and the MCP server work today; other commands are planned.</p>
+        <p class="note" data-i18n="hero.status">Early preview: <code>create app</code>, <code>module</code>, <code>build</code>, <code>where</code>, <code>analyze</code>, <code>check</code> and the MCP server work today; other commands are planned.</p>
       </div>
     </section>
 
@@ -328,6 +328,7 @@ kdev mcp config claude      <span class="c"># also: codex, deepseek, workbuddy</
             <tbody>
               <tr><td><code>kdev_analyze_requirement</code></td><td data-i18n="tool.analyze">Analysis brief for a requirement: architecture, existing project, related code, checklist, plan format</td></tr>
               <tr><td><code>kdev_validate_plan</code></td><td data-i18n="tool.validate">Checks a plan against the conventions and the project; lists files per platform</td></tr>
+              <tr><td><code>kdev_check</code></td><td data-i18n="tool.check">Checks the finished code on every platform against the architecture and the plan</td></tr>
               <tr><td><code>kdev_where</code></td><td data-i18n="tool.where">Finds a class or test case id on every platform</td></tr>
               <tr><td><code>kdev_list_features</code></td><td data-i18n="tool.features">Features, their tier, and which platforms implement them</td></tr>
               <tr><td><code>kdev_check_names</code></td><td data-i18n="tool.names">Checks class names before files are created</td></tr>
@@ -356,11 +357,12 @@ kdev mcp config claude      <span class="c"># also: codex, deepseek, workbuddy</
               <tr><td><code>kdev where &lt;name&gt;</code></td><td data-i18n="cmd.where">Where a class or test case lives on every platform</td><td><span class="badge ready" data-i18n="ui.ready">Ready</span></td></tr>
               <tr><td><code>kdev analyze "&lt;req&gt;"</code></td><td data-i18n="cmd.analyze">Requirement analysis brief</td><td><span class="badge ready" data-i18n="ui.ready">Ready</span></td></tr>
               <tr><td><code>kdev spec check &lt;file&gt;</code></td><td data-i18n="cmd.spec">Validate a feature spec / plan</td><td><span class="badge ready" data-i18n="ui.ready">Ready</span></td></tr>
+              <tr><td><code>kdev check</code></td><td data-i18n="cmd.check">Check the finished code on every platform against the architecture and the plan</td><td><span class="badge ready" data-i18n="ui.ready">Ready</span></td></tr>
               <tr><td><code>kdev mcp</code></td><td data-i18n="cmd.mcp">MCP server for AI agents; <code>kdev mcp config &lt;client&gt;</code> prints setup</td><td><span class="badge ready" data-i18n="ui.ready">Ready</span></td></tr>
               <tr><td><code>kdev module create · list · remove · pack · add</code></td><td data-i18n="cmd.module">Build-level modules on every platform (Gradle library, Swift Package, Dart package, RN local package), wired into each app; share them between projects</td><td><span class="badge ready" data-i18n="ui.ready">Ready</span></td></tr>
               <tr><td><code>kdev build</code></td><td data-i18n="cmd.build">Package the apps: Android apk/aab, iOS archive/ipa, Flutter apk/appbundle/ipa, React Native apk/aab/ipa; release builds use your own signing</td><td><span class="badge ready" data-i18n="ui.ready">Ready</span></td></tr>
               <tr><td><code>kdev add · apply</code></td><td data-i18n="cmd.add">Add features, screens and use cases on every platform at once</td><td><span class="badge planned" data-i18n="ui.planned">Planned</span></td></tr>
-              <tr><td><code>kdev related · check · test</code></td><td data-i18n="cmd.related">Upstream/downstream of a file, convention checks, run one test case on every platform</td><td><span class="badge planned" data-i18n="ui.planned">Planned</span></td></tr>
+              <tr><td><code>kdev related · test</code></td><td data-i18n="cmd.related">Upstream/downstream of a file, run one test case on every platform</td><td><span class="badge planned" data-i18n="ui.planned">Planned</span></td></tr>
               <tr><td><code>kdev devices · run · publish</code></td><td data-i18n="cmd.run">Find devices, install and run, publish a build</td><td><span class="badge planned" data-i18n="ui.planned">Planned</span></td></tr>
               <tr><td><code>kdev doctor</code></td><td data-i18n="cmd.doctor">Check and fix the development environment</td><td><span class="badge planned" data-i18n="ui.planned">Planned</span></td></tr>
             </tbody>

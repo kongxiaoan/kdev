@@ -7,6 +7,7 @@ import { createApp, CreateAppOptions } from "./commands/create-app";
 import { addModule, createModule, listModules, packModule, removeModule } from "./commands/module";
 import * as fs from "node:fs";
 import { buildBrief, validatePlan } from "./lib/analysis";
+import { checkProject } from "./lib/check";
 import { inventory } from "./lib/inventory";
 import { findProjectRoot, readProject } from "./lib/project";
 import { parseSpec } from "./lib/spec";
@@ -259,7 +260,23 @@ program
   });
 projectCommand(program.command("related <target>").description("Show upstream, downstream and tests of a file or class"));
 projectCommand(program.command("test [target]").description("Run tests for a class or test case on every platform"));
-projectCommand(program.command("check").description("Check layers, names and cross-platform consistency"));
+program
+  .command("check")
+  .description("Check the code on every platform against the architecture and the feature specs")
+  .option("--json", "print JSON")
+  .action((opts: { json?: boolean }) => {
+    const project = readProject(process.cwd());
+    const result = checkProject(project);
+    if (opts.json) {
+      console.log(JSON.stringify({ root: project.root, ...result }, null, 2));
+    } else {
+      for (const i of result.issues) console.log(`${i.severity.padEnd(7)} ${i.where}${i.line ? `:${i.line}` : ""}\n        ${i.message}`);
+      const count = (s: string) => result.issues.filter((i) => i.severity === s).length;
+      const scope = `${result.features} feature(s), ${result.files} files, ${Object.keys(project.platforms).join(", ")}`;
+      console.log(`${result.issues.length ? "\n" : ""}${result.ok ? "✓" : "✗"} ${count("error")} error(s), ${count("warning")} warning(s) in ${scope}`);
+    }
+    if (!result.ok) process.exitCode = 1;
+  });
 const mcp = program.command("mcp").description("MCP server for coding agents (Claude Code, Codex, DeepSeek Harness, WorkBuddy …)");
 mcp
   .command("serve", { isDefault: true })
