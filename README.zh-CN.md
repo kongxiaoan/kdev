@@ -32,7 +32,7 @@ npm install -g @kongpingan/kdev
 kdev create app
 ```
 
-> **状态：早期预览版（0.3）。** `kdev create app`、`kdev module`、`kdev build`、`kdev where`、`kdev analyze`、`kdev spec check`、`kdev check` 和 MCP 服务已经能用。`kdev --help` 里的其他命令还在计划中，运行时会提示尚未实现。文档站：[kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/)。设计见 [docs/DESIGN.md](docs/DESIGN.md)。
+> **状态：早期预览版（0.4）。** `kdev create app`、`kdev module`、`kdev build`、`kdev where`、`kdev analyze`、`kdev spec check`、`kdev check` 和 MCP 服务已经能用。`kdev --help` 里的其他命令还在计划中，运行时会提示尚未实现。文档站：[kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/)。设计见 [docs/DESIGN.md](docs/DESIGN.md)。
 
 ## 它要解决的问题
 

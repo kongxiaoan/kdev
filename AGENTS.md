@@ -13,7 +13,7 @@ The line to use: "Know one platform. Build them all with AI. Stay in charge." In
 
 ## Status
 
-Early preview (0.3). Implemented: `create app`, `module`, `build`, `where`, `analyze`, `spec check`, `check` and `mcp`. Every other command is registered in `packages/cli` but still a placeholder that reports "not implemented yet". Read `docs/DESIGN.en.md` first, then `docs/conventions/mobile.en.md`.
+Early preview (0.4). Implemented: `create app`, `module`, `build`, `where`, `analyze`, `spec check`, `check` and `mcp`. Every other command is registered in `packages/cli` but still a placeholder that reports "not implemented yet". Read `docs/DESIGN.en.md` first, then `docs/conventions/mobile.en.md`.
 
 Build: `pnpm install && pnpm build`; run: `pnpm kdev --help`. Releasing: `docs/RELEASING.md`.
 

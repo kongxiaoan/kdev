@@ -270,7 +270,7 @@ Not implemented yet: third-party imports in domain (a network or UI library), mo
 | M4 | Other agent plugins + `build`, `publish` |
 | M5 | `upgrade` |
 
-Work hasn't followed the stages strictly. Done as of 0.3: `create app` and templates for all four platforms, `module`, `build`, `where`, `analyze`, `spec check`, `check`, `kdev mcp` and the generated AGENTS.md.
+Work hasn't followed the stages strictly. Done as of 0.4: `create app` and templates for all four platforms, `module`, `build`, `where`, `analyze`, `spec check`, `check`, `kdev mcp` and the generated AGENTS.md.
 
 ## 10. Open questions
 

@@ -32,7 +32,7 @@ npm install -g @kongpingan/kdev
 kdev create app
 ```
 
-> **Status: early preview (0.3).** `kdev create app`, `kdev module`, `kdev build`, `kdev where`, `kdev analyze`, `kdev spec check`, `kdev check` and the MCP server work today. The other commands in `kdev --help` are planned and say so when you run them. Documentation: [kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/). Design: [docs/DESIGN.en.md](docs/DESIGN.en.md).
+> **Status: early preview (0.4).** `kdev create app`, `kdev module`, `kdev build`, `kdev where`, `kdev analyze`, `kdev spec check`, `kdev check` and the MCP server work today. The other commands in `kdev --help` are planned and say so when you run them. Documentation: [kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/). Design: [docs/DESIGN.en.md](docs/DESIGN.en.md).
 
 ## Why
 

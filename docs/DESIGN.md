@@ -270,7 +270,7 @@ spec 写入 spec/features/order.yaml
 | M4 | 其他 Agent 插件 + `build`、`publish` |
 | M5 | `upgrade` |
 
-实际推进没有严格按阶段走。截至 0.3 已完成：`create app` 和四个平台的模板、`module`、`build`、`where`、`analyze`、`spec check`、`check`、`kdev mcp`、生成 AGENTS.md。
+实际推进没有严格按阶段走。截至 0.4 已完成：`create app` 和四个平台的模板、`module`、`build`、`where`、`analyze`、`spec check`、`check`、`kdev mcp`、生成 AGENTS.md。
 
 ## 10. 待定事项
 
