@@ -10,12 +10,12 @@
     "id": "1498993262",
     "subfolder": "packages/cli"
   },
-  "version": "0.3.3",
+  "version": "0.4.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@kongpingan/kdev",
-      "version": "0.3.3",
+      "version": "0.4.0",
       "transport": {
         "type": "stdio"
       },

@@ -92,6 +92,7 @@ Most clients take the same `command` + `args`; see `kdev mcp config generic`.
 | `kdev_list_features` | Features in `spec/features/`, their tier, and which platforms implement them | No |
 | `kdev_where` | Finds a class or a test case id on every platform (handles Dart snake_case and Jest `.test.ts`) | No |
 | `kdev_check_names` | Checks class names before you create files: suffix vs. layer, UseCase verbs, no vague Manager / Helper names | No |
+| `kdev_check` | Checks the finished code on every platform: layers, names, dependency direction, use of other features, and whether the classes and test cases in the spec are all there, like `kdev check` | No |
 | `kdev_list_modules` | Build-level modules and their folder on each platform | No |
 | `kdev_create_module` | Creates a build-level module on every platform and wires it in, like `kdev module create` | Creates folders, edits build files |
 | `kdev_build` | Packages the app (apk / aab / archive / ipa) with each platform's tool, like `kdev build`; release and ipa builds use only the user's own signing | Writes build output to `build/kdev/` |
@@ -107,6 +108,7 @@ The agent does the thinking; kdev supplies the rules, the context and the format
 2. It follows the brief: explain how the architecture applies; relation to the existing project (reuse / extend / new, tier changes, affected tests, cross-feature dependencies); tier and UseCase justification; future extension (seams, and what is not built now); multiple implementations; platforms.
 3. It writes the plan (a spec), checks it with `kdev_validate_plan` and fixes every error.
 4. It presents the plan for your approval before writing code.
+5. After writing the code it runs `kdev_check`, fixes the errors and tells you about the warnings.
 
 In clients that support MCP prompts this is also a slash command, `analyze_requirement` (`/mcp__kdev__analyze_requirement <requirement>` in Claude Code). Without an agent: `kdev analyze "<requirement>"` prints the same brief for any chat tool, and `kdev spec check <file>` validates a plan.
 

@@ -24,15 +24,50 @@ export interface InventoryFeature {
 
 const SKIP = new Set(["node_modules", "build", ".gradle", ".dart_tool", "Pods", "DerivedData", ".git", ".idea", ".kotlin", ".cxx"]);
 const SOURCE = /\.(kt|swift|dart|tsx?)$/;
-const isTestPath = (p: string) => /(^|[\\/])(test|tests|__tests__|androidTest|fakes)([\\/]|$)|Tests[\\/]/.test(p);
+export const isTestPath = (p: string) => /(^|[\\/])(test|tests|__tests__|androidTest|fakes)([\\/]|$)|Tests[\\/]/.test(p);
 
-function* sourceFiles(dir: string): Generator<string> {
+export function* sourceFiles(dir: string): Generator<string> {
   if (!fs.existsSync(dir)) return;
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (SKIP.has(e.name)) continue;
     const full = path.join(dir, e.name);
     if (e.isDirectory()) yield* sourceFiles(full);
     else if (SOURCE.test(e.name)) yield full;
+  }
+}
+
+/** A production source file under features/<name>/ on one platform. */
+export interface FeatureFile {
+  platform: string;
+  /** Relative to the project root. */
+  path: string;
+  feature: string;
+  /** The layer folder it is in, if any. */
+  layer?: Layer;
+  /** The class the file is named after. */
+  name: string;
+}
+
+const LAYERS: string[] = ["presentation", "domain", "data"];
+
+export function* featureFiles(project: KdevProject): Generator<FeatureFile> {
+  for (const [platform, cfg] of Object.entries(project.platforms)) {
+    const base = path.join(project.root, cfg.outputDir);
+    for (const file of sourceFiles(base)) {
+      const rel = path.relative(base, file);
+      if (isTestPath(rel)) continue;
+      const parts = rel.split(path.sep);
+      const i = parts.lastIndexOf("features");
+      if (i < 0 || parts.length < i + 3) continue;
+      const stem = path.basename(file).replace(SOURCE, "");
+      yield {
+        platform,
+        path: path.relative(project.root, file),
+        feature: parts[i + 1],
+        layer: LAYERS.includes(parts[i + 2]) ? (parts[i + 2] as Layer) : undefined,
+        name: stem.includes("_") || /^[a-z]/.test(stem) ? pascalCase(stem) : stem,
+      };
+    }
   }
 }
 
@@ -59,26 +94,16 @@ export function inventory(project: KdevProject): InventoryFeature[] {
     }
   }
 
-  for (const [platform, cfg] of Object.entries(project.platforms)) {
-    const base = path.join(project.root, cfg.outputDir);
-    for (const file of sourceFiles(base)) {
-      const rel = path.relative(base, file);
-      if (isTestPath(rel)) continue;
-      const parts = rel.split(path.sep);
-      const i = parts.lastIndexOf("features");
-      if (i < 0 || parts.length < i + 3) continue;
-      const f = get(parts[i + 1]);
-      if (!f.platforms.includes(platform)) f.platforms.push(platform);
-      const stem = path.basename(file).replace(SOURCE, "");
-      const name = stem.includes("_") || /^[a-z]/.test(stem) ? pascalCase(stem) : stem;
-      const c = classify(name);
-      let entry = f.classes.find((x) => x.name === name);
-      if (!entry) {
-        entry = { name, role: c.role, layer: c.layer, platforms: [] };
-        f.classes.push(entry);
-      }
-      if (!entry.platforms.includes(platform)) entry.platforms.push(platform);
+  for (const { platform, feature, name } of featureFiles(project)) {
+    const f = get(feature);
+    if (!f.platforms.includes(platform)) f.platforms.push(platform);
+    const c = classify(name);
+    let entry = f.classes.find((x) => x.name === name);
+    if (!entry) {
+      entry = { name, role: c.role, layer: c.layer, platforms: [] };
+      f.classes.push(entry);
     }
+    if (!entry.platforms.includes(platform)) entry.platforms.push(platform);
   }
   return [...features.values()].sort((a, b) => a.feature.localeCompare(b.feature));
 }

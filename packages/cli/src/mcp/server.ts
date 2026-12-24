@@ -9,6 +9,7 @@ import { createModule, listModules } from "../commands/module";
 import { buildBrief, validatePlan } from "../lib/analysis";
 import { checkNames, ROLES, USECASE_VERBS } from "../lib/conventions";
 import { inventory } from "../lib/inventory";
+import { checkProject } from "../lib/check";
 import { findProjectRoot } from "../lib/project";
 import { parseSpec } from "../lib/spec";
 import { validateAppId } from "../lib/names";
@@ -170,6 +171,25 @@ export function buildServer(version: string): McpServer {
       try {
         const { project, inv } = loadProject(args.projectDir);
         return json(validatePlan(parseSpec(args.spec), project, inv));
+      } catch (err) {
+        return fail(err);
+      }
+    },
+  );
+
+  server.registerTool(
+    "kdev_check",
+    {
+      title: "Check the code",
+      description:
+        "Checks the finished code on every platform against the architecture and the feature specs: layers, names, dependency direction, use of other features, and whether every class and test case in the spec exists on every platform. Also points out screens, UseCases, Repositories and DataSources that are not in the spec. Run it after implementing a feature, fix every error, and tell the user about the warnings. It doesn't compile the code or judge whether it is correct.",
+      inputSchema: { projectDir },
+      annotations: { readOnlyHint: true },
+    },
+    async (args) => {
+      try {
+        const project = readProject(args.projectDir ?? process.cwd());
+        return json({ root: project.root, ...checkProject(project) });
       } catch (err) {
         return fail(err);
       }

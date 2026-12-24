@@ -23,16 +23,17 @@ If the `kdev` MCP server is connected (this folder's `.mcp.json` sets it up for 
 | `kdev_list_features` | See every feature, its tier and which platforms implement it |
 | `kdev_where` | Find a class or test case id on every platform (handles Dart snake_case and Jest file names) |
 | `kdev_check_names` | Check class names before creating files |
+| `kdev_check` | Check the finished code on every platform against these rules and the spec |
 | `kdev_build` | Package the app (apk / aab / archive / ipa) into `build/kdev/`; ask the user for platforms, debug or release, and type first. Release signing is the user's own: never create keys |
 | `kdev_list_modules`, `kdev_create_module` | See or create build-level modules (Gradle library / Swift Package / Dart package / RN local package) |
 
-Run kdev commands from this folder or any folder below it; kdev finds `kdev.json` and resolves every path from here. Without MCP, the CLI does the same: `kdev analyze "<requirement>"`, `kdev spec check <file>`, `kdev where HomeViewModel`, `kdev where shows_tips_after_refresh`.
+Run kdev commands from this folder or any folder below it; kdev finds `kdev.json` and resolves every path from here. Without MCP, the CLI does the same: `kdev analyze "<requirement>"`, `kdev spec check <file>`, `kdev check`, `kdev where HomeViewModel`, `kdev where shows_tips_after_refresh`.
 
 ## Workflow for a new or changed feature
 
 1. Analyze first: run `kdev_analyze_requirement` (or `kdev analyze`), work through its checklist — relation to existing features, tier, future extension, multiple implementations, platforms — and write the plan as `spec/features/<feature>.yaml`. Validate it with `kdev_validate_plan` and get the user's approval before writing code.
 2. On each platform in `kdev.json` (unless the user asked for fewer): create the classes with the spec's names, write the spec's tests first, then implement one layer at a time (data → domain → presentation), running that platform's tests after each layer.
-3. Use `kdev_where` to confirm the feature exists on every platform with the same class names.
+3. Run `kdev_check` (or `kdev check`) when the code is written. Fix every error, and tell the user about the warnings: they point at code that isn't in the approved plan.
 4. Don't change versions recorded in `kdev.json` silently.
 
 ## Layers

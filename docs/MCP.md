@@ -96,6 +96,7 @@ grok plugin install kongxiaoan/kdev
 | `kdev_list_features` | 列出 `spec/features/` 里的功能、级别，以及哪些平台已经实现 | 否 |
 | `kdev_where` | 在所有平台上找一个类或一条测试用例（自动处理 Dart 的 snake_case 和 Jest 的 `.test.ts`） | 否 |
 | `kdev_check_names` | 创建文件前检查类名：后缀和层是否对应、UseCase 动词、禁止 Manager / Helper 这类含糊的名字 | 否 |
+| `kdev_check` | 检查各平台写完的代码：分层、命名、依赖方向、有没有直接用别的功能的内部实现、spec 里的类和测试用例是否都有，等同于 `kdev check` | 否 |
 | `kdev_list_modules` | 列出工程级模块和它们在各平台的目录 | 否 |
 | `kdev_create_module` | 在每个平台创建一个工程级模块并接入 App，等同于 `kdev module create` | 会创建目录、修改构建文件 |
 | `kdev_build` | 用各平台自己的工具打包（apk / aab / archive / ipa），等同于 `kdev build`；release 和 ipa 只用用户自己的签名 | 构建产物写到 `build/kdev/` |
@@ -117,6 +118,7 @@ grok plugin install kongxiaoan/kdev
    - 涉及哪些平台，各平台有什么不同。
 3. 按固定格式写出方案（spec），调 `kdev_validate_plan` 检查，把错误全部修掉。
 4. 把方案交给你确认，确认之前不写代码。
+5. 写完代码后调 `kdev_check`，修掉错误，把警告告诉你。
 
 在 Claude Code 等支持 MCP prompt 的工具里，这个流程也是一个斜杠命令：`analyze_requirement`（Claude Code 里是 `/mcp__kdev__analyze_requirement <需求>`）。
 

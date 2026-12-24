@@ -86,7 +86,7 @@ kdev 包括四样东西：**一套架构约定、一个生成器、一个检查�
 | `kdev where <类名或测试用例 id>` | 列出它在各平台的文件位置和所在层（已实现） |
 | `kdev related <文件或类名>` | 列出它的调用链（Screen → ViewModel → UseCase → Repository → DataSource）中的上下游，以及对应的测试 |
 | `kdev test [<类名>\|<用例 id>] [--platform]` | 只跑某个类或某条用例在各平台的测试 |
-| `kdev check` | 检查分层、命名、依赖方向，以及代码和 spec 是否一致 |
+| `kdev check` | 检查分层、命名、依赖方向，以及代码和 spec 是否一致，MCP 里是 `kdev_check`（已实现） |
 | `kdev mcp` | 启动 MCP server，把以上能力提供给任意 Agent（已实现第一批工具，见 [MCP.md](MCP.md)） |
 | `kdev mcp config <client>` | 打印 Claude Code、Codex、DeepSeek Harness、WorkBuddy 等客户端的接入配置（已实现） |
 
@@ -231,13 +231,15 @@ spec 写入 spec/features/order.yaml
 | 规则 | 例子 |
 |---|---|
 | 后缀和所在层一致 | `*ViewModel` 只能在 `presentation/` |
-| 依赖方向 | domain 引用了网络库；ViewModel 直接引用 DataSource |
+| 依赖方向 | domain 用到了 Dto；ViewModel 直接引用 DataSource |
 | 命名 | UseCase 的动词不在动词表里 |
 | 跨平台一致 | spec 里有 `GetOrderListUseCase`，但 Android 里没有 |
 | 级别一致 | spec 写 T2，代码里却出现了 UseCase：要么升级 spec，要么删掉 |
-| 模块边界 | 模块 A 直接引用了模块 B 的 `data/` |
+| 功能边界 | 功能 A 直接引用了功能 B 的 `data/` |
 
-实现上用 tree-sitter 解析 Swift、Kotlin、Dart、TypeScript，只看声明和 import，不做完整编译。每条规则都可以在 `kdev.json` 里调整级别（error / warn / off）。
+各平台类名一致，所以 Swift、Kotlin、Dart、TypeScript 用同一套实现：先去掉注释和字符串，再看每个文件提到了项目里的哪些类、这些类在哪一层。不需要解析器，也不用编译。
+
+还没做的：domain 引用第三方库（网络库、UI 库）、功能以外的模块边界、在 `kdev.json` 里调整规则级别。
 
 ## 8. CLI 自身的技术选型
 
@@ -268,7 +270,7 @@ spec 写入 spec/features/order.yaml
 | M4 | 其他 Agent 插件 + `build`、`publish` |
 | M5 | `upgrade` |
 
-实际推进没有严格按阶段走。截至 0.3 已完成：`create app` 和四个平台的模板、`module`、`build`、`where`、`analyze`、`spec check`、`kdev mcp`、生成 AGENTS.md。
+实际推进没有严格按阶段走。截至 0.4 已完成：`create app` 和四个平台的模板、`module`、`build`、`where`、`analyze`、`spec check`、`check`、`kdev mcp`、生成 AGENTS.md。
 
 ## 10. 待定事项
 

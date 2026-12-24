@@ -32,7 +32,7 @@ npm install -g @kongpingan/kdev
 kdev create app
 ```
 
-> **Status: early preview (0.3).** `kdev create app`, `kdev module`, `kdev build`, `kdev where`, `kdev analyze`, `kdev spec check` and the MCP server work today. The other commands in `kdev --help` are planned and say so when you run them. Documentation: [kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/). Design: [docs/DESIGN.en.md](docs/DESIGN.en.md).
+> **Status: early preview (0.4).** `kdev create app`, `kdev module`, `kdev build`, `kdev where`, `kdev analyze`, `kdev spec check`, `kdev check` and the MCP server work today. The other commands in `kdev --help` are planned and say so when you run them. Documentation: [kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/). Design: [docs/DESIGN.en.md](docs/DESIGN.en.md).
 
 ## Why
 
@@ -69,7 +69,7 @@ A user action travels `Screen → ViewModel → (UseCase) → Repository → Dat
 
 ## Install
 
-> kdev is an early preview. `create app`, `module`, `build`, `where`, `analyze`, `spec check` and `mcp` work; the other commands in `kdev --help` are planned and not implemented yet.
+> kdev is an early preview. `create app`, `module`, `build`, `where`, `analyze`, `spec check`, `check` and `mcp` work; the other commands in `kdev --help` are planned and not implemented yet.
 
 Requires **Node.js 22 or later**.
 
@@ -253,9 +253,28 @@ If something is missing (a tool, signing, `npm install` for React Native), kdev 
 
 > **Not yet verified on a real Mac:** iOS packaging (native iOS, Flutter `ipa`, React Native `ipa`) is covered by tests of the generated `xcodebuild` / `flutter` commands but hasn't been run end to end with Xcode. If you try it, please report what happens in [Discussions](https://github.com/kongxiaoan/kdev/discussions) or an issue.
 
+## Check the code
+
+After the agent has written a feature, `kdev check` tells you whether it stuck to the architecture and the plan, on every platform at once:
+
+```bash
+kdev check          # from anywhere in the project; exits with 1 when there are errors
+kdev check --json
+```
+
+| It reports | For example |
+|---|---|
+| Skipped layers | `presentation uses TipLocalDataSource, which is data`, with file and line |
+| Misplaced or vague classes | a `UseCase` in `presentation/`, a `TipManager` |
+| Shortcuts into another feature | using its `RepositoryImpl` instead of its `Repository` |
+| Missing work | a class or test case that is in the spec but not on iOS |
+| Work nobody planned (warning) | a UseCase, Repository, DataSource or Screen that isn't in the spec |
+
+It reads file locations and your project's own class names, so it needs no build. It doesn't check third-party imports, and it can't tell you whether the code is correct: that is what the tests and your review are for.
+
 ## Use it from AI agents
 
-`kdev mcp` is an MCP server, so Codex, Claude Code, DeepSeek Harness, WorkBuddy and other agents can analyze a requirement against your project and propose a checked plan, create projects, read the conventions, find a class on every platform and check names themselves. Setup for each agent is under [Install → Add the MCP server to your agent](#add-the-mcp-server-to-your-agent).
+`kdev mcp` is an MCP server, so Codex, Claude Code, DeepSeek Harness, WorkBuddy and other agents can analyze a requirement against your project and propose a checked plan, create projects, read the conventions, find a class on every platform, and check names and the finished code themselves. Setup for each agent is under [Install → Add the MCP server to your agent](#add-the-mcp-server-to-your-agent).
 
 Every generated project also ships `AGENTS.md` (root and per platform), `CLAUDE.md` and `.mcp.json`, so an agent opened in it knows the rules and the commands. See [docs/MCP.en.md](docs/MCP.en.md).
 
@@ -289,9 +308,8 @@ kdev related OrderListViewModel
 # Run one test case on every platform
 kdev test shows_orders_after_refresh
 
-# Find a class on every platform; check the project still follows the conventions
+# Find a class on every platform
 kdev where OrderListViewModel
-kdev check
 ```
 
 Running `kdev` with no arguments starts a guided mode, so you don't need to remember any flags.

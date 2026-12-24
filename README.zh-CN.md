@@ -32,7 +32,7 @@ npm install -g @kongpingan/kdev
 kdev create app
 ```
 
-> **状态：早期预览版（0.3）。** `kdev create app`、`kdev module`、`kdev build`、`kdev where`、`kdev analyze`、`kdev spec check` 和 MCP 服务已经能用。`kdev --help` 里的其他命令还在计划中，运行时会提示尚未实现。文档站：[kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/)。设计见 [docs/DESIGN.md](docs/DESIGN.md)。
+> **状态：早期预览版（0.4）。** `kdev create app`、`kdev module`、`kdev build`、`kdev where`、`kdev analyze`、`kdev spec check`、`kdev check` 和 MCP 服务已经能用。`kdev --help` 里的其他命令还在计划中，运行时会提示尚未实现。文档站：[kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/)。设计见 [docs/DESIGN.md](docs/DESIGN.md)。
 
 ## 它要解决的问题
 
@@ -69,7 +69,7 @@ kdev 建立在「三层架构 + MVVM」之上。没接触过也没关系，先�
 
 ## 安装
 
-> kdev 是早期预览版：`create app`、`module`、`build`、`where`、`analyze`、`spec check` 和 `mcp` 已经能用，`kdev --help` 里的其他命令还没有实现。
+> kdev 是早期预览版：`create app`、`module`、`build`、`where`、`analyze`、`spec check`、`check` 和 `mcp` 已经能用，`kdev --help` 里的其他命令还没有实现。
 
 需要 **Node.js 22 或更高版本**。
 
@@ -253,9 +253,28 @@ kdev build --platform ios --dry-run            # 只打印要执行的命令
 
 > **还没在真机 Mac 上验证：** iOS 打包（原生 iOS、Flutter `ipa`、React Native `ipa`）目前只有测试检查生成的 `xcodebuild` / `flutter` 命令，还没有在装了 Xcode 的 Mac 上完整跑过。如果你试了，欢迎在 [Discussions](https://github.com/kongxiaoan/kdev/discussions) 或 issue 里反馈结果。
 
+## 检查写完的代码
+
+Agent 写完一个功能后，`kdev check` 告诉你它有没有守住架构、有没有照方案写，四端一次查完：
+
+```bash
+kdev check          # 在项目里任何目录都能跑，有错误时退出码为 1
+kdev check --json
+```
+
+| 能查出什么 | 例子 |
+|---|---|
+| 跳层 | `presentation uses TipLocalDataSource, which is data`，带文件和行号 |
+| 放错地方、名字含糊 | `UseCase` 放进了 `presentation/`，或者起名叫 `TipManager` |
+| 抄近路用别的功能 | 直接用别的功能的 `RepositoryImpl`，而不是它的 `Repository` |
+| 漏写 | spec 里有的类或测试用例，iOS 上没有 |
+| 方案里没有的东西（警告） | 多出来的 UseCase、Repository、DataSource 或 Screen |
+
+它只看文件位置和你项目里自己的类名，不用编译。它不查第三方库的引用，也判断不了代码对不对，那要靠测试和你自己 review。
+
 ## 让 AI Agent 直接用
 
-`kdev mcp` 是一个 MCP server。Codex、Claude Code、DeepSeek Harness、WorkBuddy 等 Agent 接上以后，可以结合现有项目分析需求、给出经过检查的方案，还能自己创建项目、查约定、在所有平台上定位一个类、检查命名。各个 Agent 的接入方式见 [安装 → 把 MCP server 加到你的 Agent 里](#把-mcp-server-加到你的-agent-里)。
+`kdev mcp` 是一个 MCP server。Codex、Claude Code、DeepSeek Harness、WorkBuddy 等 Agent 接上以后，可以结合现有项目分析需求、给出经过检查的方案，还能自己创建项目、查约定、在所有平台上定位一个类，检查命名和写完的代码。各个 Agent 的接入方式见 [安装 → 把 MCP server 加到你的 Agent 里](#把-mcp-server-加到你的-agent-里)。
 
 每个生成的项目也自带 `AGENTS.md`（根目录和每个平台各一份）、`CLAUDE.md` 和 `.mcp.json`，Agent 一打开项目就知道规则和命令。详见 [docs/MCP.md](docs/MCP.md)。
 
@@ -289,9 +308,8 @@ kdev related OrderListViewModel
 # 在所有平台上只跑某一条测试用例
 kdev test shows_orders_after_refresh
 
-# 查一个类在各平台的位置；检查项目是否偏离约定
+# 查一个类在各平台的位置
 kdev where OrderListViewModel
-kdev check
 ```
 
 直接运行 `kdev`、不带参数，会进入引导模式，一步步提示，不用记参数。

@@ -4,7 +4,7 @@
 
 本文件是 kdev 移动端约定的唯一来源。模板、`kdev check`、生成到项目里的 AGENTS.md 都从这里派生，改这里就是改规则。
 
-> 下文提到的 `kdev check`、`kdev add`、`kdev apply`、`kdev test` 还在计划中，尚未实现。
+> 下文提到的 `kdev add`、`kdev apply`、`kdev test` 还在计划中，尚未实现。
 
 ## 1. 原则
 
