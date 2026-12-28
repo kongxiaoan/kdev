@@ -32,7 +32,7 @@ npm install -g @kongpingan/kdev
 kdev create app
 ```
 
-> **状态：早期预览版（0.4）。** `kdev create app`、`kdev module`、`kdev build`、`kdev where`、`kdev analyze`、`kdev spec check`、`kdev check` 和 MCP 服务已经能用。`kdev --help` 里的其他命令还在计划中，运行时会提示尚未实现。文档站：[kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/)。设计见 [docs/DESIGN.md](docs/DESIGN.md)。
+> **状态：早期预览版（0.4）。** `kdev create app`、`kdev module`、`kdev build`、`kdev where`、`kdev analyze`、`kdev spec check`、`kdev check`、`kdev doctor` 和 MCP 服务已经能用。`kdev --help` 里的其他命令还在计划中，运行时会提示尚未实现。文档站：[kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/)。设计见 [docs/DESIGN.md](docs/DESIGN.md)。
 
 ## 它要解决的问题
 
@@ -69,7 +69,7 @@ kdev 建立在「三层架构 + MVVM」之上。没接触过也没关系，先�
 
 ## 安装
 
-> kdev 是早期预览版：`create app`、`module`、`build`、`where`、`analyze`、`spec check`、`check` 和 `mcp` 已经能用，`kdev --help` 里的其他命令还没有实现。
+> kdev 是早期预览版：`create app`、`module`、`build`、`where`、`analyze`、`spec check`、`check`、`doctor` 和 `mcp` 已经能用，`kdev --help` 里的其他命令还没有实现。
 
 需要 **Node.js 22 或更高版本**。
 
@@ -182,6 +182,7 @@ grok plugin install kongxiaoan/kdev
 ## 创建第一个项目
 
 ```bash
+kdev doctor      # 可选：看看 JDK、Android SDK、Xcode、Flutter 装好没有
 kdev create app
 ```
 

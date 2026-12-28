@@ -117,7 +117,7 @@ window.KDEV_ZH = {
   "cmd.related": "查文件的上下游、在所有平台上跑同一条测试用例",
   "cmd.build": "打包：Android apk/aab、iOS archive/ipa、Flutter apk/appbundle/ipa、React Native apk/aab/ipa；release 包用你自己的签名",
   "cmd.run": "查找设备、安装运行、发布测试包",
-  "cmd.doctor": "检查并修复开发环境",
+  "cmd.doctor": "检查各平台需要的工具，缺什么就提示怎么装",
 
   "ver.title": "模板与版本",
   "ver.sub": "每个平台来自一个独立的 npm 模板包，做法和 Capacitor 的平台包一样。模板选定的每个 SDK 和依赖版本都记录了选择理由，并会写进你项目的 <code>kdev.json</code>。",

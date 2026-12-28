@@ -39,7 +39,7 @@ kdev 包括四样东西：**一套架构约定、一个生成器、一个检查�
 所以命令设计遵循三条：
 
 - **每个命令都有引导模式。** 缺少参数时改成交互式提问，不直接报错退出；加 `--yes` 或在 CI 环境里则不提问。
-- **出错要给出下一步。** 比如「没找到 adb，运行 `kdev doctor --fix` 安装」，而不是直接把底层工具的报错甩出来。
+- **出错要给出下一步。** 比如「没找到 XcodeGen，用 `brew install xcodegen` 安装」，而不是直接把底层工具的报错甩出来。
 - **所有命令都支持 `--json`**，方便 Agent、插件和 CI 调用。
 
 ### 2.2 命令一览
@@ -94,7 +94,7 @@ kdev 包括四样东西：**一套架构约定、一个生成器、一个检查�
 
 | 命令 | 作用 |
 |---|---|
-| `kdev doctor [--fix]` | 检查 Xcode、Android SDK、JDK、Flutter、Node、CocoaPods 等是否就绪，`--fix` 尽量自动修好 |
+| `kdev doctor` | 检查 Node.js、JDK、Android SDK、Xcode、XcodeGen、Flutter 是否就绪，缺什么就提示怎么装。在项目里只查这个项目用到的平台（已实现；自动修复的 `--fix` 在计划中） |
 | `kdev config` | 查看和修改配置（模型、发布渠道凭据的位置等） |
 
 ### 2.3 在项目的哪一级运行
@@ -146,7 +146,7 @@ shop/
 | Flutter | `flutter create` + 覆盖层 | 跟着官方升级，kdev 只维护 lib/ 下的结构 |
 | React Native | 官方 CLI + 覆盖层 | 同上 |
 
-覆盖层模板依赖用户本机装好的官方工具，`kdev doctor` 会检查。
+覆盖层模板依赖用户本机装好的官方工具，`kdev doctor` 会检查它们。
 
 ### 4.3 质量保证
 
@@ -270,7 +270,7 @@ spec 写入 spec/features/order.yaml
 | M4 | 其他 Agent 插件 + `build`、`publish` |
 | M5 | `upgrade` |
 
-实际推进没有严格按阶段走。截至 0.4 已完成：`create app` 和四个平台的模板、`module`、`build`、`where`、`analyze`、`spec check`、`check`、`kdev mcp`、生成 AGENTS.md。
+实际推进没有严格按阶段走。截至 0.4 已完成：`create app` 和四个平台的模板、`module`、`build`、`where`、`analyze`、`spec check`、`check`、`doctor`、`kdev mcp`、生成 AGENTS.md。
 
 ## 10. 待定事项
 

@@ -32,7 +32,7 @@ npm install -g @kongpingan/kdev
 kdev create app
 ```
 
-> **Status: early preview (0.4).** `kdev create app`, `kdev module`, `kdev build`, `kdev where`, `kdev analyze`, `kdev spec check`, `kdev check` and the MCP server work today. The other commands in `kdev --help` are planned and say so when you run them. Documentation: [kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/). Design: [docs/DESIGN.en.md](docs/DESIGN.en.md).
+> **Status: early preview (0.4).** `kdev create app`, `kdev module`, `kdev build`, `kdev where`, `kdev analyze`, `kdev spec check`, `kdev check`, `kdev doctor` and the MCP server work today. The other commands in `kdev --help` are planned and say so when you run them. Documentation: [kongxiaoan.github.io/kdev](https://kongxiaoan.github.io/kdev/). Design: [docs/DESIGN.en.md](docs/DESIGN.en.md).
 
 ## Why
 
@@ -69,7 +69,7 @@ A user action travels `Screen → ViewModel → (UseCase) → Repository → Dat
 
 ## Install
 
-> kdev is an early preview. `create app`, `module`, `build`, `where`, `analyze`, `spec check`, `check` and `mcp` work; the other commands in `kdev --help` are planned and not implemented yet.
+> kdev is an early preview. `create app`, `module`, `build`, `where`, `analyze`, `spec check`, `check`, `doctor` and `mcp` work; the other commands in `kdev --help` are planned and not implemented yet.
 
 Requires **Node.js 22 or later**.
 
@@ -182,6 +182,7 @@ Then ask your agent "Which kdev tools do you have?" to check it works. More in [
 ## Create your first app
 
 ```bash
+kdev doctor      # optional: are the JDK, Android SDK, Xcode and Flutter ready?
 kdev create app
 ```
 
