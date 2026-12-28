@@ -1,11 +1,11 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { spawnSync } from "node:child_process";
 import { checkbox, select, Separator } from "@inquirer/prompts";
 import { BuildMode, BuildPlan, BuildType, collectOutputs, parseTypes, planBuild } from "../lib/build";
 import { display, run, which } from "../lib/exec";
 import { readProject } from "../lib/project";
 import { Platform, PLATFORM_LABELS, PLATFORMS } from "../lib/templates";
+import { installHint, toolAvailable } from "../lib/tools";
 
 export interface BuildOptions {
   cwd?: string;
@@ -141,21 +141,4 @@ async function choosePlatforms(value: string | undefined, available: Platform[],
     choices: available.map((p) => ({ name: PLATFORM_LABELS[p], value: p })),
     validate: (v) => (v.length ? true : "Pick at least one platform"),
   });
-}
-
-function toolAvailable(tool: string): boolean {
-  if (!which(tool)) return false;
-  // /usr/bin/xcodebuild exists with only the Command Line Tools, but can't build apps.
-  if (tool === "xcodebuild") return spawnSync("xcodebuild", ["-version"], { stdio: "ignore" }).status === 0;
-  return true;
-}
-
-function installHint(tools: string[]): string {
-  const hints: Record<string, string> = {
-    java: "Install a JDK (17 or later) or set JAVA_HOME; Android Studio ships one.",
-    xcodebuild: "Install Xcode from the App Store and run `sudo xcode-select -s /Applications/Xcode.app`.",
-    xcodegen: "Install it with `brew install xcodegen`.",
-    flutter: "Install Flutter: https://docs.flutter.dev/get-started/install",
-  };
-  return tools.map((t) => hints[t]).filter(Boolean).join(" ");
 }

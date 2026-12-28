@@ -39,7 +39,7 @@ Scaffolding alone isn't enough. It is used once, when the project is created; af
 Three rules follow for every command:
 
 - **Every command has a guided mode.** Missing arguments turn into questions instead of an error; with `--yes` or in CI, nothing is asked.
-- **Errors say what to do next.** For example "adb not found, run `kdev doctor --fix` to install it", not the raw error of the underlying tool.
+- **Errors say what to do next.** For example "XcodeGen not found, install it with `brew install xcodegen`", not the raw error of the underlying tool.
 - **Every command supports `--json`**, for agents, plugins and CI.
 
 ### 2.2 Command overview
@@ -94,7 +94,7 @@ Commands are grouped as "noun verb". A few common ones also have a top-level sho
 
 | Command | What it does |
 |---|---|
-| `kdev doctor [--fix]` | Check that Xcode, the Android SDK, JDK, Flutter, Node, CocoaPods and so on are ready; `--fix` repairs what it can |
+| `kdev doctor` | Check that Node.js, the JDK, the Android SDK, Xcode, XcodeGen and Flutter are ready, with a hint for anything missing. In a project it checks only that project's platforms (implemented; `--fix`, to repair what it can, is planned) |
 | `kdev config` | View and change configuration (model, where publishing credentials are kept, and so on) |
 
 ### 2.3 Where to run commands in a project
@@ -146,7 +146,7 @@ Companies will be able to publish their own templates (`kdev create app --templa
 | Flutter | `flutter create` + overlay | Follows official upgrades; kdev only maintains the structure under lib/ |
 | React Native | Official CLI + overlay | Same as above |
 
-Overlay templates need the official tools on your machine; `kdev doctor` will check for them.
+Overlay templates need the official tools on your machine; `kdev doctor` checks for them.
 
 ### 4.3 Quality
 
@@ -270,7 +270,7 @@ Not implemented yet: third-party imports in domain (a network or UI library), mo
 | M4 | Other agent plugins + `build`, `publish` |
 | M5 | `upgrade` |
 
-Work hasn't followed the stages strictly. Done as of 0.4: `create app` and templates for all four platforms, `module`, `build`, `where`, `analyze`, `spec check`, `check`, `kdev mcp` and the generated AGENTS.md.
+Work hasn't followed the stages strictly. Done as of 0.5: `create app` and templates for all four platforms, `module`, `build`, `where`, `analyze`, `spec check`, `check`, `doctor`, `kdev mcp` and the generated AGENTS.md.
 
 ## 10. Open questions
 

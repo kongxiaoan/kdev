@@ -8,6 +8,7 @@ import { addModule, createModule, listModules, packModule, removeModule } from "
 import * as fs from "node:fs";
 import { buildBrief, validatePlan } from "./lib/analysis";
 import { checkProject } from "./lib/check";
+import { checkEnvironment, formatChecks } from "./lib/doctor";
 import { inventory } from "./lib/inventory";
 import { findProjectRoot, readProject } from "./lib/project";
 import { parseSpec } from "./lib/spec";
@@ -296,7 +297,17 @@ mcp
   });
 
 // Environment
-planned(program.command("doctor").description("Check the development environment").option("--fix", "try to fix problems"));
+program
+  .command("doctor")
+  .description("Check the tools each platform needs (in a project: only its platforms)")
+  .action(() => {
+    const root = findProjectRoot(process.cwd());
+    const checks = checkEnvironment(root ? readProject(root) : undefined);
+    for (const line of formatChecks(checks)) console.log(line);
+    const missing = checks.filter((c) => c.status === "missing").length;
+    console.log(missing ? `\n✗ ${missing} to fix` : "\n✓ Ready");
+    if (missing) process.exitCode = 1;
+  });
 planned(program.command("config").description("Show or change configuration"));
 
 program.parseAsync(process.argv).catch((err: unknown) => {
