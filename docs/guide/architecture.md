@@ -366,7 +366,7 @@ class OrderListViewModel : ViewModel() {
 }
 ```
 
-kdev's templates use a hand-written `AppContainer` on all four platforms, so wiring looks the same everywhere. As a project grows you can switch to a framework such as Hilt or get_it; the idea stays the same.
+kdev's iOS, Flutter and React Native templates use a hand-written `AppContainer` like this one. The Android template lets Hilt do the creating: classes have an `@Inject` constructor, and `app/AppModule.kt` says which implementation sits behind each interface. The idea is the same: one file knows, and no class creates its own dependencies.
 
 ## 8. Fakes and tests
 

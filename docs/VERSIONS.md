@@ -15,6 +15,7 @@ kdev 每个平台模板选定的 SDK、工具链和依赖版本。生成项目�
 | Gradle | `gradle` | `9.6.0` | 构建工具 | Gradle version paired with AGP 9.5 and pinned through the wrapper. |
 | Android Gradle Plugin | `agp` | `9.5.2` | 构建工具 | Current stable AGP with built-in Kotlin support, so no separate kotlin-android plugin is needed. |
 | Kotlin | `kotlin` | `2.2.10` | 语言 / 工具链 | Kotlin version AGP 9.5.2 compiles with; the Compose compiler plugin must match it. |
+| KSP | `ksp` | `2.3.16` | 构建工具 | Runs Hilt's code generator; works with the Kotlin support built into AGP 9. |
 | JDK | `jdk` | `17+` | 语言 / 工具链 | AGP 9 requires at least JDK 17 to run Gradle; the JDK bundled with Android Studio works. |
 | Java bytecode target | `javaTarget` | `11` | 语言 / 工具链 | Android Studio's default for new projects; supported on every device from minSdk up. |
 | compileSdk | `compileSdk` | `37.2` | 系统版本 | Android 17 with minor API level 2 (release(37) { minorApiLevel = 2 }); Compose UI 1.13 from the Compose BOM requires compileSdk 37.1 or newer. |
@@ -22,7 +23,9 @@ kdev 每个平台模板选定的 SDK、工具链和依赖版本。生成项目�
 | minSdk | `minSdk` | `24` | 系统版本 | Android 7.0 covers nearly all active devices and is Android Studio's default. |
 | Compose BOM | `composeBom` | `2026.12.00` | 运行时依赖 | Latest stable BOM; keeps all Compose libraries on mutually tested versions. |
 | Activity Compose | `activityCompose` | `1.13.0` | 运行时依赖 | Latest stable release; provides setContent and edge-to-edge for ComponentActivity. |
-| Lifecycle | `lifecycle` | `2.11.1` | 运行时依赖 | Latest stable release; provides ViewModel, viewModelScope, viewModel() and collectAsStateWithLifecycle. |
+| Lifecycle | `lifecycle` | `2.11.1` | 运行时依赖 | Latest stable release; provides ViewModel, viewModelScope and collectAsStateWithLifecycle. |
+| Hilt | `hilt` | `2.61` | 运行时依赖 | Dependency injection recommended by Android; wiring mistakes fail the build instead of the running app. |
+| AndroidX Hilt | `androidxHilt` | `1.4.0` | 运行时依赖 | Provides hiltViewModel(), which also works for screens inside a navigation graph. |
 | Kotlin Coroutines | `coroutines` | `1.11.0` | 运行时依赖 | Latest stable release; built with Kotlin 2.2, so it works with the Kotlin version above. |
 | JUnit | `junit` | `4.13.2` | 测试 | Runner for local JVM unit tests that the Android Gradle Plugin supports out of the box. |
 | Kotlin Coroutines Test | `coroutinesTest` | `1.11.0` | 测试 | runTest and test dispatchers for ViewModel tests; same version as coroutines. |

@@ -1,7 +1,9 @@
 package __KDEV_APP_ID__.features.home.data
 
+import javax.inject.Inject
+
 /** Local data source with hard-coded tips, so the app runs without a backend. */
-class TipLocalDataSource {
+class TipLocalDataSource @Inject constructor() {
     suspend fun fetchTips(): List<TipDto> = listOf(
         TipDto(
             id = "layers",

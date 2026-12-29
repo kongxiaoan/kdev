@@ -52,11 +52,11 @@ Rules:
 2. A ViewModel never calls a DataSource directly; it goes through a Repository (or a UseCase).
 3. A Screen only talks to its own ViewModel.
 4. Every remote response goes through a Dto and a Mapper, even if the fields match the entity.
-5. Dependencies are created in `app/AppContainer` and passed in through constructors. Classes don't create their own dependencies.
+5. Dependencies are passed in through constructors; classes don't create their own. One file in `app/` decides which implementation is used: `AppContainer`, or the Hilt module `AppModule` on Android.
 
 ## Folders
 
-Each platform has `app/` (entry, `AppContainer`), `core/` (shared code) and `features/<feature>/{presentation,domain,data}/`. Tests mirror the source folders; fakes live in `features/<feature>/fakes/`.
+Each platform has `app/` (entry, `AppContainer` / `AppModule`), `core/` (shared code) and `features/<feature>/{presentation,domain,data}/`. Tests mirror the source folders; fakes live in `features/<feature>/fakes/`.
 
 ## Tiers: use only the layers a feature needs
 

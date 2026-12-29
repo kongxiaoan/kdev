@@ -70,6 +70,13 @@
       "reason": "Kotlin version AGP 9.5.2 compiles with; the Compose compiler plugin must match it."
     },
     {
+      "name": "KSP",
+      "key": "ksp",
+      "value": "2.3.16",
+      "kind": "build",
+      "reason": "Runs Hilt's code generator; works with the Kotlin support built into AGP 9."
+    },
+    {
       "name": "JDK",
       "key": "jdk",
       "value": "17+",
@@ -123,7 +130,21 @@
       "key": "lifecycle",
       "value": "2.11.1",
       "kind": "library",
-      "reason": "Latest stable release; provides ViewModel, viewModelScope, viewModel() and collectAsStateWithLifecycle."
+      "reason": "Latest stable release; provides ViewModel, viewModelScope and collectAsStateWithLifecycle."
+    },
+    {
+      "name": "Hilt",
+      "key": "hilt",
+      "value": "2.61",
+      "kind": "library",
+      "reason": "Dependency injection recommended by Android; wiring mistakes fail the build instead of the running app."
+    },
+    {
+      "name": "AndroidX Hilt",
+      "key": "androidxHilt",
+      "value": "1.4.0",
+      "kind": "library",
+      "reason": "Provides hiltViewModel(), which also works for screens inside a navigation graph."
     },
     {
       "name": "Kotlin Coroutines",

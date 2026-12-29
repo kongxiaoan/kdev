@@ -36,15 +36,18 @@ function targets(project: KdevProject, wanted?: string[]): Platform[] {
   return all.filter((p) => wanted.includes(p));
 }
 
-/** Templates for an existing project: the repo's templates/ from a source checkout, otherwise npm. */
-function loadTemplates(platforms: Platform[], opts: ModuleOptions): ResolvedTemplate[] {
+/**
+ * Templates for an existing project: the repo's templates/ from a source checkout, otherwise the npm version
+ * the project was created with, because a module has to build with that project's setup.
+ */
+function loadTemplates(project: KdevProject, platforms: Platform[], opts: ModuleOptions): ResolvedTemplate[] {
   const mode = opts.templates ?? "auto";
   const localRoot = opts.templateDir ? path.resolve(opts.templateDir) : findLocalTemplatesRoot();
   const useLocal = mode === "local" || Boolean(opts.templateDir) || (mode === "auto" && Boolean(localRoot));
   if (useLocal && !localRoot) throw new Error("No local templates found. Pass --template-dir <path-to-templates>.");
   const work = useLocal ? "" : fs.mkdtempSync(path.join(os.tmpdir(), "kdev-templates-"));
   return platforms.map((p) => {
-    const t = useLocal ? resolveLocalTemplate(p, localRoot!) : resolveNpmTemplate(p, opts.templateVersion ?? "latest", work);
+    const t = useLocal ? resolveLocalTemplate(p, localRoot!) : resolveNpmTemplate(p, opts.templateVersion ?? project.platforms[p].templateVersion, work);
     if (!t.manifest.module) {
       throw new Error(`${t.packageName}@${t.packageVersion} has no module support. Use a newer template: --template-version latest.`);
     }
@@ -73,7 +76,7 @@ export function createModule(name: string, opts: ModuleOptions = {}): ModuleResu
   const project = readProject(opts.cwd ?? process.cwd());
   assertNew(project, name);
   const platforms = targets(project, opts.platforms);
-  const templates = loadTemplates(platforms, opts);
+  const templates = loadTemplates(project, platforms, opts);
 
   // Plan and check everything before writing anything.
   const plan = templates.map((t) => {
@@ -236,7 +239,7 @@ export function addModule(source: string, opts: ModuleOptions = {}): ModuleResul
 
   const available = targets(project, opts.platforms).filter((p) => bundle.platforms[p]);
   if (!available.length) throw new Error(`The bundle has none of this project's platforms (${projectPlatforms(project).join(", ")}).`);
-  const templates = loadTemplates(available, opts);
+  const templates = loadTemplates(project, available, opts);
 
   const plan = templates.map((t) => {
     const outputDir = project.platforms[t.platform].outputDir;

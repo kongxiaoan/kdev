@@ -23,7 +23,7 @@ presentation  →  domain  ←  data
 | domain | entity (plain noun), \`<Verb><Object>UseCase\`, \`<Entity>Repository\` (interface) | Business concepts and rules; no UI, network or database imports |
 | data | \`<Entity>RepositoryImpl\`, \`<Entity>RemoteDataSource\`, \`<Entity>LocalDataSource\`, \`<Entity>Dto\`, \`<Entity>Mapper\` | Get and store data; implements domain interfaces |
 
-Rules: dependencies point to domain; a ViewModel never calls a DataSource directly; every remote response goes through a Dto and a Mapper; dependencies are created in \`app/AppContainer\` and passed through constructors; class names are identical on every platform (file names follow each language).
+Rules: dependencies point to domain; a ViewModel never calls a DataSource directly; every remote response goes through a Dto and a Mapper; dependencies are passed through constructors and wired in \`app/\` (\`AppContainer\`, or the Hilt module \`AppModule\` on Android); class names are identical on every platform (file names follow each language).
 
 ### Tiers: use only the layers a feature needs
 

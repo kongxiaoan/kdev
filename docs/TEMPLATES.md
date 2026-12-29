@@ -112,9 +112,9 @@ App ID 的规则（CLI 会校验）：至少两段，用 `.` 分隔，每段以�
 | | `TipMapper` | `TipDto` → `Tip`：`text` 去掉首尾空白后作为 `body` |
 | | `TipLocalDataSource` | `fetchTips()` 返回下面三条 |
 | | `TipRepositoryImpl` | 调 `TipLocalDataSource` 并用 `TipMapper` 转换 |
-| app | `AppContainer` | 手写依赖注入：创建 `TipLocalDataSource` → `TipRepositoryImpl` → `GetTipsUseCase`，提供 `HomeViewModel` |
+| app | `AppContainer` | 手写依赖注入：创建 `TipLocalDataSource` → `TipRepositoryImpl` → `GetTipsUseCase`，提供 `HomeViewModel`。Android 上是 `AppModule`，一个 Hilt module，把 `TipRepository` 绑定到 `TipRepositoryImpl` |
 
-方法名在四个平台上保持一致：`TipLocalDataSource.fetchTips()`、`TipMapper.toEntity(dto)`、`TipRepository.getTips()`、`HomeViewModel.refresh()`。`AppContainer` 按各平台习惯提供 ViewModel：iOS、Flutter 是 `homeViewModel()`，Android 是 `homeViewModelFactory`（`ViewModelProvider.Factory`），React Native 的 ViewModel 是 hook，所以容器只提供 `getTipsUseCase`，由组件调用 `useHomeViewModel(container.getTipsUseCase)`。
+方法名在四个平台上保持一致：`TipLocalDataSource.fetchTips()`、`TipMapper.toEntity(dto)`、`TipRepository.getTips()`、`HomeViewModel.refresh()`。`AppContainer` 按各平台习惯提供 ViewModel：iOS、Flutter 是 `homeViewModel()`；Android 由 Hilt 提供，`MainActivity` 里调 `hiltViewModel()`；React Native 的 ViewModel 是 hook，所以容器只提供 `getTipsUseCase`，由组件调用 `useHomeViewModel(container.getTipsUseCase)`。
 
 示例数据（`id` / `title` / `text`）：
 
@@ -146,7 +146,11 @@ App ID 的规则（CLI 会校验）：至少两段，用 `.` 分隔，每段以�
 
 ## 6.1 依赖注入
 
-第一版四个平台都用手写的 `AppContainer`，不引入 Hilt、get_it 等框架，这样四个平台的组装方式完全一致，也少一层学习成本。
+Android 用 Hilt：这是 Android 官方推荐的做法，Android 开发者本来就熟，漏了绑定编译就会报错。`app/AppModule.kt` 把每个 Repository 接口绑定到它的实现，其他类只要给构造函数加 `@Inject`。
+
+iOS、Flutter、React Native 没有这样公认的标准，用手写的 `AppContainer`。
+
+规则在每个平台都一样：依赖通过构造函数传进来，用哪个实现只由 `app/` 里的一个文件决定。单元测试直接调构造函数、传入 Fake，不启动 Hilt。
 
 ## 7. 版本记录
 

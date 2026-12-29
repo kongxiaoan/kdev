@@ -80,7 +80,7 @@ const moduleTemplateOptions = (c: Command) =>
   c
     .addOption(new Option("--templates <source>", "where module templates come from").choices(["auto", "npm", "local"]).default("auto"))
     .option("--template-dir <path>", "use templates from this directory")
-    .option("--template-version <version>", "npm version or tag of the template packages", "latest")
+    .option("--template-version <version>", "npm version or tag of the template packages (default: the one the project was created with)")
     .option("--platforms <list>", "only these platforms (comma-separated); default: all platforms of the project");
 type ModuleCliOptions = { templates?: "auto" | "npm" | "local"; templateDir?: string; templateVersion?: string; platforms?: string };
 const toModuleOptions = (o: ModuleCliOptions) => ({
