@@ -85,6 +85,8 @@ test("MCP server lists tools and answers calls", { skip: !templatesReady && "tem
 
     const check = parse(await client.callTool({ name: "kdev_check", arguments: { projectDir: dir } }));
     assert.equal(check.ok, true);
+    const strict = parse(await client.callTool({ name: "kdev_check", arguments: { projectDir: dir, strict: true } }));
+    assert.equal(strict.ok, false, "the project isn't in git");
 
     const info = parse(await client.callTool({ name: "kdev_project_info", arguments: { projectDir: dir } }));
     assert.equal(info.appId, "com.example.myshop");

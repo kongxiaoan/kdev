@@ -183,13 +183,16 @@ export function buildServer(version: string): McpServer {
       title: "Check the code",
       description:
         "Checks the finished code on every platform against the architecture and the feature specs: layers, names, dependency direction, use of other features, and whether every class and test case in the spec exists on every platform. Also points out screens, UseCases, Repositories and DataSources that are not in the spec. Run it after implementing a feature, fix every error, and tell the user about the warnings. It doesn't compile the code or judge whether it is correct.",
-      inputSchema: { projectDir },
+      inputSchema: {
+        projectDir,
+        strict: z.boolean().optional().describe("Code outside the spec is an error, and so is a spec that differs from the last git commit. Never edit or commit a spec just to make this pass: ask the user."),
+      },
       annotations: { readOnlyHint: true },
     },
     async (args) => {
       try {
         const project = readProject(args.projectDir ?? process.cwd());
-        return json({ root: project.root, ...checkProject(project) });
+        return json({ root: project.root, ...checkProject(project, { strict: args.strict }) });
       } catch (err) {
         return fail(err);
       }

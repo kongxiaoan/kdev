@@ -1,6 +1,7 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { checkNames, classify, Layer } from "./conventions";
+import { capture } from "./exec";
 import { featureFiles, FeatureFile, InventoryFeature, inventory, isTestPath, sourceFiles } from "./inventory";
 import { KdevProject } from "./project";
 import { declaredClasses, parseSpec } from "./spec";
@@ -20,6 +21,11 @@ export interface CheckResult {
   issues: CheckIssue[];
   features: number;
   files: number;
+}
+
+export interface CheckOptions {
+  /** Code outside the spec is an error, and so is a spec that differs from the last commit. */
+  strict?: boolean;
 }
 
 /** Roles whose appearance outside the spec means the code went beyond the plan. */
@@ -44,7 +50,7 @@ const FORBIDDEN: Record<Layer, { layers: Layer[]; why: string }> = {
  * Checks the finished code against the conventions and the specs. It works from file locations and
  * the project's own class names, so one implementation covers Kotlin, Swift, Dart and TypeScript.
  */
-export function checkProject(project: KdevProject): CheckResult {
+export function checkProject(project: KdevProject, { strict = false }: CheckOptions = {}): CheckResult {
   const issues: CheckIssue[] = [];
   const add = (i: CheckIssue) => issues.push(i);
 
@@ -76,7 +82,8 @@ export function checkProject(project: KdevProject): CheckResult {
     for (const f of own) if (f.layer) checkDependencies(f, f.layer, byName, add);
   }
 
-  checkSpecs(project, features, files, add);
+  checkSpecs(project, features, files, strict ? "error" : "warning", add);
+  if (strict) checkSpecsCommitted(project, add);
 
   // Platforms: classes that exist on some of a feature's platforms only
   for (const feature of features) {
@@ -114,7 +121,7 @@ function checkDependencies(file: FeatureFile & { code: string }, layer: Layer, b
   }
 }
 
-function checkSpecs(project: KdevProject, features: InventoryFeature[], files: Array<FeatureFile & { code: string }>, add: (i: CheckIssue) => void): void {
+function checkSpecs(project: KdevProject, features: InventoryFeature[], files: Array<FeatureFile & { code: string }>, outside: CheckIssue["severity"], add: (i: CheckIssue) => void): void {
   const specDir = path.join(project.root, "spec", "features");
   if (fs.existsSync(specDir)) {
     for (const file of fs.readdirSync(specDir).filter((f) => /\.ya?ml$/.test(f))) {
@@ -136,7 +143,7 @@ function checkSpecs(project: KdevProject, features: InventoryFeature[], files: A
   for (const feature of features) {
     const spec = feature.spec;
     if (!spec) {
-      add({ severity: "warning", rule: "spec", where: feature.feature, message: `No spec in spec/features/${feature.feature}.yaml, so the code can't be compared with a plan.` });
+      add({ severity: outside, rule: "spec", where: feature.feature, message: `No spec in spec/features/${feature.feature}.yaml, so the code can't be compared with a plan.` });
       continue;
     }
     if (!feature.platforms.length) {
@@ -171,8 +178,23 @@ function checkSpecs(project: KdevProject, features: InventoryFeature[], files: A
       if (c.role === "UseCase" && spec.tier !== "T3") {
         add({ severity: "error", rule: "tier", where: feature.feature, message: `The spec says ${spec.tier}, but the code has ${c.name}. Raise the tier to T3 or remove it.` });
       } else if (PLANNED_ROLES.has(c.role) && !planned.has(c.name)) {
-        add({ severity: "warning", rule: "spec", where: feature.feature, message: `${c.name} (${c.platforms.join(", ")}) is not in the spec. Was it part of the plan?` });
+        add({ severity: outside, rule: "spec", where: feature.feature, message: `${c.name} (${c.platforms.join(", ")}) is not in the spec. Was it part of the plan?` });
       }
     }
+  }
+}
+
+/** The committed specs are the approved ones, so an agent can't make the check pass by editing them. */
+function checkSpecsCommitted(project: KdevProject, add: (i: CheckIssue) => void): void {
+  const git = (...args: string[]) => capture(["git", ...args, "--", "spec/features"], project.root).split("\0").filter(Boolean);
+  let changed: string[];
+  try {
+    changed = [...git("diff", "--name-only", "--relative", "-z", "HEAD"), ...git("ls-files", "--others", "--exclude-standard", "-z")];
+  } catch {
+    add({ severity: "error", rule: "spec", where: "spec/features", message: "Strict mode compares the specs with the last commit. Put the project in git and commit the approved specs." });
+    return;
+  }
+  for (const where of changed) {
+    add({ severity: "error", rule: "spec", where, message: "Differs from the last commit. If the user approved this change, commit it; otherwise restore the file." });
   }
 }

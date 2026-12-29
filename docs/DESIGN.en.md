@@ -237,7 +237,7 @@ Naming and location rules for tests are in [mobile conventions, section 8](conve
 | Tier matches | The spec says T2 but the code has a UseCase: raise the tier or delete it |
 | Feature boundaries | Feature A references feature B's `data/` directly |
 
-Class names are the same on every platform, so one implementation covers Swift, Kotlin, Dart and TypeScript: it blanks out comments and strings, then looks at which of the project's own classes each file mentions and which layer they are in. There is no parser and no build.
+Class names are the same on every platform, so one implementation covers Swift, Kotlin, Dart and TypeScript: it blanks out comments and strings, then looks at which of the project's own classes each file mentions and which layer they are in. There is no parser and no build. With `--strict`, code outside the spec is an error, and the specs must match the last git commit, which stands for the approved version.
 
 Not implemented yet: third-party imports in domain (a network or UI library), module boundaries beyond features, and rule levels in `kdev.json`.
 
