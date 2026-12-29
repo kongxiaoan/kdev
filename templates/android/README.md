@@ -15,7 +15,7 @@ apps/android/
   gradlew, gradlew.bat, gradle/wrapper/
   app/build.gradle.kts
   app/src/main/java/<app id path>/
-    app/                             <Name>Application, MainActivity, AppContainer
+    app/                             <Name>Application, MainActivity, AppModule
     features/home/
       presentation/                  HomeScreen, HomeViewModel, HomeUiState
       domain/                        Tip, GetTipsUseCase, TipRepository
@@ -30,7 +30,7 @@ apps/android/
 
 - **Sample feature `home`** (tier T3, all four roles end to end: `HomeScreen` → `HomeViewModel` → `GetTipsUseCase` → `TipRepository` → `TipLocalDataSource`): a list of tips read from a local data source, with loading, error (with retry) and list states. `GetTipsUseCase` holds the business rule (hide tips without a body, sort by title). The same feature, class names and test case ids exist in every kdev platform template.
 - **MVVM with StateFlow**: `HomeViewModel` extends `androidx.lifecycle.ViewModel` and exposes `uiState: StateFlow<HomeUiState>`; `HomeScreen` collects it with `collectAsStateWithLifecycle()`.
-- **Manual dependency injection**: `AppContainer` builds `TipLocalDataSource` → `TipRepositoryImpl` → `GetTipsUseCase` and exposes a `ViewModelProvider.Factory` for `HomeViewModel`. No Hilt.
+- **Hilt**: `AppModule` binds `TipRepository` to `TipRepositoryImpl`; the other classes have `@Inject` constructors, `HomeViewModel` is a `@HiltViewModel` and `MainActivity` gets it with `hiltViewModel()`. A missing binding fails the build. Unit tests call the constructors directly and don't start Hilt.
 - **Tests**: local JVM unit tests with JUnit 4, `kotlinx-coroutines-test` and a hand-written `FakeTipRepository`. No mocking framework.
 
 ## Requirements
@@ -52,7 +52,7 @@ Run in `apps/android/`:
 
 ## Modules
 
-`kdev module create <name>` renders `module/` into `apps/android/<kebab-name>/`: a Gradle Android library module (namespace `<app id>.<snake_name>`, Compose enabled) with a marker object `<Pascal>Module`, its test `<Pascal>ModuleTest.exposes_module_name`, an empty `features/` folder for features laid out like the app's, and an `AGENTS.md` with the module's commands and dependency rules.
+`kdev module create <name>` renders `module/` into `apps/android/<kebab-name>/`: a Gradle Android library module (namespace `<app id>.<snake_name>`, Compose and Hilt enabled) with a marker object `<Pascal>Module`, its test `<Pascal>ModuleTest.exposes_module_name`, an empty `features/` folder for features laid out like the app's, and an `AGENTS.md` with the module's commands and dependency rules.
 
 The CLI then wires it in:
 
@@ -70,6 +70,7 @@ The module uses only libraries already in the version catalog, so it adds no new
 | Gradle | `gradle` | 9.6.0 | build | Gradle version paired with AGP 9.5 and pinned through the wrapper. |
 | Android Gradle Plugin | `agp` | 9.5.2 | build | Current stable AGP with built-in Kotlin support, so no separate kotlin-android plugin is needed. |
 | Kotlin | `kotlin` | 2.2.10 | toolchain | Kotlin version AGP 9.5.2 compiles with; the Compose compiler plugin must match it. |
+| KSP | `ksp` | 2.3.16 | build | Runs Hilt's code generator; works with the Kotlin support built into AGP 9. |
 | JDK | `jdk` | 17+ | toolchain | AGP 9 requires at least JDK 17 to run Gradle; the JDK bundled with Android Studio works. |
 | Java bytecode target | `javaTarget` | 11 | toolchain | Android Studio's default for new projects; supported on every device from minSdk up. |
 | compileSdk | `compileSdk` | 37.2 | platform | Android 17 with minor API level 2 (release(37) { minorApiLevel = 2 }); Compose UI 1.13 from the Compose BOM requires compileSdk 37.1 or newer. |
@@ -77,7 +78,9 @@ The module uses only libraries already in the version catalog, so it adds no new
 | minSdk | `minSdk` | 24 | platform | Android 7.0 covers nearly all active devices and is Android Studio's default. |
 | Compose BOM | `composeBom` | 2026.12.00 | library | Latest stable BOM; keeps all Compose libraries on mutually tested versions. |
 | Activity Compose | `activityCompose` | 1.13.0 | library | Latest stable release; provides setContent and edge-to-edge for ComponentActivity. |
-| Lifecycle | `lifecycle` | 2.11.1 | library | Latest stable release; provides ViewModel, viewModelScope, viewModel() and collectAsStateWithLifecycle. |
+| Lifecycle | `lifecycle` | 2.11.1 | library | Latest stable release; provides ViewModel, viewModelScope and collectAsStateWithLifecycle. |
+| Hilt | `hilt` | 2.61 | library | Dependency injection recommended by Android; wiring mistakes fail the build instead of the running app. |
+| AndroidX Hilt | `androidxHilt` | 1.4.0 | library | Provides hiltViewModel(), which also works for screens inside a navigation graph. |
 | Kotlin Coroutines | `coroutines` | 1.11.0 | library | Latest stable release; built with Kotlin 2.2, so it works with the Kotlin version above. |
 | JUnit | `junit` | 4.13.2 | test | Runner for local JVM unit tests that the Android Gradle Plugin supports out of the box. |
 | Kotlin Coroutines Test | `coroutinesTest` | 1.11.0 | test | runTest and test dispatchers for ViewModel tests; same version as coroutines. |

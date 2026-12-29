@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { parse } from "yaml";
 import { createApp } from "../src/commands/create-app";
 import { addModule, createModule, listModules, packModule, removeModule } from "../src/commands/module";
-import { templatesReady } from "./helpers";
+import { generateProject, templatesReady } from "./helpers";
 
 const quiet = () => {};
 
@@ -104,5 +104,29 @@ test("module create / list / pack / remove / add", { skip: !templatesReady && "t
     assert.equal(listModules(blog).modules[0].source, bundle);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test("modules use the template version the project was created with", { skip: (!templatesReady && "templates not found") || (process.platform === "win32" && "uses a shell script as npm") }, async () => {
+  const { dir, cleanup } = await generateProject();
+  const oldPath = process.env.PATH;
+  try {
+    const file = path.join(dir, "kdev.json");
+    const config = JSON.parse(fs.readFileSync(file, "utf8"));
+    config.platforms.android.templateVersion = "0.5.0";
+    fs.writeFileSync(file, JSON.stringify(config));
+
+    // A stand-in for npm that only reports which package it was asked for.
+    const bin = path.join(dir, "bin");
+    fs.mkdirSync(bin);
+    fs.writeFileSync(path.join(bin, "npm"), '#!/bin/sh\necho "asked for $2" >&2\nexit 1\n', { mode: 0o755 });
+    process.env.PATH = `${bin}${path.delimiter}${oldPath}`;
+
+    const create = (templateVersion?: string) => () => createModule("payment", { cwd: dir, platforms: ["android"], templates: "npm", templateVersion, log: () => {} });
+    assert.throws(create(), /asked for @kongpingan\/kdev-template-android@0\.5\.0/);
+    assert.throws(create("latest"), /asked for @kongpingan\/kdev-template-android@latest/);
+  } finally {
+    process.env.PATH = oldPath;
+    cleanup();
   }
 });

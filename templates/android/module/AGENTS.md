@@ -23,7 +23,7 @@ Run in `apps/android/`:
 
 ## Wiring and dependency rules
 
-- The module is included in `settings.gradle.kts` and the app depends on it with `implementation(project(":__KDEV_MODULE_KEBAB__"))`. Wire its classes into the app in `app/AppContainer.kt`, like the app's own features.
+- The module is included in `settings.gradle.kts` and the app depends on it with `implementation(project(":__KDEV_MODULE_KEBAB__"))`. Hilt works here as in the app: `@Inject` constructors and `@HiltViewModel`. Bind the module's Repository interfaces in the app's `app/AppModule.kt`, like the app's own features.
 - **app → module only.** This module must never depend on `:app`.
 - **Between modules, only the domain layer.** Another module may use this module's `features/*/domain` types (entities, repository interfaces, use cases), never its `data` or `presentation` classes, and the reverse.
 - Add libraries through `../gradle/libs.versions.toml`, never with hard-coded versions here.

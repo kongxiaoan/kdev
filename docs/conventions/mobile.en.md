@@ -127,7 +127,7 @@ These are defaults, and a template may replace them. Whatever you use, naming an
 |---|---|---|---|---|
 | UI | SwiftUI | Jetpack Compose | Flutter | React Native |
 | ViewModel | `@Observable` class | `androidx.lifecycle.ViewModel` + `StateFlow` | `ChangeNotifier` | A hook, `useOrderListViewModel`, in `OrderListViewModel.ts` |
-| Dependency injection | Hand-written `AppContainer` | Hand-written `AppContainer` | Hand-written `AppContainer` | Hand-written `AppContainer` |
+| Dependency injection | Hand-written `AppContainer` | Hilt, interfaces bound in `AppModule` | Hand-written `AppContainer` | Hand-written `AppContainer` |
 | Async | async/await | Coroutines | Future/Stream | Promise |
 | Project generation | XcodeGen (`project.yml`) | Gradle KTS | `flutter create` + kdev's files | Official CLI + kdev's files |
 

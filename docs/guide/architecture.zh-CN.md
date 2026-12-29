@@ -365,7 +365,7 @@ class OrderListViewModel : ViewModel() {
 }
 ```
 
-kdev 的模板在四个平台上都用手写的 `AppContainer`，组装方式完全一致。项目变大以后，可以换成 Hilt、get_it 这类框架，道理不变。
+kdev 的 iOS、Flutter、React Native 模板就用这样手写的 `AppContainer`。Android 模板交给 Hilt 来创建：类的构造函数加 `@Inject`，`app/AppModule.kt` 写明每个接口用哪个实现。道理是一样的：只有一个文件知道用哪个实现，各个类不自己创建依赖。
 
 ## 8. Fake 与测试
 
