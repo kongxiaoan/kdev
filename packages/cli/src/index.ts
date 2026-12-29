@@ -264,10 +264,11 @@ projectCommand(program.command("test [target]").description("Run tests for a cla
 program
   .command("check")
   .description("Check the code on every platform against the architecture and the feature specs")
+  .option("--strict", "fail on code outside the spec, and on specs that differ from the last commit")
   .option("--json", "print JSON")
-  .action((opts: { json?: boolean }) => {
+  .action((opts: { strict?: boolean; json?: boolean }) => {
     const project = readProject(process.cwd());
-    const result = checkProject(project);
+    const result = checkProject(project, { strict: opts.strict });
     if (opts.json) {
       console.log(JSON.stringify({ root: project.root, ...result }, null, 2));
     } else {

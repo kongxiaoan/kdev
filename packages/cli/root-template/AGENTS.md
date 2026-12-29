@@ -33,7 +33,7 @@ Run kdev commands from this folder or any folder below it; kdev finds `kdev.json
 
 1. Analyze first: run `kdev_analyze_requirement` (or `kdev analyze`), work through its checklist — relation to existing features, tier, future extension, multiple implementations, platforms — and write the plan as `spec/features/<feature>.yaml`. Validate it with `kdev_validate_plan` and get the user's approval before writing code.
 2. On each platform in `kdev.json` (unless the user asked for fewer): create the classes with the spec's names, write the spec's tests first, then implement one layer at a time (data → domain → presentation), running that platform's tests after each layer.
-3. Run `kdev_check` (or `kdev check`) when the code is written. Fix every error, and tell the user about the warnings: they point at code that isn't in the approved plan.
+3. Run `kdev_check` (or `kdev check`) when the code is written. Fix every error, and tell the user about the warnings: they point at code that isn't in the approved plan. If the code needs something the spec doesn't have, ask the user first; never change an approved spec just to make the check pass.
 4. Don't change versions recorded in `kdev.json` silently.
 
 ## Layers

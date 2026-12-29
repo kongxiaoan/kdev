@@ -1,4 +1,5 @@
 import { strict as assert } from "node:assert";
+import { execFileSync } from "node:child_process";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { test } from "node:test";
@@ -104,4 +105,56 @@ test("a UseCase in a T2 feature, a vague name and an unreadable spec are errors"
   assert.ok(r.has("error", /The spec says T2, but the code has GetTipsUseCase/));
   assert.ok(r.has("error", /TipManager: "Manager" doesn't say which layer/));
   assert.ok(r.has("error", /broken\.yaml: Can't read the spec/));
+});
+
+const git = (dir: string, ...args: string[]) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", ...args], { cwd: dir, stdio: "ignore" });
+
+test("strict: code outside the spec, or without one, is an error", { skip }, async () => {
+  const { dir, cleanup } = await generateProject();
+  try {
+    write(path.join(dir, HOME.android, "domain/SyncTipsUseCase.kt"), "class SyncTipsUseCase\n");
+    write(path.join(dir, HOME.android, "../about/presentation/AboutScreen.kt"), "fun AboutScreen() {}\n");
+    git(dir, "init", "-q");
+    git(dir, "add", "-A");
+    git(dir, "commit", "-qm", "all");
+    const project = readProject(dir);
+    assert.equal(checkProject(project).ok, true);
+    const strict = checkProject(project, { strict: true });
+    assert.equal(strict.ok, false);
+    const errors = strict.issues.filter((i) => i.severity === "error").map((i) => i.message);
+    assert.equal(errors.length, 2);
+    assert.ok(errors.some((m) => /SyncTipsUseCase \(android\) is not in the spec/.test(m)));
+    assert.ok(errors.some((m) => /No spec in spec\/features\/about\.yaml/.test(m)));
+  } finally {
+    cleanup();
+  }
+});
+
+test("strict: the specs must match the last commit, also in a subfolder of the repository", { skip }, async () => {
+  const { dir, cleanup } = await generateProject();
+  const repo = path.dirname(dir);
+  const specs = path.join(dir, "spec/features");
+  const strict = () => checkProject(readProject(dir), { strict: true }).issues.filter((i) => i.severity === "error");
+  try {
+    assert.match(strict()[0].message, /Put the project in git/);
+    git(repo, "init", "-q");
+    assert.match(strict()[0].message, /Put the project in git/, "no commit yet");
+    git(repo, "add", "-A");
+    git(repo, "commit", "-qm", "approved");
+    assert.deepEqual(strict(), []);
+
+    append(path.join(specs, "home.yaml"), "# edited\n");
+    write(path.join(specs, "new.yaml"), "feature: new\ntier: T0\n");
+    assert.deepEqual(strict().map((i) => i.where).sort(), ["spec/features/home.yaml", "spec/features/new.yaml"]);
+    git(repo, "add", "-A");
+    assert.equal(strict().length, 2, "staged is not committed");
+    assert.equal(checkProject(readProject(dir)).ok, true, "the default ignores git");
+    git(repo, "commit", "-qm", "approved too");
+    assert.deepEqual(strict(), []);
+
+    fs.rmSync(path.join(specs, "new.yaml"));
+    assert.deepEqual(strict().map((i) => i.where), ["spec/features/new.yaml"]);
+  } finally {
+    cleanup();
+  }
 });
