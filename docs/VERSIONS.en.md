@@ -8,7 +8,7 @@ The SDK, toolchain and dependency versions each platform template picks. They ar
 
 ## Android
 
-`@kongpingan/kdev-template-android@0.5.0`
+`@kongpingan/kdev-template-android@0.6.0`
 
 | Name | Key | Version / value | Kind | Reason |
 |---|---|---|---|---|
@@ -32,7 +32,7 @@ The SDK, toolchain and dependency versions each platform template picks. They ar
 
 ## iOS
 
-`@kongpingan/kdev-template-ios@0.5.0`
+`@kongpingan/kdev-template-ios@0.6.0`
 
 | Name | Key | Version / value | Kind | Reason |
 |---|---|---|---|---|
@@ -45,7 +45,7 @@ The SDK, toolchain and dependency versions each platform template picks. They ar
 
 ## Flutter
 
-`@kongpingan/kdev-template-flutter@0.5.0`
+`@kongpingan/kdev-template-flutter@0.6.0`
 
 | Name | Key | Version / value | Kind | Reason |
 |---|---|---|---|---|
@@ -63,7 +63,7 @@ The SDK, toolchain and dependency versions each platform template picks. They ar
 
 ## React Native
 
-`@kongpingan/kdev-template-rn@0.5.0`
+`@kongpingan/kdev-template-rn@0.6.0`
 
 | Name | Key | Version / value | Kind | Reason |
 |---|---|---|---|---|

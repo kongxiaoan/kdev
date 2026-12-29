@@ -8,7 +8,7 @@ kdev 每个平台模板选定的 SDK、工具链和依赖版本。生成项目�
 
 ## Android
 
-`@kongpingan/kdev-template-android@0.5.0`
+`@kongpingan/kdev-template-android@0.6.0`
 
 | 名称 | key | 版本 / 取值 | 类别 | 选择理由 |
 |---|---|---|---|---|
@@ -32,7 +32,7 @@ kdev 每个平台模板选定的 SDK、工具链和依赖版本。生成项目�
 
 ## iOS
 
-`@kongpingan/kdev-template-ios@0.5.0`
+`@kongpingan/kdev-template-ios@0.6.0`
 
 | 名称 | key | 版本 / 取值 | 类别 | 选择理由 |
 |---|---|---|---|---|
@@ -45,7 +45,7 @@ kdev 每个平台模板选定的 SDK、工具链和依赖版本。生成项目�
 
 ## Flutter
 
-`@kongpingan/kdev-template-flutter@0.5.0`
+`@kongpingan/kdev-template-flutter@0.6.0`
 
 | 名称 | key | 版本 / 取值 | 类别 | 选择理由 |
 |---|---|---|---|---|
@@ -63,7 +63,7 @@ kdev 每个平台模板选定的 SDK、工具链和依赖版本。生成项目�
 
 ## React Native
 
-`@kongpingan/kdev-template-rn@0.5.0`
+`@kongpingan/kdev-template-rn@0.6.0`
 
 | 名称 | key | 版本 / 取值 | 类别 | 选择理由 |
 |---|---|---|---|---|
