@@ -197,11 +197,10 @@ function checkSpecs(project: KdevProject, features: InventoryFeature[], files: A
  */
 function checkSpecsApproved(project: KdevProject, approved: string, add: (i: CheckIssue) => void): string | undefined {
   const git = (...args: string[]) => capture(["git", ...args], project.root);
-  const specs = (...args: string[]) => git(...args, "--", "spec/features").split("\0").filter(Boolean);
   let commit: string;
   try {
     if (!/^\w[\w./~-]*$/.test(approved)) throw new Error("not a commit");
-    commit = git("rev-parse", "--verify", "--quiet", approved).trim();
+    commit = git("rev-parse", "--verify", "--quiet", `${approved}^{commit}`).trim();
   } catch {
     const message =
       approved === "HEAD"
@@ -210,10 +209,27 @@ function checkSpecsApproved(project: KdevProject, approved: string, add: (i: Che
     add({ severity: "error", rule: "spec", where: "spec/features", message });
     return undefined;
   }
-  const changed = [...specs("diff", "--name-only", "--relative", "-z", commit), ...specs("ls-files", "--others", "--exclude-standard", "-z")];
+  const before = approvedSpecs(git("ls-tree", "-z", commit, "--", "spec/features/"));
+  const now = specFiles(project);
+  // Comparing contents, not `git diff`: ignore rules and assume-unchanged would hide a changed spec from it.
+  const hashes = now.length ? git("hash-object", "--", ...now).trim().split("\n") : [];
+  const changed = [...now.filter((f, i) => before.get(f) !== hashes[i]), ...[...before.keys()].filter((f) => !now.includes(f))];
   const next = approved === "HEAD" ? "commit it" : "commit it and pass the new commit";
   for (const where of changed) {
     add({ severity: "error", rule: "spec", where, message: `Differs from the approved version in ${commit.slice(0, 10)}. If the user approved this change, ${next}; otherwise restore the file.` });
   }
   return commit;
+}
+
+const isSpec = (file: string) => /\.ya?ml$/.test(file);
+
+function specFiles(project: KdevProject): string[] {
+  const dir = path.join(project.root, "spec", "features");
+  return fs.existsSync(dir) ? fs.readdirSync(dir).filter(isSpec).map((f) => `spec/features/${f}`) : [];
+}
+
+/** Spec path to blob id, from `git ls-tree -z`: "<mode> <type> <id>\t<path>\0". */
+function approvedSpecs(tree: string): Map<string, string> {
+  const entries = tree.split("\0").filter(Boolean).map((line) => line.split("\t"));
+  return new Map(entries.filter(([, file]) => isSpec(file)).map(([meta, file]) => [file, meta.split(" ")[2]]));
 }

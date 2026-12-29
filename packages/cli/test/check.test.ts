@@ -180,11 +180,32 @@ test("approved: a spec the agent committed itself is still an error", { skip }, 
     assert.match(r.issues[0].message, new RegExp(sha.slice(0, 10)));
     assert.equal(check("HEAD").ok, true);
 
-    for (const bad of ["0123456789", "--output=x", "a b", ""]) {
+    git(dir, "tag", "-a", "v1", "-m", "v1", sha);
+    assert.equal(check("v1").approvedCommit, sha, "a tag is resolved to its commit");
+
+    for (const bad of ["0123456789", "0123456789".repeat(4), "--output=x", "a b", ""]) {
       const issue = check(bad).issues[0];
       assert.match(issue.message, /Can't find the approved commit/);
       assert.equal(issue.severity, "error");
     }
+  } finally {
+    cleanup();
+  }
+});
+
+test("approved: hiding a changed spec from git doesn't help", { skip }, async () => {
+  const { dir, cleanup } = await generateProject();
+  const errors = () => checkProject(readProject(dir), { approved: "HEAD" }).issues.filter((i) => i.severity === "error").map((i) => i.where);
+  try {
+    git(dir, "init", "-q");
+    git(dir, "add", "-A");
+    git(dir, "commit", "-qm", "approved");
+    assert.deepEqual(errors(), []);
+    append(path.join(dir, ".git/info/exclude"), "new.yaml\n");
+    write(path.join(dir, "spec/features/new.yaml"), "feature: new\ntier: T0\n");
+    append(path.join(dir, "spec/features/home.yaml"), "# edited\n");
+    git(dir, "update-index", "--assume-unchanged", "spec/features/home.yaml");
+    assert.deepEqual(errors().sort(), ["spec/features/home.yaml", "spec/features/new.yaml"]);
   } finally {
     cleanup();
   }
