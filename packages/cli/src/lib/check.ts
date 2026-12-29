@@ -14,6 +14,8 @@ export interface CheckIssue {
   line?: number;
   platform?: string;
   message: string;
+  /** The files the issue is about, when `where` is a feature. */
+  files?: string[];
 }
 
 export interface CheckResult {
@@ -21,11 +23,15 @@ export interface CheckResult {
   issues: CheckIssue[];
   features: number;
   files: number;
+  /** In strict mode, the commit the specs were compared with. */
+  approvedCommit?: string;
 }
 
 export interface CheckOptions {
-  /** Code outside the spec is an error, and so is a spec that differs from the last commit. */
+  /** Code outside the spec is an error, and so is a spec that differs from the approved commit. */
   strict?: boolean;
+  /** The commit whose specs the user approved. Turns on strict mode; the last commit by default. */
+  approved?: string;
 }
 
 /** Roles whose appearance outside the spec means the code went beyond the plan. */
@@ -50,7 +56,7 @@ const FORBIDDEN: Record<Layer, { layers: Layer[]; why: string }> = {
  * Checks the finished code against the conventions and the specs. It works from file locations and
  * the project's own class names, so one implementation covers Kotlin, Swift, Dart and TypeScript.
  */
-export function checkProject(project: KdevProject, { strict = false }: CheckOptions = {}): CheckResult {
+export function checkProject(project: KdevProject, { approved, strict = approved !== undefined }: CheckOptions = {}): CheckResult {
   const issues: CheckIssue[] = [];
   const add = (i: CheckIssue) => issues.push(i);
 
@@ -83,7 +89,7 @@ export function checkProject(project: KdevProject, { strict = false }: CheckOpti
   }
 
   checkSpecs(project, features, files, strict ? "error" : "warning", add);
-  if (strict) checkSpecsCommitted(project, add);
+  const approvedCommit = strict ? checkSpecsApproved(project, approved ?? "HEAD", add) : undefined;
 
   // Platforms: classes that exist on some of a feature's platforms only
   for (const feature of features) {
@@ -96,7 +102,7 @@ export function checkProject(project: KdevProject, { strict = false }: CheckOpti
   }
 
   issues.sort((a, b) => Number(a.severity === "warning") - Number(b.severity === "warning"));
-  return { ok: !issues.some((i) => i.severity === "error"), issues, features: features.length, files: files.length };
+  return { ok: !issues.some((i) => i.severity === "error"), issues, features: features.length, files: files.length, approvedCommit };
 }
 
 function checkDependencies(file: FeatureFile & { code: string }, layer: Layer, byName: Map<string, FeatureFile[]>, add: (i: CheckIssue) => void): void {
@@ -174,27 +180,40 @@ function checkSpecs(project: KdevProject, features: InventoryFeature[], files: A
     }
 
     const planned = new Set(declared.map((c) => c.name));
+    const filesOf = (name: string) => files.filter((f) => f.feature === feature.feature && f.name === name).map((f) => f.path);
     for (const c of feature.classes) {
       if (c.role === "UseCase" && spec.tier !== "T3") {
-        add({ severity: "error", rule: "tier", where: feature.feature, message: `The spec says ${spec.tier}, but the code has ${c.name}. Raise the tier to T3 or remove it.` });
+        add({ severity: "error", rule: "tier", where: feature.feature, files: filesOf(c.name), message: `${feature.specFile} says ${spec.tier}, but the code has ${c.name}. Raise the tier to T3 or remove it.` });
       } else if (PLANNED_ROLES.has(c.role) && !planned.has(c.name)) {
-        add({ severity: outside, rule: "spec", where: feature.feature, message: `${c.name} (${c.platforms.join(", ")}) is not in the spec. Was it part of the plan?` });
+        add({ severity: outside, rule: "spec", where: feature.feature, files: filesOf(c.name), message: `${c.name} is not in ${feature.specFile}. Was it part of the plan?` });
       }
     }
   }
 }
 
-/** The committed specs are the approved ones, so an agent can't make the check pass by editing them. */
-function checkSpecsCommitted(project: KdevProject, add: (i: CheckIssue) => void): void {
-  const git = (...args: string[]) => capture(["git", ...args, "--", "spec/features"], project.root).split("\0").filter(Boolean);
-  let changed: string[];
+/**
+ * The specs in the approved commit are the ones the user agreed to, so an agent can't make the check
+ * pass by editing them. Returns the commit they were compared with.
+ */
+function checkSpecsApproved(project: KdevProject, approved: string, add: (i: CheckIssue) => void): string | undefined {
+  const git = (...args: string[]) => capture(["git", ...args], project.root);
+  const specs = (...args: string[]) => git(...args, "--", "spec/features").split("\0").filter(Boolean);
+  let commit: string;
   try {
-    changed = [...git("diff", "--name-only", "--relative", "-z", "HEAD"), ...git("ls-files", "--others", "--exclude-standard", "-z")];
+    if (!/^\w[\w./~-]*$/.test(approved)) throw new Error("not a commit");
+    commit = git("rev-parse", "--verify", "--quiet", approved).trim();
   } catch {
-    add({ severity: "error", rule: "spec", where: "spec/features", message: "Strict mode compares the specs with the last commit. Put the project in git and commit the approved specs." });
-    return;
+    const message =
+      approved === "HEAD"
+        ? "Strict mode compares the specs with the last commit. Put the project in git and commit the approved specs."
+        : `Can't find the approved commit ${approved}. In CI, fetch the full history (actions/checkout: fetch-depth: 0).`;
+    add({ severity: "error", rule: "spec", where: "spec/features", message });
+    return undefined;
   }
+  const changed = [...specs("diff", "--name-only", "--relative", "-z", commit), ...specs("ls-files", "--others", "--exclude-standard", "-z")];
+  const next = approved === "HEAD" ? "commit it" : "commit it and pass the new commit";
   for (const where of changed) {
-    add({ severity: "error", rule: "spec", where, message: "Differs from the last commit. If the user approved this change, commit it; otherwise restore the file." });
+    add({ severity: "error", rule: "spec", where, message: `Differs from the approved version in ${commit.slice(0, 10)}. If the user approved this change, ${next}; otherwise restore the file.` });
   }
+  return commit;
 }

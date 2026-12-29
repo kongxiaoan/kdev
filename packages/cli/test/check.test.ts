@@ -91,7 +91,7 @@ test("classes and test cases in the spec must exist on every platform", { skip }
 test("code that goes beyond the spec is pointed out", { skip }, async () => {
   const r = await checkAfter((f) => write(f(`${HOME.android}/domain/SyncTipsUseCase.kt`), "class SyncTipsUseCase\n"));
   assert.equal(r.ok, true);
-  assert.ok(r.has("warning", /SyncTipsUseCase \(android\) is not in the spec/));
+  assert.ok(r.has("warning", /SyncTipsUseCase is not in spec\/features\/home\.yaml/));
   assert.ok(r.has("warning", /SyncTipsUseCase is on android but not on/));
 });
 
@@ -102,7 +102,7 @@ test("a UseCase in a T2 feature, a vague name and an unreadable spec are errors"
     write(f(`${HOME.rn}/data/TipManager.ts`), "export class TipManager {}\n");
     write(f("spec/features/broken.yaml"), "feature: [\n");
   });
-  assert.ok(r.has("error", /The spec says T2, but the code has GetTipsUseCase/));
+  assert.ok(r.has("error", /spec\/features\/home\.yaml says T2, but the code has GetTipsUseCase/));
   assert.ok(r.has("error", /TipManager: "Manager" doesn't say which layer/));
   assert.ok(r.has("error", /broken\.yaml: Can't read the spec/));
 });
@@ -121,9 +121,10 @@ test("strict: code outside the spec, or without one, is an error", { skip }, asy
     assert.equal(checkProject(project).ok, true);
     const strict = checkProject(project, { strict: true });
     assert.equal(strict.ok, false);
+    assert.deepEqual(strict.issues.find((i) => /SyncTips/.test(i.message))!.files, [`${HOME.android}/domain/SyncTipsUseCase.kt`]);
     const errors = strict.issues.filter((i) => i.severity === "error").map((i) => i.message);
     assert.equal(errors.length, 2);
-    assert.ok(errors.some((m) => /SyncTipsUseCase \(android\) is not in the spec/.test(m)));
+    assert.ok(errors.some((m) => /SyncTipsUseCase is not in spec\/features\/home\.yaml/.test(m)));
     assert.ok(errors.some((m) => /No spec in spec\/features\/about\.yaml/.test(m)));
   } finally {
     cleanup();
@@ -154,6 +155,36 @@ test("strict: the specs must match the last commit, also in a subfolder of the r
 
     fs.rmSync(path.join(specs, "new.yaml"));
     assert.deepEqual(strict().map((i) => i.where), ["spec/features/new.yaml"]);
+  } finally {
+    cleanup();
+  }
+});
+
+test("approved: a spec the agent committed itself is still an error", { skip }, async () => {
+  const { dir, cleanup } = await generateProject();
+  const check = (approved: string) => checkProject(readProject(dir), { approved });
+  try {
+    git(dir, "init", "-q");
+    git(dir, "add", "-A");
+    git(dir, "commit", "-qm", "approved");
+    const sha = execFileSync("git", ["rev-parse", "HEAD"], { cwd: dir, encoding: "utf8" }).trim();
+    append(path.join(dir, "spec/features/home.yaml"), "# edited\n");
+    write(path.join(dir, "spec/features/new.yaml"), "feature: new\ntier: T0\n");
+    git(dir, "add", "-A");
+    git(dir, "commit", "-qm", "by the agent");
+
+    assert.equal(checkProject(readProject(dir), { strict: true }).ok, true, "strict alone can't see it");
+    const r = check(sha.slice(0, 10));
+    assert.equal(r.approvedCommit, sha);
+    assert.deepEqual(r.issues.filter((i) => i.severity === "error").map((i) => i.where).sort(), ["spec/features/home.yaml", "spec/features/new.yaml"]);
+    assert.match(r.issues[0].message, new RegExp(sha.slice(0, 10)));
+    assert.equal(check("HEAD").ok, true);
+
+    for (const bad of ["0123456789", "--output=x", "a b", ""]) {
+      const issue = check(bad).issues[0];
+      assert.match(issue.message, /Can't find the approved commit/);
+      assert.equal(issue.severity, "error");
+    }
   } finally {
     cleanup();
   }

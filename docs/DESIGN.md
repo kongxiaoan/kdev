@@ -237,7 +237,7 @@ spec 写入 spec/features/order.yaml
 | 级别一致 | spec 写 T2，代码里却出现了 UseCase：要么升级 spec，要么删掉 |
 | 功能边界 | 功能 A 直接引用了功能 B 的 `data/` |
 
-各平台类名一致，所以 Swift、Kotlin、Dart、TypeScript 用同一套实现：先去掉注释和字符串，再看每个文件提到了项目里的哪些类、这些类在哪一层。不需要解析器，也不用编译。加 `--strict` 时，方案外的代码算错误，spec 还必须和最近一次 git 提交一致，提交过的版本就当作已批准的版本。
+各平台类名一致，所以 Swift、Kotlin、Dart、TypeScript 用同一套实现：先去掉注释和字符串，再看每个文件提到了项目里的哪些类、这些类在哪一层。不需要解析器，也不用编译。加 `--strict` 时，方案外的代码算错误，spec 还必须和最近一次 git 提交一致，提交过的版本就当作已批准的版本。CI 里可以用 `--approved <commit>` 明确指定是哪次提交。
 
 还没做的：domain 引用第三方库（网络库、UI 库）、功能以外的模块边界、在 `kdev.json` 里调整规则级别。
 

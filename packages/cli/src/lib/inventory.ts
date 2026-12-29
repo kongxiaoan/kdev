@@ -18,6 +18,8 @@ export interface InventoryFeature {
   tier?: string;
   reason?: string;
   spec?: FeatureSpec;
+  /** The spec's file, relative to the project root. */
+  specFile?: string;
   classes: InventoryClass[];
   platforms: string[];
 }
@@ -86,6 +88,7 @@ export function inventory(project: KdevProject): InventoryFeature[] {
         const spec = parse(fs.readFileSync(path.join(specDir, file), "utf8")) as FeatureSpec;
         const f = get(spec.feature ?? file.replace(/\.ya?ml$/, ""));
         f.spec = spec;
+        f.specFile = `spec/features/${file}`;
         f.tier = spec.tier;
         f.reason = spec.reason;
       } catch {

@@ -265,17 +265,22 @@ program
   .command("check")
   .description("Check the code on every platform against the architecture and the feature specs")
   .option("--strict", "fail on code outside the spec, and on specs that differ from the last commit")
+  .option("--approved <commit>", "like --strict, but compare the specs with this commit, the one you approved")
   .option("--json", "print JSON")
-  .action((opts: { strict?: boolean; json?: boolean }) => {
+  .action((opts: { strict?: boolean; approved?: string; json?: boolean }) => {
     const project = readProject(process.cwd());
-    const result = checkProject(project, { strict: opts.strict });
+    const result = checkProject(project, { strict: opts.strict, approved: opts.approved });
     if (opts.json) {
       console.log(JSON.stringify({ root: project.root, ...result }, null, 2));
     } else {
-      for (const i of result.issues) console.log(`${i.severity.padEnd(7)} ${i.where}${i.line ? `:${i.line}` : ""}\n        ${i.message}`);
+      for (const i of result.issues) {
+        console.log(`${i.severity.padEnd(7)} ${i.where}${i.line ? `:${i.line}` : ""}\n        ${i.message}`);
+        for (const f of i.files ?? []) console.log(`          ${f}`);
+      }
       const count = (s: string) => result.issues.filter((i) => i.severity === s).length;
       const scope = `${result.features} feature(s), ${result.files} files, ${Object.keys(project.platforms).join(", ")}`;
       console.log(`${result.issues.length ? "\n" : ""}${result.ok ? "✓" : "✗"} ${count("error")} error(s), ${count("warning")} warning(s) in ${scope}`);
+      if (result.approvedCommit) console.log(`  specs compared with ${result.approvedCommit}`);
     }
     if (!result.ok) process.exitCode = 1;
   });
