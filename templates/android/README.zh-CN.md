@@ -15,7 +15,7 @@ apps/android/
   gradlew, gradlew.bat, gradle/wrapper/
   app/build.gradle.kts
   app/src/main/java/<App ID 路径>/
-    app/                             <Name>Application, MainActivity, AppContainer
+    app/                             <Name>Application, MainActivity, AppModule
     features/home/
       presentation/                  HomeScreen, HomeViewModel, HomeUiState
       domain/                        Tip, GetTipsUseCase, TipRepository
@@ -30,7 +30,7 @@ apps/android/
 
 - **示例功能 `home`**（T3 级，完整流程：`HomeScreen` → `HomeViewModel` → `GetTipsUseCase` → `TipRepository` → `TipLocalDataSource`）：从本地数据源读取一个提示列表，有加载中、出错（可重试）、列表三种状态。`GetTipsUseCase` 放业务规则（隐藏正文为空的提示，按标题排序）。kdev 每个平台的模板都有同样的功能、类名和测试用例 id。
 - **MVVM + StateFlow**：`HomeViewModel` 继承 `androidx.lifecycle.ViewModel`，对外提供 `uiState: StateFlow<HomeUiState>`；`HomeScreen` 用 `collectAsStateWithLifecycle()` 收集。
-- **手写依赖注入**：`AppContainer` 依次创建 `TipLocalDataSource` → `TipRepositoryImpl` → `GetTipsUseCase`，并为 `HomeViewModel` 提供 `ViewModelProvider.Factory`。不用 Hilt。
+- **Hilt**：`AppModule` 把 `TipRepository` 绑定到 `TipRepositoryImpl`；其他类的构造函数加 `@Inject`，`HomeViewModel` 是 `@HiltViewModel`，`MainActivity` 用 `hiltViewModel()` 拿到它。漏了绑定，编译就会报错。单元测试直接调构造函数，不启动 Hilt。
 - **测试**：本地 JVM 单元测试，使用 JUnit 4、`kotlinx-coroutines-test` 和手写的 `FakeTipRepository`，不用 mock 框架。
 
 ## 环境要求
@@ -52,7 +52,7 @@ Gradle 本身由 Gradle wrapper 下载。
 
 ## 模块
 
-`kdev module create <name>` 把 `module/` 渲染到 `apps/android/<kebab-name>/`：一个 Gradle Android library 模块（namespace 是 `<app id>.<snake_name>`，已启用 Compose），包含标记对象 `<Pascal>Module`、它的测试 `<Pascal>ModuleTest.exposes_module_name`、一个空的 `features/` 目录（功能的分层和 app 里一样），以及写明构建命令和依赖规则的 `AGENTS.md`。
+`kdev module create <name>` 把 `module/` 渲染到 `apps/android/<kebab-name>/`：一个 Gradle Android library 模块（namespace 是 `<app id>.<snake_name>`，已启用 Compose 和 Hilt），包含标记对象 `<Pascal>Module`、它的测试 `<Pascal>ModuleTest.exposes_module_name`、一个空的 `features/` 目录（功能的分层和 app 里一样），以及写明构建命令和依赖规则的 `AGENTS.md`。
 
 然后命令行把它接入工程：
 

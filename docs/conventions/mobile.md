@@ -127,7 +127,7 @@ Dart 用 snake_case 文件名是官方 lint 的要求，kdev 不违背它。不�
 |---|---|---|---|---|
 | UI | SwiftUI | Jetpack Compose | Flutter | React Native |
 | ViewModel | `@Observable` class | `androidx.lifecycle.ViewModel` + `StateFlow` | `ChangeNotifier` | hook：`useOrderListViewModel`，放在 `OrderListViewModel.ts` |
-| 依赖注入 | 手写 `AppContainer` | 手写 `AppContainer` | 手写 `AppContainer` | 手写 `AppContainer` |
+| 依赖注入 | 手写 `AppContainer` | Hilt，接口在 `AppModule` 里绑定 | 手写 `AppContainer` | 手写 `AppContainer` |
 | 异步 | async/await | Coroutines | Future/Stream | Promise |
 | 工程生成 | XcodeGen（`project.yml`） | Gradle KTS | `flutter create` + 覆盖 | 官方 CLI + 覆盖 |
 

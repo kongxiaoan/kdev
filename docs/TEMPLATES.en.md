@@ -112,9 +112,9 @@ Every template ships the same sample feature, `home`, which demonstrates the con
 | | `TipMapper` | `TipDto` → `Tip`: `text` is trimmed and becomes `body` |
 | | `TipLocalDataSource` | `fetchTips()` returns the three tips below |
 | | `TipRepositoryImpl` | Calls `TipLocalDataSource` and converts with `TipMapper` |
-| app | `AppContainer` | Hand-written dependency injection: creates `TipLocalDataSource` → `TipRepositoryImpl` → `GetTipsUseCase` and provides `HomeViewModel` |
+| app | `AppContainer` | Hand-written dependency injection: creates `TipLocalDataSource` → `TipRepositoryImpl` → `GetTipsUseCase` and provides `HomeViewModel`. On Android it is `AppModule`, a Hilt module that binds `TipRepository` to `TipRepositoryImpl` |
 
-Method names are the same on all four platforms: `TipLocalDataSource.fetchTips()`, `TipMapper.toEntity(dto)`, `TipRepository.getTips()`, `HomeViewModel.refresh()`. `AppContainer` provides the ViewModel in each platform's usual way: `homeViewModel()` on iOS and Flutter, `homeViewModelFactory` (a `ViewModelProvider.Factory`) on Android. In React Native the ViewModel is a hook, so the container only provides `getTipsUseCase` and the component calls `useHomeViewModel(container.getTipsUseCase)`.
+Method names are the same on all four platforms: `TipLocalDataSource.fetchTips()`, `TipMapper.toEntity(dto)`, `TipRepository.getTips()`, `HomeViewModel.refresh()`. `AppContainer` provides the ViewModel in each platform's usual way: `homeViewModel()` on iOS and Flutter. On Android, Hilt provides it and `MainActivity` calls `hiltViewModel()`. In React Native the ViewModel is a hook, so the container only provides `getTipsUseCase` and the component calls `useHomeViewModel(container.getTipsUseCase)`.
 
 Sample data (`id` / `title` / `text`):
 
@@ -146,7 +146,11 @@ The `AGENTS.md`, `CLAUDE.md` and `.mcp.json` in the project root come from `pack
 
 ## 6.1 Dependency injection
 
-All four platforms start with a hand-written `AppContainer`, without frameworks such as Hilt or get_it. The wiring is the same on every platform, and there is one less thing to learn.
+Android uses Hilt: it is what Android recommends and what Android developers already know, and a missing binding fails the build. `app/AppModule.kt` binds each Repository interface to its implementation; every other class only needs an `@Inject` constructor.
+
+iOS, Flutter and React Native have no comparable standard, so they use a hand-written `AppContainer`.
+
+The rule is the same everywhere: classes get their dependencies through the constructor, and one file in `app/` decides which implementation is used. Unit tests call the constructors directly with fakes and don't start Hilt.
 
 ## 7. Version records
 
