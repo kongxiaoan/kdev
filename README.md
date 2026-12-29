@@ -261,6 +261,7 @@ After the agent has written a feature, `kdev check` tells you whether it stuck t
 ```bash
 kdev check          # from anywhere in the project; exits with 1 when there are errors
 kdev check --strict # also fail on anything outside the plan
+kdev check --approved <commit> # strict, against the specs you approved in that commit
 kdev check --json
 ```
 
@@ -272,7 +273,7 @@ kdev check --json
 | Missing work | a class or test case that is in the spec but not on iOS |
 | Work nobody planned (a warning; an error with `--strict`) | a UseCase, Repository, DataSource or Screen that isn't in the spec |
 
-With `--strict` you decide about every addition. Approve the plan, commit its spec, then let the agent write the code: the check fails on anything outside the spec, and also when the spec no longer matches the last commit, so the agent can't get through by editing it. It can't tell who made a commit, so look at spec changes in the diff.
+With `--strict` you decide about every addition. Approve the plan, commit its spec, then let the agent write the code: the check fails on anything outside the spec, and also when the spec no longer matches the last commit, so the agent can't get through by editing it. An agent that commits a changed spec itself would still pass, so in CI use `--approved` with the commit you approved. Keep that commit id where the agent can't change it, such as a CI variable, and update it when you approve a new plan.
 
 It reads file locations and your project's own class names, so it needs no build. It doesn't check third-party imports, and it can't tell you whether the code is correct: that is what the tests and your review are for.
 
