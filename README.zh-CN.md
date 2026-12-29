@@ -260,6 +260,7 @@ Agent 写完一个功能后，`kdev check` 告诉你它有没有守住架构、�
 
 ```bash
 kdev check          # 在项目里任何目录都能跑，有错误时退出码为 1
+kdev check --strict # 多写了方案外的东西也算错误
 kdev check --json
 ```
 
@@ -269,7 +270,9 @@ kdev check --json
 | 放错地方、名字含糊 | `UseCase` 放进了 `presentation/`，或者起名叫 `TipManager` |
 | 抄近路用别的功能 | 直接用别的功能的 `RepositoryImpl`，而不是它的 `Repository` |
 | 漏写 | spec 里有的类或测试用例，iOS 上没有 |
-| 方案里没有的东西（警告） | 多出来的 UseCase、Repository、DataSource 或 Screen |
+| 方案里没有的东西（警告，加 `--strict` 算错误） | 多出来的 UseCase、Repository、DataSource 或 Screen |
+
+加上 `--strict`，多写的每一样都得你点头。你批准方案后先把 spec 提交进 git，再让 Agent 写代码：多出方案外的东西会报错，spec 和最近一次提交不一致也会报错，所以 Agent 没法靠改 spec 蒙混过去。它看不出是谁提交的，所以 spec 的改动还是要在 diff 里看一眼。
 
 它只看文件位置和你项目里自己的类名，不用编译。它不查第三方库的引用，也判断不了代码对不对，那要靠测试和你自己 review。
 
